@@ -1,0 +1,27 @@
+# Nota di approvazione della fase F2 del contratto S32-PP2 (par. 9), dettata dal committente.
+
+contratto = "S32-PP2"
+fase = "F2"
+stato = "chiusa"
+committente = "Francesco Murano"
+data = "2026-10-16"
+ricevuta = "receipts/F2/ricevuta_F2.md"
+integrazione = "receipts/F2/integrazione_ricevuta_F2.md"
+manifest_sha256 = "e553fb4137f7603bfc5d9cd12f9cf1d4ba4661a40a469e60d7ee1845baad0123"
+commit_approvato = "f4cd2e4"
+commit_ricevuta = "dd76b2b"
+tag = "s32-pp2-F2"
+
+testo = """
+Approvazione della F2 di S32-PP2 (ricevuta F2 con integrazione, manifest e553fb41…0123, commit dd76b2b).
+F2: APPROVATA.
+- H per origine e anno della finestra come consegnato (persistenza alle origini 2014–2015; H_τ + h · media(D3, D5) alle
+  origini 2016–2018). Verificato: coincide con i valori approvati in S32-PP1 per le origini 2017 e 2018.
+- Diagnostica L-04: effetto massimo 359 milioni su MAC (2018), 1,7·10⁻⁵ sul totale; le celle restano come pubblicate.
+- Limite da riportare nel rapporto: H costante alle origini 2014–2015 può rendere V7 limitante nelle prime finestre, poiché
+  il lavoro non è più minimizzato; si legge dal duale di V7, nessuna correzione.
+Avvia la F3 (§9): codice del modello con capacità ferma (V3–V5), L3–L4 con i riferimenti del §5, catena mobile con
+conversione della capacità (§6), varianti del §7 compresa la modalità S32-PP1 per prova ponte e logic_pp1, attribuzione e
+sensibilità del §8. Prove senza solve sui dati reali: identità, vincolo temporale, unità, scale. Economia giocattolo con
+soluzioni calcolate a mano per capacità ferma, margine minimo e catena mobile: al massimo 40 risoluzioni, contate e
+registrate. Consegna la ricevuta F3 e fermati."""
