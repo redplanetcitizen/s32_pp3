@@ -32,6 +32,10 @@ include("pp1/f1_rules.jl")
 include("pp1/f1_forecast.jl")
 include("pp1/f2_io.jl")
 include("pp1/f2_params.jl")
+include("pp1/f3_lp.jl")
+include("pp1/f3_toy.jl")
+include("pp1_extracts/f6_certify.jl")
+include("pp1_extracts/pref5_scaled_instance.jl")
 
 # S32-PP2.
 include("f0_tables.jl")
@@ -44,7 +48,12 @@ include("f2_tables.jl")
 include("f2_origin.jl")
 include("f2_build.jl")
 include("f2_receipt.jl")
+include("f3_window.jl")
+include("f3_instances.jl")
+include("f3_toy_pp2.jl")
+include("f3_build.jl")
+include("f3_receipt.jl")
 
-export build_f0, build_f1, build_f2
+export build_f0, build_f1, build_f2, build_f3
 
 end

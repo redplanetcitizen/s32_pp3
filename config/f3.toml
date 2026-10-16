@@ -1,0 +1,147 @@
+# Fase F3 del contratto S32-PP2 (par. 4-9): codice del modello a finestra, prove senza risoluzione sui dati reali,
+# economia giocattolo con soluzioni calcolate a mano. Fissata prima di ogni risoluzione del giocattolo.
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+
+# Scala del LP (par. 2): miliardi di dollari ai prezzi dell'origine e miliardi di ore; righe V9 normalizzate (come L14 di
+# S32-PP1). Coefficienti invariati. Sensibilita e duali riportati anche nelle unita originali.
+[scale]
+money_divisor = 1000.0
+normalize_v9 = true
+
+# Tolleranze (par. 5 e 8). epsilon lessicografico = max(1e-9, 1e-7 |z*|).
+[tolerances]
+epsilon_absolute = 1e-9
+epsilon_relative = 1e-7
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+lambda_classification = 1e-6
+active_relative = 1e-7           # attivo: scarto <= 1e-7 x G_i, unita originali (par. 8)
+sensitivity_nonzero = 1e-6       # limitante: attivo e |S_i| > 1e-6
+small_row_million = 1.0          # riga piccola: G_i < 1 milione di dollari o di ore (unita originali)
+farkas = 1e-7
+
+# Risolutore (par. 8): HiGHS simplex, presolve spento, tolleranze 1e-9, seme 0, un thread, 60 secondi, un tentativo.
+[solver]
+time_limit_seconds = 60.0
+[solver.highs_options]
+solver = "simplex"
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+[real_data]
+# Nessuna risoluzione sui dati reali prima della F6: il risolutore rifiuta le istanze "real" e "bridge".
+solve_authorized = false
+# Capacita d'apertura delle origini 2015-2018 per le sole prove strutturali (nessuna risoluzione): capacita di dicembre 2014
+# portata ai prezzi dell'origine con i fattori Fisher, senza piano. Non e un input di alcun piano; la capacita osservata dopo il
+# 2014 non si legge.
+structural_placeholder = "C_dicembre_2014_x_fattori_Fisher"
+
+# Economia giocattolo (approvazione F2 del 16 ottobre 2026): al massimo 40 risoluzioni in tutta la F3, contate in un registro
+# persistente scritto prima di ogni risoluzione. Le prove (Pkg.test) non risolvono: leggono i risultati registrati.
+[toy_budget]
+max_solves = 40
+register = "receipts/F3/registro_risoluzioni_giocattolo.csv"
+time_limit_seconds = 60.0
+
+# Prova ponte (par. 7), eseguita solo in F6: input approvati di S32-PP1 con le loro impronte, configurazione centrale della
+# sua F6 (W = 1, dismissione gratuita, L3 sulle ore, scala L14), origini 2017 e 2018. In F3 solo il confronto strutturale.
+[bridge]
+pp1_repository = "../s32_pp1"
+pp1_commit = "b1260fbdc0e1e231bfa866f7d2ced28aab36a29a"
+lambda_2018 = 1.0
+lambda_2019 = 0.88377583
+lambda_tolerance = 1e-6
+objectives_relative_tolerance = 1e-6
+L2_2018 = 28.0
+L3_2018_million_hours = 278.14633114248466
+L2_2019 = 24.752830718001107
+L3_2019_million_hours = 258.13252781371756
+
+# Configurazioni (par. 7). pairs: riga di kappa_d_pairs_by_origin.csv della F2.
+[[configuration]]
+id = "central"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+
+[[configuration]]
+id = "logic_pp1"
+mode = "pp1"
+W = 1
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 3
+
+[[configuration]]
+id = "w1"
+mode = "pp2"
+W = 1
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+
+[[configuration]]
+id = "w3"
+mode = "pp2"
+W = 3
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+
+[[configuration]]
+id = "phi025"
+mode = "pp2"
+W = 2
+phi = 0.25
+rho = 0.0
+priority = false
+pairs = "phi025"
+levels = 4
+
+[[configuration]]
+id = "dF_half"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "dF_half"
+levels = 4
+
+[[configuration]]
+id = "reactivation"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 1.0
+priority = false
+pairs = "reactivation"
+levels = 4
+
+[[configuration]]
+id = "priority"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = true
+pairs = "central"
+levels = 5
+requires_cards = ["P1"]

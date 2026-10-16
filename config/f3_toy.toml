@@ -1,0 +1,267 @@
+# Economia giocattolo della F3 di S32-PP2: soluzioni calcolate a mano prima di ogni risoluzione (16 ottobre 2026).
+# Un solo bene g, prodotto da un solo settore con capacita (J* = {g}), una componente di consumo h. B = 0, D = 1,
+# ell = 1 (un'ora per unita), u_bar = 1, kappa = 1, d = d^F = 0,1, manutenzione m = 0,1 per unita di capacita attiva,
+# phi = 0,5 (capacita ferma: 0,05), pi = 1 (l'investimento e bene g). Unita del giocattolo, scala 1, righe V9 normalizzate.
+# Bilancio: q + m_imp = c + J + M + f_exo, x = q; M = 0,1 A + 0,05 F (+ rho 0,1 R); C(t+1) = 0,9 A + 0,9 F + J.
+# Modalita pp1: A + S = C, M = 0,1 A, C(t+1) = 0,9 A + J, L3 = minimo delle ore.
+# Le tolleranze di confronto coprono gli epsilon lessicografici (dell'ordine di 1e-7).
+
+[common]
+d = 0.1
+dF = 0.1
+kappa = 1.0
+ubar = 1.0
+m = 0.1
+pi = 1.0
+ell = 1.0
+phi = 0.5
+tolerance = 1e-6
+
+# T1 - capacita ferma. C = 10, c_hat = 4, H = 4,5, terminale x_cons = 5.
+# L1: con J = 0 e F = 10 - A, x = c + 0,05 A + 0,5; x <= A e x <= 4,5 danno A = 4,5 e c = 3,775: lambda = 0,94375.
+# L2 = 0,94375. L3: A - x = 0 per ogni piano con c = 3,775 (ore e capacita entrambe sature): s* = 0.
+# L4 = 1/2 [0 + (9 - 5 lambda)/(5 lambda*)] = 1/2 (9 - 4,71875)/4,71875 = 0,4536423841; F = 5,5 resta e C(t+1) = 9.
+# Attribuzione a L1: lambda = (0,95 H - 0,5)/4 -> S(V7) = 0,2375 x 4,5 = 1,06875; S(V3b) = 0,0125 x 4,5 = 0,05625 (u_bar);
+# S(V3a) = -0,0125 x 10 = -0,125 (la capacita in piu costa manutenzione ferma); V6 non attivo (9 > 4,71875).
+[[case]]
+id = "T1_ferma"
+mode = "pp2"
+W = 1
+C = 10.0
+chat = [4.0]
+H = [4.5]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 0.94375
+L2 = 0.94375
+L3 = 0.0
+L4 = 0.4536423841059603
+plan = { A = [4.5], F = [5.5], J = [0.0], Cn = [9.0], c = [3.775], hours = 4.5 }
+attribution = [{ family = "V7", S = 1.06875, class = "limitante" }, { family = "V3b", S = 0.05625, class = "limitante" },
+               { family = "V3a", S = -0.125, class = "limitante" }, { family = "V6", S = 0.0, class = "non_attivo" }]
+
+# T2 - stessa economia in modalita pp1 (dismissione gratuita). x = c + 0,1 A, x <= A, x <= 4,5, 0,9 A >= 5 lambda = 1,25 c:
+# A = 25 c/18, ore c (1 + 2,5/18) = 4,5 -> c = 162/41, lambda = 40,5/41 = 0,9878048780; A = 225/41, S = 185/41,
+# C(t+1) = 202,5/41 = 4,9390243902. L3 (ore minime) = 4,5: le ore restano sature.
+[[case]]
+id = "T2_dismissione"
+mode = "pp1"
+W = 1
+C = 10.0
+chat = [4.0]
+H = [4.5]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 0.9878048780487805
+L2 = 0.9878048780487805
+L3 = 4.5
+plan = { A = [5.487804878048781], F = [4.512195121951219], J = [0.0], Cn = [4.939024390243903], c = [3.951219512195122], hours = 4.5 }
+
+# T3 - catena con capacita ferma: origine successiva a T1, C = C(t+1) di T1 x fattore 1,1 = 9,9; c_hat = 8, H = 9.
+# L1: c = 8 ammissibile (A = 9 basta), lambda = 1; L2 = 1. L3: righe (0,95 A - 8,495 - J)/9,9 e (3,91 + J)/5;
+# A = 9,9, J = 0: s* = 0,91/9,9 = 0,0919191919. L4 = 1/2 (0,0919191919 + 0,782) = 0,4369595960.
+[[case]]
+id = "T3_catena_ferma"
+mode = "pp2"
+W = 1
+from = "T1_ferma"
+factor = 1.1
+chat = [8.0]
+H = [9.0]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 1.0
+L2 = 1.0
+L3 = 0.09191919191919191
+L4 = 0.43695959595959594
+plan = { A = [9.9], F = [0.0], J = [0.0], Cn = [8.91], c = [8.0], hours = 8.99 }
+
+# T4 - catena in modalita pp1: C = C(t+1) di T2 x 1,1 = 5,4329268293; c <= 0,9 C: lambda = 0,9 C/8 = 0,6112042683;
+# L3 (ore minime) = C = 5,4329268293 (A = C, J = 0). La capacita dismessa in T2 manca nell'anno dopo.
+[[case]]
+id = "T4_catena_dismissione"
+mode = "pp1"
+W = 1
+from = "T2_dismissione"
+factor = 1.1
+chat = [8.0]
+H = [9.0]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 0.6112042682926829
+L2 = 0.6112042682926829
+L3 = 5.432926829268293
+plan = { A = [5.432926829268293], F = [0.0], J = [0.0], Cn = [4.889634146341464], c = [4.889634146341464], hours = 5.432926829268293 }
+
+# T5 - margine minimo con importazioni. C = 6, c_hat = 7, H = 100 (non vincolante), s_bar* = 0,5, B_est = 2, riferimento
+# della riga del prodotto 5 (s_bar* x offerta di tau = 0,5 x 10). L1 = 1, L2 = 1.
+# L3: q + m = 7,3 + J + 0,05 A; righe 2 - m >= 2 s, (q - m)/2 >= 5 s, A - q >= 6 s, 0,4 + J >= 5 s. Con A = 6:
+# m >= 1,6 + J + 6 s e m <= 2 - 2 s -> s <= (0,4 - J)/8: s* = 0,05 (J = 0, m = 1,9, q = 5,7). Saturano il totale delle
+# importazioni e la capacita dell'anno. L4 = 1/4 [0,05 + 0,38 + 0,05 + 0,08] = 0,14 (m resta 1,9).
+# Sensibilita a L3 di B_est (riferimento fisso 2): s = (B_est - 1,6)/8 -> S = B_est/8 = 0,25.
+[[case]]
+id = "T5_margine_minimo"
+mode = "pp2"
+W = 1
+C = 6.0
+chat = [7.0]
+H = [100.0]
+fexo = 0.0
+sbar = 0.5
+Best = 2.0
+supply_ref = 5.0
+xfix = 0.0
+xcons = 5.0
+L1 = 1.0
+L2 = 1.0
+L3 = 0.05
+L4 = 0.14
+plan = { A = [6.0], F = [0.0], J = [0.0], Cn = [5.4], c = [7.0], hours = 5.7, m = [1.9] }
+
+# T6 - finestra di 2 anni, un solo lambda: C = 10, c_hat = (4, 8), H = (4,5; 9), terminale x_cons = 5 sul terzo anno.
+# L1: il primo anno vincola come in T1, lambda = 0,94375 (il secondo anno ha C = 9). L2 = 0,94375 + 1 = 1,94375.
+# L3: nel primo anno A - x = 0: s* = 0. L4: anno 1 fissato (A = 4,5, F = 5,5, J = 0); anno 2: A = 9, J = 0,1 (ore 9),
+# C(T+1) = 8,2: L4 = 1/2 [1/2 (0 + 0) + (8,2 - 4,71875)/4,71875] = 0,3688741722.
+[[case]]
+id = "T6_finestra_2"
+mode = "pp2"
+W = 2
+C = 10.0
+chat = [4.0, 8.0]
+H = [4.5, 9.0]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 0.94375
+L2 = 1.94375
+L3 = 0.0
+L4 = 0.3688741721854305
+plan = { A = [4.5, 9.0], F = [5.5, 0.0], J = [0.0, 0.1], Cn = [9.0, 8.2], c = [3.775, 8.0], hours = 13.5 }
+
+# T6b - catena con finestra di 2 anni: origine successiva a T6, C = C(t+1) del primo anno di T6 x 1,1 = 9,9;
+# c_hat = (8, 8), H = (100, 100) non vincolante. L1 = 1, L2 = 2.
+# L3: A1 = 9,9; righe (0,91 - J1)/9,9 e, con A2 = C2 = 8,91 + J1, (0,019 + 0,9 J1 - J2)/9,9; terminale (0,9 C2 + J2 - 5)/5.
+# J2 = 0, uguaglianza: J1 = 0,891/1,9 = 0,4689473684; s* = 0,4410526316/9,9 = 0,0445507709.
+# L4: aumentare J1 o J2 farebbe scendere una riga sotto s*: resta il punto di L3. Terminale (8,4410526316 - 5)/5 =
+# 0,6882105263; L4 = 1/4 (2 s*) + 1/2 x 0,6882105263 = 0,3663806486.
+[[case]]
+id = "T6b_catena_finestra_2"
+mode = "pp2"
+W = 2
+from = "T6_finestra_2"
+factor = 1.1
+chat = [8.0, 8.0]
+H = [100.0, 100.0]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 1.0
+L2 = 2.0
+L3 = 0.04455077087823603
+L4 = 0.36638064859117514
+plan = { A = [9.9, 9.378947368421053], F = [0.0, 0.0], J = [0.4689473684210526, 0.0], Cn = [9.378947368421053, 8.441052631578948], c = [8.0, 8.0] }
+
+# T7 - variante reactivation (rho = 1): stock d'apertura K^A = 4,05, K^F = 4,95 (lo stato di T1 al prezzo 1), c_hat = 8,
+# H = 9. Riattivare costa 0,1 per unita: con R = 4,95, A = 9, F = 0, x = c + 0,9 + 0,495 = 9 -> c = 7,605,
+# lambda = 0,950625 (senza costo di riattivazione, con C = 9, lambda sarebbe 1). L2 = 0,950625. L3: A - x = 0: s* = 0.
+# L4 = 1/2 (8,1 - 4,753125)/4,753125 = 0,3520710059.
+[[case]]
+id = "T7_riattivazione"
+mode = "pp2"
+W = 1
+rho = 1.0
+KA = 4.05
+KF = 4.95
+chat = [8.0]
+H = [9.0]
+fexo = 0.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 5.0
+L1 = 0.950625
+L2 = 0.950625
+L3 = 0.0
+L4 = 0.35207100591715977
+plan = { A = [9.0], F = [0.0], J = [0.0], Cn = [8.1], c = [7.605], R = [4.95] }
+
+# T8 - inammissibile: f_exo = 5 con C = 1, nessuna importazione: q >= 5 ma x = q <= A <= 1. Atteso: INFEASIBLE a L1 con
+# certificato di Farkas verificato, esito "inammissibile"; nessun livello successivo.
+[[case]]
+id = "T8_inammissibile"
+mode = "pp2"
+W = 1
+C = 1.0
+chat = [1.0]
+H = [100.0]
+fexo = 5.0
+sbar = 0.0
+Best = 0.0
+supply_ref = 0.0
+xfix = 0.0
+xcons = 0.0
+outcome = "inammissibile"
+
+# Campione dei duali sul giocattolo (par. 8): theta = 1e-3, livelli precedenti ancorati, riferimenti di L3-L4 fissi.
+[[perturbation]]
+id = "D1_T1_L1_H"
+case = "T1_ferma"
+level = "L1"
+parameter = "H"
+key = 1
+predicted_change = 0.00106875
+new_value = 0.94481875
+
+[[perturbation]]
+id = "D2_T1_L1_C"
+case = "T1_ferma"
+level = "L1"
+parameter = "C_apertura"
+key = "g"
+predicted_change = -0.000125
+new_value = 0.943625
+
+[[perturbation]]
+id = "D3_T5_L3_Best"
+case = "T5_margine_minimo"
+level = "L3"
+parameter = "B_est"
+key = ""
+predicted_change = 0.00025
+new_value = 0.05025
+
+# Ottimi multipli (par. 8) su T6b: minimo e massimo di J del primo anno con L1-L4 conservati. A L4 J1 = 0,4689473684 e
+# fissato (righe di capacita dell'anno a s*): minimo = massimo, entro gli epsilon.
+[[optima]]
+id = "M1_T6b_J1"
+case = "T6b_catena_finestra_2"
+sector = "g"
+J_min = 0.4689473684210526
+J_max = 0.4689473684210526
+
+[budget]
+planned_solves = 36      # T1 4, T2 3, T3 4, T4 3, T5 4, T6 4, T6b 4, T7 4, T8 1, D1-D3 3, M1 2
+max_solves = 40

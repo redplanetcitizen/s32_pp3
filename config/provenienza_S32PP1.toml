@@ -121,3 +121,33 @@ origine = "src/f2_params.jl"
 destinazione = "src/pp1/f2_params.jl"
 sha256_origine = "1f733e32efd9106f9d8368c3e698898b3a800bf2315f5c4c30b08125372be487"
 modifica = "nessuna"
+
+# Aggiunti per la F3 (16 ottobre 2026): modello LP annuale e biennale di S32-PP1 (modalita S32-PP1 della prova ponte e
+# confronto strutturale), requisiti terminali T2-T5; estratti testuali di certificazione e scala.
+[[file]]
+origine = "src/f3_lp.jl"
+destinazione = "src/pp1/f3_lp.jl"
+sha256_origine = "e2c9ca308b308bfa83cb8a632fac0344506175697b281611ad2aea5a95b7117e"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f3_toy.jl"
+destinazione = "src/pp1/f3_toy.jl"
+sha256_origine = "bb372634e5bd39d70efeeec34a0034ed2ed28739c20a41cfbfda8ff6d07f6b2e"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f6_engine.jl"
+destinazione = "src/pp1_extracts/f6_certify.jl"
+sha256_origine = "586695df91077e966b5fd49a7ef1047cb796c481b1995c8be52a70515c17db34"
+modifica = "estratto: righe 210-249 (set_rhs, certify) invariate, precedute da 3 righe di intestazione; sha256_origine e del testo estratto"
+righe = [210, 249]
+intestazione_righe = 3
+
+[[file]]
+origine = "src/pref5.jl"
+destinazione = "src/pp1_extracts/pref5_scaled_instance.jl"
+sha256_origine = "cabb00d98a23375ff439df96ead95a8a9f586d02a1d26f549aae9c103ce8d382"
+modifica = "estratto: righe 188-193 (scaled_instance) invariate, precedute da 3 righe di intestazione; sha256_origine e del testo estratto"
+righe = [188, 193]
+intestazione_righe = 3
