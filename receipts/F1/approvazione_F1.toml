@@ -1,0 +1,27 @@
+# Nota di approvazione della fase F1 del contratto S32-PP2 (par. 9), dettata dal committente.
+
+contratto = "S32-PP2"
+fase = "F1"
+stato = "chiusa"
+committente = "Francesco Murano"
+data = "2026-10-16"
+ricevuta = "receipts/F1/ricevuta_F1.md"
+commit_approvato = "ba7eb07"
+commit_ricevuta = "d5bc7a5"
+tag = "s32-pp2-F1"
+
+testo = """
+Approvazione della ricevuta F1 di S32-PP2 (commit ba7eb07e2ea3).
+F1: APPROVATA.
+- R0 congelata resta la regola di tutte le origini e orizzonti. La valutazione a posteriori resta solo descrittiva: la
+  persistenza migliore a h = 3–4 per le origini 2014–2016 (coppie che attraversano la crisi 2008–2009) è un limite
+  dichiarato.
+- Nel rapporto finale andrà distinta dagli effetti del piano la previsione in calo dei consumi pubblici alle origini
+  2014–2015 (proprietà di R0).
+- Condizione (b) di L02 e quote dei codici suddivisi: approvate come riportate.
+Avvia la F2 (§9): parametri per origine 2014–2018 con provenienza: (κ, d) appaiati per κ⁰ e per le varianti, m, π, ℓ, ū
+ricalcolato a ogni origine su dati fino a τ, B^est, s̄* con massimo 1997–τ, f^exo dell'anno τ, fattori di conversione
+della capacità con Fisher (L-01), x̂ terminale per finestra e per W = 1, 2, 3, riferimenti fissi di L3 e L4 (§5).
+Prima di calcolare quote d'importazione e s̄*, consegna la scheda su P2(c) (ripartizione delle importazioni 211 e Used
+con celle nascoste, con effetto quantitativo su MIN) e fermati in attesa della mia decisione.
+Nessuna ottimizzazione."""
