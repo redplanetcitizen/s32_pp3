@@ -1,7 +1,7 @@
 id = "L-04"
 titolo = "Coefficienti domestici B^d negativi in tre celle delle origini 2016 e 2018"
 tipo = "lacuna_dati"
-stato = "proposta"
+stato = "approvata"
 input_mancante = """
 Nella F2 il coefficiente domestico B^d = (Use - Import) / x risulta negativo in tre celle: la parte importata supera l'uso
 totale della cella. Il contratto non dice come trattare una cella domestica negativa; il codice di S32-PP1 (technology, copiato
@@ -45,6 +45,7 @@ colonna = "MIN"
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+committente = "Francesco Murano"
+data = "2026-10-16"
+nota = "Decisione del committente Francesco Murano, 16 ottobre 2026 (esame della ricevuta F2, manifest 2193d44e...b4440): APPROVATA come limite dichiarato. Le tre celle B^d negative (2018 MAC->AGR -316, 2018 OTR->MIN -2, 2016 ELC->OTHR -2 milioni) restano come pubblicate o derivate; nessun valore cambia. Diagnostica senza ottimizzazioni: per le origini 2016 e 2018, scarto massimo e totale di x_hat (per ogni W) fra B^d com'e e B^d con quelle tre celle a zero, riportato e non adottato."
