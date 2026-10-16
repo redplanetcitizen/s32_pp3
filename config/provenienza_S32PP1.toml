@@ -76,3 +76,35 @@ origine = "Project.toml"
 destinazione = "Project.toml"
 sha256_origine = "315089e42e21a538fda0ab3fbf1289e4004fd43a88dc4f42ffa60fc853555f87"
 modifica = "nome S32PP1 -> S32PP2 e nuovo uuid; dipendenze e versioni invariate"
+
+# Aggiunti per la F1 (16 ottobre 2026). f1_selector.jl include il file S15 con il percorso relativo ../vendor/s15:
+# la copia sta in src/vendor/s15 perche il file resti invariato.
+[[file]]
+origine = "src/f1_data.jl"
+destinazione = "src/pp1/f1_data.jl"
+sha256_origine = "0ca350326043455a5a1ec245e3b57220264ff0afbd0d2b85a37b355ceaf9eabc"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f1_forecast.jl"
+destinazione = "src/pp1/f1_forecast.jl"
+sha256_origine = "6dbe97d87a7d91abdccf80b205a5223177b1cf1f78ae8dcb57ac1143754a4544"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f1_rules.jl"
+destinazione = "src/pp1/f1_rules.jl"
+sha256_origine = "3ae2f47ccdef3e782154dedae2c365ceba596207e02aa0094b564c299df0e122"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f1_selector.jl"
+destinazione = "src/pp1/f1_selector.jl"
+sha256_origine = "0d9cd40645601d3254a1b966ea557040d7f2aa40a384afdf763effae01437df8"
+modifica = "nessuna"
+
+[[file]]
+origine = "vendor/s15/DemandForecast.jl"
+destinazione = "src/vendor/s15/DemandForecast.jl"
+sha256_origine = "3caed255a143e66c85205f020a8c88719dd72b72dce2e433a25ca1cad20809be"
+modifica = "nessuna"

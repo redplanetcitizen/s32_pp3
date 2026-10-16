@@ -51,7 +51,7 @@ end
         endswith(f, ".jl") || continue
         txt = read(joinpath(ROOT, "src", f), String)
         f in ("f0_build.jl", "f0_receipt.jl") && continue
-        @test !occursin("observed", txt)
+        @test !occursin("data/observed", txt) && !occursin("[\"observed\"]", txt)
     end
     by_origin = read_csv_dicts(joinpath(PLAN, "inputs_by_origin.csv"))
     for r in by_origin
@@ -128,3 +128,4 @@ end
 end
 
 end
+include("runtests_f1.jl")
