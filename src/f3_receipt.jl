@@ -130,8 +130,8 @@ function receipt_text_f3(repo, f3cfg, R, head, dirty, nt)
     l1 = parse(Float64, lvd[("T1_ferma", "L1")]["objective"]); e1 = max(1e-9, 1e-7 * l1); s_t1 = 2 * 4 * e1
     Ct4 = parse(Float64, ocd["T4_catena_dismissione"]["opening_capacity"]); l4 = 0.9 * Ct4 / 8; h_t4 = 8 * (l4 - max(1e-9, 1e-7 * l4)) / 0.9
     p("**Causa, verificata a posteriori senza nuove risoluzioni.** Le soluzioni a mano sono esatte con ε = 0; il par. 5 conserva ogni livello entro ε = max(10⁻⁹, 10⁻⁷|z*|), ",
-      "e il piano dei livelli successivi usa quel margine. In T1 (e nel primo anno di T6) c scende di 4ε₁ = $(round(4e1; sigdigits = 4)): le ore liberate tengono attiva capacità in più, ",
-      "A − x = 20 · 4ε₁ e s* = 2 · 4ε₁ = $(round(s_t1; sigdigits = 6)) contro $(lvd[("T1_ferma", "L3")]["objective"]) osservato; A e F si spostano di $(round(20 * 4e1; sigdigits = 4)). ",
+      "e il piano dei livelli successivi usa quel margine. In T1 (e nel primo anno di T6) c scende di 4ε₁ = $(round(4 * e1; sigdigits = 4)): le ore liberate tengono attiva capacità in più, ",
+      "A − x = 20 · 4ε₁ e s* = 2 · 4ε₁ = $(round(s_t1; sigdigits = 6)) contro $(lvd[("T1_ferma", "L3")]["objective"]) osservato; A e F si spostano di $(round(20 * 4 * e1; sigdigits = 4)). ",
       "In T4 la catena porta lo scarto di T2: C d'apertura = 1,1 × C(t+1) di T2 = $(round(Ct4; digits = 12)) (a mano, con ε = 0, 5,432926829268), λ = 0,9 C/8 e ore minime = 8 (λ − ε)/0,9 = ",
       "$(round(h_t4; digits = 12)) contro $(lvd[("T4_catena_dismissione", "L3")]["objective"]) osservato. ",
       "La classe di V6 in T1 è `riga_piccola` perché x̂^fix = 0 dà G < 1 (regola del par. 8); la classe `non_attivo` scritta a mano era un mio errore, S = 0 coincide. ",
