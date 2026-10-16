@@ -1,7 +1,7 @@
 id = "L-02"
 titolo = "Release dei dati: aggiornamento BEA 2025, non versioni d'epoca"
 tipo = "limite_dichiarato"
-stato = "aperta_da_approvare"
+stato = "approvata"
 input_mancante = """
 Il vincolo temporale (par. 3) chiede che ogni origine usi solo dati pubblicati per anni <= origine. Le tavole archiviate sono
 dell'aggiornamento BEA di settembre 2025 (I-O, GDP by Industry, Fixed Assets), NIPA 2026, G.17 del settembre 2026, BLS letti
@@ -17,6 +17,6 @@ fase_di_risoluzione = "Con l'approvazione della F0"
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+data = "2026-10-16"
+nota = "Approvata come limite dichiarato (receipts/F0/approvazione_F0.toml): versioni riviste 2025, esperimento retrospettivo con informazione rivista, nessun dato aggiustato."

@@ -1,7 +1,7 @@
 id = "L-01"
 titolo = "Aggregazione a S32 degli indici dei prezzi della produzione lorda"
 tipo = "decisione"
-stato = "aperta_da_approvare"
+stato = "approvata"
 input_mancante = """
 Il contratto (par. 6) converte la capacita lasciata da un'origine ai prezzi della successiva con P_j(t+1)/P_j(t), indice dei
 prezzi della produzione lorda dell'industria j aggregato a S32, ma non fissa la formula di aggregazione dei codici Summary."""
@@ -19,6 +19,6 @@ fase_di_risoluzione = "Prima della F2"
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+data = "2026-10-16"
+nota = "Approvata (receipts/F0/approvazione_F0.toml): indice di Fisher dei codici Summary con pesi della produzione lorda nominale di t e t+1, solo dati fino alla nuova origine; Laspeyres e Paasche restano tabulati come confronto."

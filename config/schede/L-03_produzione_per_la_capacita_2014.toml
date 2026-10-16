@@ -1,7 +1,7 @@
 id = "L-03"
 titolo = "Produzione usata nel raccordo della capacita di dicembre 2014"
 tipo = "lacuna_dati"
-stato = "aperta_da_approvare"
+stato = "approvata"
 input_mancante = """
 Il raccordo della capacita di S32-PP1 (F2: scala = produzione dell'anno / media annua di capacita G.17 x utilizzo; C di
 dicembre = scala x capacita G.17 di dicembre) usava la produzione per industria della Make Detail 2017. Per il 2014 non c'e
@@ -21,6 +21,6 @@ fase_di_risoluzione = "Prima della F2"
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+data = "2026-10-16"
+nota = "Approvata (receipts/F0/approvazione_F0.toml): produzione della Use Summary (Total Industry Output) per il raccordo della capacita di dicembre 2014 e per il raccordo osservato del valutatore."

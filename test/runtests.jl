@@ -116,7 +116,15 @@ end
     @test Set(basename(o["path"]) for o in m["observed_outputs"]) == Set(readdir(OBS))
     cards = load_gaps(joinpath(ROOT, "config", "schede"))
     @test sort([c["id"] for c in cards]) == ["L-01", "L-02", "L-03", "P2"]
-    @test all(c -> c["approvazione"]["approvata"] === false && isempty(c["approvazione"]["data"]), cards)
+    # Le approvazioni delle schede vengono solo dalle note del committente.
+    noted = String[]
+    n0 = joinpath(ROOT, "receipts", "F0", "approvazione_F0.toml")
+    isfile(n0) && append!(noted, TOML.parsefile(n0)["schede_approvate"])
+    for c in cards
+        ap = c["approvazione"]
+        @test (ap["approvata"] === true) == (c["id"] in noted)
+        @test ap["approvata"] === true ? !isempty(ap["data"]) && !isempty(strip(ap["nota"])) : isempty(ap["data"])
+    end
 end
 
 end

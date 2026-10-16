@@ -1,0 +1,35 @@
+# Nota di approvazione della fase F0 del contratto S32-PP2 (par. 9), dettata dal committente.
+
+contratto = "S32-PP2"
+fase = "F0"
+stato = "chiusa"
+committente = "Francesco Murano"
+data = "2026-10-16"
+ricevuta = "receipts/F0/ricevuta_F0.md"
+commit_approvato = "5b4f843"
+commit_ricevuta = "d114293"
+tag = "s32-pp2-F0"
+schede_approvate = ["L-01", "L-02", "L-03", "P2"]
+P2_punti_approvati = ["a", "b", "d", "c_solo_totali_per_prodotto"]
+P2_punti_non_valutabili = ["c_ripartizione_per_industria_utilizzatrice"]
+consumi_pubblici = "definizione di S32-PP1 (scheda L03 di quel contratto): sola serie GOV"
+
+testo = """
+Approvazione della ricevuta F0 di S32-PP2 (commit 5b4f84385358).
+F0: APPROVATA.
+Schede:
+- L-01: APPROVATA. Indice di Fisher dei codici Summary con pesi della produzione lorda nominale di t e t+1, solo dati
+  fino alla nuova origine; Laspeyres e Paasche restano tabulati come confronto.
+- L-02: APPROVATA come limite dichiarato: versioni riviste 2025, esperimento retrospettivo con informazione rivista,
+  nessun dato aggiustato.
+- L-03: APPROVATA. Produzione della Use Summary (Total Industry Output) per il raccordo della capacità di dicembre 2014 e
+  per il raccordo osservato del valutatore.
+- P2: punti (a), (b) e (d) APPROVATI. Punto (c) APPROVATO solo per i totali per prodotto da −F050; la ripartizione per
+  industria utilizzatrice delle righe con "..." che nascondono valori (import 211 in 16 anni, Used 2012) resta non
+  valutabile. Prima che la F2 calcoli quote d'importazione e s̄*, presenta una scheda con regola, fonte ed effetto
+  quantitativo su MIN.
+Consumi pubblici: si conferma la definizione di S32-PP1 (scheda L03 di quel contratto, sola serie GOV), come richiesto
+dal §2 del contratto («come in S32-PP1») e dalla prova ponte. Una definizione diversa richiede un emendamento.
+Avvia la F1 (§9): previsioni R0 per origine e orizzonte fino a 4 anni ai prezzi dell'origine; valutazione a posteriori
+degli orizzonti 3 e 4, solo descrittiva, R0 non si riseleziona. Nessuna ottimizzazione. Consegna la ricevuta F1 e
+fermati."""

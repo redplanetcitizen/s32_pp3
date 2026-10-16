@@ -1,7 +1,7 @@
 id = "P2"
 titolo = "Dati mancanti: celle con tre puntini e codici Summary suddivisi"
 tipo = "lacuna_dati"
-stato = "aperta_da_approvare"
+stato = "approvata_in_parte"
 input_mancante = """
 (1) Le celle "..." delle tavole Summary Use, Make e matrice import, 1997-2018 per il piano e 2015-2019 per il valutatore:
 la fonte non dichiara che valgano zero. (2) I codici Summary 23, 5412OP e 81 contengono piu gruppi S32 (23: BMR e CONR; 5412OP: ENG e PBSR; 81: AVM, EPM, IMM e OTHR)
@@ -41,6 +41,6 @@ fase_di_risoluzione = "Prima della F1 (consumi) e della F2 (coefficienti)"
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+data = "2026-10-16"
+nota = "Approvata in parte (receipts/F0/approvazione_F0.toml): punti (a), (b) e (d) approvati; punto (c) approvato solo per i totali per prodotto da -F050. La ripartizione per industria utilizzatrice delle righe con \"...\" che nascondono valori (import 211 in 16 anni, Used 2012) resta non valutabile. Prima che la F2 calcoli quote d'importazione e s_bar*, va presentata una scheda con regola, fonte ed effetto quantitativo su MIN."
