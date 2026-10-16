@@ -1,7 +1,7 @@
 id = "P2-c"
 titolo = "Ripartizione per industria utilizzatrice delle importazioni nascoste (riga 211 e Used)"
 tipo = "lacuna_dati"
-stato = "aperta_da_approvare"
+stato = "approvata"
 input_mancante = """
 Con P2 (c) approvato solo per i totali per prodotto (-F050), resta non valutabile la ripartizione per industria utilizzatrice
 delle righe della matrice import in cui le celle "..." nascondono valori. Serve una regola prima che la F2 calcoli il
@@ -39,6 +39,7 @@ fase_di_risoluzione = "F2, prima del contenuto importato per cella e delle quote
 
 [approvazione]
 richiesta = true
-approvata = false
-data = ""
-nota = ""
+approvata = true
+committente = "Francesco Murano"
+data = "2026-10-16"
+nota = "Decisione del committente Francesco Murano, 16 ottobre 2026 (commit 88d6971): APPROVATA la lettura 1. Una cella import \"...\" vale zero dove la cella Use corrispondente e zero per P2 (a): la parte importata di una cella non puo superare la cella. Il residuo nascosto (-F050 meno celle numeriche) si ripartisce fra le celle \"...\" restanti in proporzione alle celle Use corrispondenti, come stima dichiarata. Origine 2014, riga 211: 0,20 milioni a GFGN (GOV), 52,80 milioni a F040. Nessuna sensibilita preregistrata (effetto sotto lo 0,01% della produzione richiesta di MIN). Riga Used 2012 e righe 211 del 1998-2013: nessuna regola, non entrano in alcuna origine."

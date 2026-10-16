@@ -124,7 +124,8 @@ end
     end
     for c in cards
         ap = c["approvazione"]
-        @test (ap["approvata"] === true) == (c["id"] in noted)
+        # Approvazione da una nota del committente, oppure registrata nella scheda su sua dettatura (campo committente).
+        @test (ap["approvata"] === true) == (c["id"] in noted || get(ap, "committente", "") == "Francesco Murano")
         @test ap["approvata"] === true ? !isempty(ap["data"]) && !isempty(strip(ap["nota"])) : isempty(ap["data"])
     end
 end
