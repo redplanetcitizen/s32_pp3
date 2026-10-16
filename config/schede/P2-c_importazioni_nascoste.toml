@@ -1,0 +1,44 @@
+id = "P2-c"
+titolo = "Ripartizione per industria utilizzatrice delle importazioni nascoste (riga 211 e Used)"
+tipo = "lacuna_dati"
+stato = "aperta_da_approvare"
+input_mancante = """
+Con P2 (c) approvato solo per i totali per prodotto (-F050), resta non valutabile la ripartizione per industria utilizzatrice
+delle righe della matrice import in cui le celle "..." nascondono valori. Serve una regola prima che la F2 calcoli il
+contenuto importato per cella, cioe i coefficienti domestici B^d della chiusura terminale T1-T5 dell'origine interessata."""
+evidenza = """
+receipts/F2/P2c_righe_con_valori_nascosti.csv e P2c_riga_211_2014.csv (script scripts/evidence_p2c.jl, solo tavole fino al
+2014). Righe che non verificano 1997-2018: import 211 in 16 anni (1998-2010, 2012-2014; nascosti da 30 a 3.026 milioni) e
+Used nel 2012 (29 milioni). Fra le tavole delle origini 2014-2018 e interessata solo quella del 2014: riga 211, -F050 =
+276.357, celle numeriche 276.304, nascosti 53 milioni (0,019% delle importazioni della riga; 0,019% delle importazioni di
+MIN, 284.258). Le righe 211 del 2015-2018 verificano. Gli anni 1998-2013 e la riga Used 2012 non entrano in nessuna origine:
+i coefficienti sono dell'anno d'origine, e s_bar* e B_est usano i totali per prodotto gia approvati; Used e un conto
+separato, non un prodotto S32.
+Nel 2014 le 45 celle "..." della riga 211 corrispondono nella Use a 43 celle "..." (zero per P2 (a), colonne verificate) e
+a 2 celle numeriche: GFGN (amministrazione federale non militare, gruppo GOV) 94 milioni e F040 (esportazioni) 24.313."""
+istanze_bloccate = """
+Contenuto importato della riga MIN nell'origine 2014, quindi B^d e x_hat terminale dell'origine 2014: senza una regola
+l'origine 2014 e le esecuzioni a valle di ogni catena non sono valutabili (contratto, par. 10). Nessun effetto su s_bar*,
+B_est e quote d'importazione per prodotto (totali -F050)."""
+proxy_proposta = """
+Proposta (lettura 1): (i) una cella import "..." vale zero dove la cella Use corrispondente e zero per P2 (a): la matrice
+import e la parte importata di ogni cella Use e non puo superarla; (ii) il residuo nascosto (-F050 meno celle numeriche)
+si ripartisce fra le celle "..." restanti in proporzione alle celle Use corrispondenti, come stima dichiarata.
+Origine 2014, riga 211: 0,20 milioni a GFGN (GOV) e 52,80 alle riesportazioni (F040).
+Effetto su MIN: il coefficiente domestico B^d(MIN, GOV) cambia di 0,20 / 3.497.113 = 5,8e-8; l'uso intermedio totale
+del prodotto MIN (713.826) e toccato per lo 0,00003%. La parte in F040 non entra nella chiusura terminale, che separa la quota
+importata della domanda finale per prodotto e non per colonna.
+Confronti, non proposti: lettura 2, tutto il residuo all'industria (GFGN) e nulla alle riesportazioni: B^d(MIN, GOV) da
+0,008824 a 0,008809 (-1,5e-5), 0,0074% dell'uso intermedio totale di MIN; limite superiore dell'effetto sulla produzione
+richiesta di MIN dell'ordine di 53 milioni per i moltiplicatori, sotto lo 0,01% della produzione 2014 (727.643).
+Lettura 3, residuo lasciato fuori: equivale a contarlo zero, vietato dal par. 3; differisce dalla lettura 1 di 0,20 milioni
+nell'uso intermedio. Riga Used 2012: nessuna regola necessaria, perche non entra in alcuna origine."""
+fonte_proxy = "Matrice import e Use Summary 2014 (ZIP BEA d'archivio, release 2025)"
+sensibilita_preregistrata = "Nessuna: le letture differiscono di meno dello 0,01% sulla produzione richiesta di MIN."
+fase_di_risoluzione = "F2, prima del contenuto importato per cella e delle quote d'importazione"
+
+[approvazione]
+richiesta = true
+approvata = false
+data = ""
+nota = ""
