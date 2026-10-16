@@ -209,6 +209,9 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
     W("L3_L4_references_by_origin.csv", ["origin", "family", "row", "reference", "formula", "status"], refrows)
     W("provenance_by_origin.csv", PROV_HEADER, provrows)
 
+    # Negative domestic coefficients (card L-04): reported, not changed.
+    negbd = [r for r in mxrows if r[2] == "Bd" && r[5] < 0]
+
     # Check only (not an input): origin 2017 against the approved F2 of S32-PP1 (Detail 2017), read from its immutable repository.
     chk, pp1files = pp1_check_2017(normpath(joinpath(repo, "..", "s32_pp1")), caprows, hrows_all, mrows_all)
     W("check_origin_2017_vs_S32PP1.csv", ["parameter", "key", "pp2_origin_2017", "pp1_f2", "relative_difference"], chk)
@@ -221,7 +224,7 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
                          "max_read" => maximum(rl), "summ" => summ, "caprows" => caprows, "improws" => improws, "brows" => brows,
                          "fisrows" => fisrows, "trows" => trows, "hrows" => hrows_all, "diagrows" => diagrows, "p2rows" => p2rows,
                          "sprows" => sprows, "refrows" => refrows, "f0_manifest" => m0, "f1_manifest" => m1,
-                         "chk" => chk, "pp1files" => pp1files, "regrows" => regrows, "vrows" => vrows, "pairrows" => pairrows)
+                         "chk" => chk, "pp1files" => pp1files, "negbd" => negbd, "regrows" => regrows, "vrows" => vrows, "pairrows" => pairrows)
     write_receipt_f2(repo, f2cfg, R)
     return R
 end

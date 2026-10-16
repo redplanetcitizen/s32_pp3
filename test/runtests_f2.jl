@@ -85,7 +85,11 @@ end
     @test Set(r["method"] for r in f2("split_log.csv")) ⊆ Set(["blocco_benchmark", "marginale_benchmark", "F050_coerente_con_le_celle"])
     mx = f2("matrices_by_origin.csv")
     @test length(mx) == length(O) * 5 * 32^2
-    @test all(r -> num(r["value"]) >= 0, (r for r in mx if r["matrix"] in ("B", "Bd", "D", "L")))
+    @test all(r -> num(r["value"]) >= 0, (r for r in mx if r["matrix"] in ("B", "D", "L")))
+    # B^d negativo solo nelle celle registrate nella scheda L-04 (in attesa di decisione).
+    l04 = only(c for c in load_gaps(joinpath(ROOT, "config", "schede")) if c["id"] == "L-04")
+    neg = Set((parse(Int, r["origin"]), r["row"], r["col"]) for r in mx if r["matrix"] == "Bd" && num(r["value"]) < 0)
+    @test neg == Set((c["origine"], c["riga"], c["colonna"]) for c in l04["celle"])
     diag = f2("closure_diagnostics_by_origin.csv")
     @test all(r -> num(r["value"]) < 1, (r for r in diag if r["item"] == "spectral_radius_DBd"))
 end
@@ -117,7 +121,10 @@ end
 @testset "Controllo all'origine 2017 con S32-PP1" begin
     chk = f2("check_origin_2017_vs_S32PP1.csv")
     @test all(r -> abs(num(r["relative_difference"])) <= 1e-12, (r for r in chk if r["parameter"] in ("ubar", "d")))
-    @test all(r -> abs(num(r["relative_difference"])) <= 1e-5, (r for r in chk if r["parameter"] == "l"))
+    # l: stesse ore; la produzione dei gruppi figli dei codici suddivisi viene dalla Summary e non dalla Detail.
+    kids = Set(g for p in keys(cls.split_detail) for g in S32PP2.split_groups(cls, p))
+    @test all(r -> abs(num(r["relative_difference"])) <= 1e-6, (r for r in chk if r["parameter"] == "l" && !(r["key"] in kids)))
+    @test all(r -> abs(num(r["relative_difference"])) <= 1e-4, (r for r in chk if r["parameter"] == "l" && r["key"] in kids))
 end
 
 @testset "Ricevuta F2" begin

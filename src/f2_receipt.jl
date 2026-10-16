@@ -165,6 +165,11 @@ function receipt_text_f2(f2cfg, R, head, dirty)
     p()
     p("## 10. Limiti e segnalazioni")
     p()
+    p("- **Nuova scheda L-04, da decidere** (`config/schede/L-04_coefficienti_domestici_negativi.toml`): B^d è negativo in $(length(R["negbd"])) celle, ",
+      join(["origine $(r[1]) $(r[3]) → $(r[4]) ($(replace(string(round(r[5]; sigdigits = 3)), "." => ",")))" for r in R["negbd"]], "; "),
+      ". Nel 2018 MAC → AGR la cella import pubblicata supera la cella Use (1.738 contro 1.422 milioni sui due codici di AGR); OTR → MIN è un arrotondamento (3 contro 1); ",
+      "nel 2016 ELC → OTHR nasce dalla suddivisione di 81 con blocchi Detail diversi per Use e Import. Proposta: tenerle come limite dichiarato (L ≥ 0 e x̂ ≥ 0 verificati). ",
+      "Senza approvazione le origini 2016 e 2018 non sono valutabili (par. 10). Nessun valore è stato cambiato.")
     p("- **L-02**: stock, ammortamenti e investimenti Fixed Assets sono dell'annata 2025 per ogni origine (valori rivisti dopo τ): limite dichiarato e approvato.")
     p("- **Offerta di lavoro H**: non è nell'elenco della F2 (par. 9) né nelle istruzioni di avvio; la serie è nel pacchetto F0 e la regola (R0 con ripiego) è fissata dal par. 3. Va indicato in quale fase calcolarla.")
     p("- **Consumo pubblico**: la previsione decrescente alle origini 2014–2015 è una proprietà di R0 (nota di approvazione F1) e entra in x̂^cons; il rapporto finale la distinguerà dagli effetti del piano.")

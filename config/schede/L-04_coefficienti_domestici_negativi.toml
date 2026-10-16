@@ -1,0 +1,50 @@
+id = "L-04"
+titolo = "Coefficienti domestici B^d negativi in tre celle delle origini 2016 e 2018"
+tipo = "lacuna_dati"
+stato = "proposta"
+input_mancante = """
+Nella F2 il coefficiente domestico B^d = (Use - Import) / x risulta negativo in tre celle: la parte importata supera l'uso
+totale della cella. Il contratto non dice come trattare una cella domestica negativa; il codice di S32-PP1 (technology, copiato
+invariato) la accetta senza segnalarla. Emersa dalla prova della F2 che presumeva B^d >= 0."""
+evidenza = """
+data/plan/f2/matrices_by_origin.csv (matrice Bd) e s32_vectors_by_origin.csv; celle BEA lette con le stesse funzioni della F2.
+(1) Origine 2018, MAC -> AGR: Use Summary 2018 riga 333, colonne 111CA = 1.382 e 113FF = 40; matrice import 1.718 e 20.
+Parte domestica -316 milioni (B^d = -0,000705; 0,08% della produzione di MAC). E un dato pubblicato, non una suddivisione.
+(2) Origine 2018, OTR -> MIN: riga 3364OT, colonna 212: Use 1, import 3; parte domestica -2 milioni (arrotondamento).
+(3) Origine 2016, ELC -> OTHR: riga 334, colonna 81: Use 3.989, import 2.502 (positiva nella Summary); la suddivisione di 81
+con i blocchi della Detail 2012 (Use e Import ciascuna con il proprio blocco, P2 (d)) da a OTHR 210,59 di uso e 212,59 di
+importazioni: parte domestica -2,01 milioni. Nasce dal metodo di suddivisione, non dal dato.
+Effetti verificati in tutte le origini: L = (I - D B^d)^-1 non negativa, raggio spettrale di D B^d sotto 0,44, nessuna parte
+terminale x_hat negativa (prove della F2)."""
+istanze_bloccate = """
+Coefficienti B^d e chiusura terminale delle origini 2016 e 2018, quindi le loro esecuzioni e quelle a valle nella catena."""
+proxy_proposta = """
+Proposta (lettura 1): tenere le tre celle come derivate dalle tavole, con B^d negativo, come limite dichiarato. La chiusura
+resta valida (L >= 0, x_hat >= 0) e l'effetto e piccolo: la cella maggiore (-316 milioni) e lo 0,08% della produzione di MAC.
+Confronto, non proposto (lettura 2): porre la cella import pari alla cella Use (parte domestica zero) nelle tre celle; cambia
+le importazioni del prodotto rispetto a -F050 della matrice (MAC 2018 di 316 milioni, OTR 2 e ELC 2) e quindi B_est, che e la
+somma delle importazioni del LP."""
+fonte_proxy = "Use Summary e matrice import Summary 2016 e 2018; Use e import Detail 2012 per la suddivisione di 81 (ZIP BEA d'archivio, release 2025)"
+sensibilita_preregistrata = "Nessuna proposta: le due letture differiscono di meno dello 0,1% sulla produzione richiesta di MAC."
+fase_di_risoluzione = "F2, prima dell'approvazione della tabella dei parametri"
+
+[[celle]]
+origine = 2016
+riga = "ELC"
+colonna = "OTHR"
+
+[[celle]]
+origine = 2018
+riga = "MAC"
+colonna = "AGR"
+
+[[celle]]
+origine = 2018
+riga = "OTR"
+colonna = "MIN"
+
+[approvazione]
+richiesta = true
+approvata = false
+data = ""
+nota = ""
