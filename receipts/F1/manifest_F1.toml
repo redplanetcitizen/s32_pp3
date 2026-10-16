@@ -1,0 +1,93 @@
+built_utc = "2026-10-16T12:10:15.213"
+contract = "S32-PP2"
+git_head_at_build = "ba7eb07e2ea38733dc8eb8f992da449a53ba1350"
+git_uncommitted_code_changes_at_build = []
+lp_solves = 0
+max_year_read = 2018
+phase = "F1"
+rule = "R0"
+rule_reselected = false
+status = "delivered_pending_approval"
+
+[code]
+"Manifest.toml" = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+"Project.toml" = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+"scripts/build_f0.jl" = "e6c2becd2c5c389cd5179520eacec86dde1f6a79f4418b37fec3addf6a584899"
+"scripts/build_f1.jl" = "01803a4748fef8d6657d0a37baa8472913914c0e8e3f8e030efa1f4749131af8"
+"src/S32PP2.jl" = "20a00d426fc1413f9e045f8f070acb3f91966a2c427844a4ab3946eb28bd4109"
+"src/f0_build.jl" = "12bb531e86cb204e39bbba7e6281c0daa03381a3a07051615e615b57e60afa13"
+"src/f0_receipt.jl" = "7fb4ae00c5730be3a84876979c40b3e8cc3a077a4316a87b9d763e7a273bea7e"
+"src/f0_series.jl" = "4ddafb8ef0ad10ad3dcaccc13fe94b2cc6be5ed9b3cfe6b3ac91129da2faf788"
+"src/f0_tables.jl" = "42d402f82349e3c5aa74d58d15c296c8596cdef75d3bb9d9f3916c87ed9a4ff5"
+"src/f1_build.jl" = "6c8cc99c71361854dd4cb5751803fede101d7e4bb8183af0b29257669c618cb4"
+"src/f1_receipt.jl" = "93e4df1e5d1245a649c2f7c75e01341f597b1c44315991c6bf7401bda80b5e2d"
+"src/pp1/availability.jl" = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
+"src/pp1/bea_io.jl" = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
+"src/pp1/classification.jl" = "b74d598406700dd0c8cf8b23fdf39fdbd722ea027610aa28d0338ac0ea1485f5"
+"src/pp1/csvio.jl" = "f158bca2634ce3f0a3025d72688045bcbc3efaae4000503757d1b9944a4be96e"
+"src/pp1/f1_data.jl" = "0ca350326043455a5a1ec245e3b57220264ff0afbd0d2b85a37b355ceaf9eabc"
+"src/pp1/f1_forecast.jl" = "6dbe97d87a7d91abdccf80b205a5223177b1cf1f78ae8dcb57ac1143754a4544"
+"src/pp1/f1_rules.jl" = "3ae2f47ccdef3e782154dedae2c365ceba596207e02aa0094b564c299df0e122"
+"src/pp1/f1_selector.jl" = "0d9cd40645601d3254a1b966ea557040d7f2aa40a384afdf763effae01437df8"
+"src/pp1/f2_capacity.jl" = "9c6003e9d032bb646f1d3e5b7dac25d36342b3ee26fb2a29bc281d874bf9b318"
+"src/pp1/gaps.jl" = "e5d939819fc1b03188c293ce1e57a22a1a829279e1d0419c759ebeb1c291932b"
+"src/pp1/receipt.jl" = "eef3539493772763ac7742e35597e773f7ee81b9fb4834a7744227fbbaadec09"
+"src/pp1/sources.jl" = "40551c2093e7129e283f3a54a6d973cf29a9b8a36754523973daed1a4b2d3307"
+
+[inputs]
+"config/f0.toml" = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
+"config/f1.toml" = "c6f07abaa47c6c6515f1d76226a2be45ccbd480cf8d940c86f49178fb5405f39"
+"config/provenienza_S32PP1.toml" = "3cf0cf70bc07c12f47d8e3e3f634070c0d632d5af07d9fe9b24e158c247d29a9"
+"config/s32_classification.toml" = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+"config/sources.toml" = "c70748571af459a9424d8f6d74aa4c97a7c706ea7e153ca7385fab764ca6688c"
+"receipts/F0/manifest_F0.toml" = "f7e3cee257605c6acdd9a952c8c258d2d46607bab84d2a72ac7a4678ee8c44d3"
+"src/vendor/s15/DemandForecast.jl" = "3caed255a143e66c85205f020a8c88719dd72b72dce2e433a25ca1cad20809be"
+
+[[plan_outputs]]
+bytes = 15947
+path = "data/plan/f1\\condition_b_benchmarks.csv"
+sha256 = "a7cc5b9d058cde61607ce6232e5a19e1956fe334bac838412fe84250ef13f2b6"
+[[plan_outputs]]
+bytes = 95583
+path = "data/plan/f1\\condition_b_strict_reading.csv"
+sha256 = "27e7e8516589111b45e4719962650caba6597eb102014f0854cb009568281057"
+[[plan_outputs]]
+bytes = 13474
+path = "data/plan/f1\\deflator_weights_vs_use.csv"
+sha256 = "cafbea9e1d0e6cc17da8c12775a3c09e1527bede3d1ff8fe87dfa341184c33b7"
+[[plan_outputs]]
+bytes = 245073
+path = "data/plan/f1\\evaluation_series.csv"
+sha256 = "88131634ad8084309231a5f708358a0dc2e3b548cd1546d659754f2be760fe06"
+[[plan_outputs]]
+bytes = 671
+path = "data/plan/f1\\evaluation_wape.csv"
+sha256 = "8dc9091d428d34372b22c7ca2275593f94c293f7725fe9148dca89fa42652283"
+[[plan_outputs]]
+bytes = 2962
+path = "data/plan/f1\\evaluation_wape_by_origin_cutoff.csv"
+sha256 = "95d800dded23339cbb250f0b9d19a8011a0c11e8b3ac73794ee3df76911579fc"
+[[plan_outputs]]
+bytes = 1432
+path = "data/plan/f1\\forecast_units.csv"
+sha256 = "596d3eff95edc86a53048b2e9a30d5eb55747bb1cbb9317a4fa82bae20f454d6"
+[[plan_outputs]]
+bytes = 41961
+path = "data/plan/f1\\forecasts_R0.csv"
+sha256 = "81f23bb44959178a8e810d1a7f5be24c211bc87d330fe0d7f0729e51ba92954b"
+[[plan_outputs]]
+bytes = 48765
+path = "data/plan/f1\\forecasts_R0_units.csv"
+sha256 = "1dca997b15a5ba756472fdb2720581fb3aacde520869bdd1ac8bc71c882434b0"
+[[plan_outputs]]
+bytes = 24605
+path = "data/plan/f1\\nominal_by_unit.csv"
+sha256 = "8e80b55c3418675d5621a32b23c8b61a853b93e756cdc050302a9aba1dc2dcef"
+[[plan_outputs]]
+bytes = 3786
+path = "data/plan/f1\\read_log.csv"
+sha256 = "001e602fc2b43c22bf98eb2f5ad483a0679440dfad6b32532c440e9779013bf6"
+[[plan_outputs]]
+bytes = 1270
+path = "data/plan/f1\\split_shares.csv"
+sha256 = "98c201dd0090fc0b4b3cfd505107b71869d049476b254d906947ce24c0dbc0c4"
