@@ -1,0 +1,26 @@
+id = "L-03"
+titolo = "Produzione usata nel raccordo della capacita di dicembre 2014"
+tipo = "lacuna_dati"
+stato = "aperta_da_approvare"
+input_mancante = """
+Il raccordo della capacita di S32-PP1 (F2: scala = produzione dell'anno / media annua di capacita G.17 x utilizzo; C di
+dicembre = scala x capacita G.17 di dicembre) usava la produzione per industria della Make Detail 2017. Per il 2014 non c'e
+una tavola Detail: esiste solo la Summary. Nel raccordo entrano G.17 e produzione; le Fixed Assets entrano nel kappa (F2),
+non in C."""
+evidenza = """
+data/plan/f0/capacity_opening_december_2014.csv (solo dati del 2014). Controllo del metodo sul dicembre 2017, dove esistono
+entrambe le basi: con la produzione Summary la capacita differisce dai valori approvati di S32-PP1 (Make Detail) al massimo
+dello 0,85% (FAB), poi MET 0,34%, PLR 0,11%, MOT 0,11%, MAC 0,06%; gli altri settori entro lo 0,02%."""
+istanze_bloccate = "Capacita d'apertura dell'origine 2014, quindi tutta la catena di ogni configurazione"
+proxy_proposta = """
+Produzione per industria della Use Summary dell'anno (riga Total Industry Output, totale pubblicato) per il dicembre 2014 e
+per il raccordo osservato 2015-2019 del valutatore, con la stessa formula di S32-PP1."""
+fonte_proxy = "BEA Use Summary (release 2025); Fed G.17 capacita e utilizzo (release del settembre 2026)"
+sensibilita_preregistrata = "Nessuna."
+fase_di_risoluzione = "Prima della F2"
+
+[approvazione]
+richiesta = true
+approvata = false
+data = ""
+nota = ""

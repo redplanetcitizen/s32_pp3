@@ -1,0 +1,24 @@
+id = "L-01"
+titolo = "Aggregazione a S32 degli indici dei prezzi della produzione lorda"
+tipo = "decisione"
+stato = "aperta_da_approvare"
+input_mancante = """
+Il contratto (par. 6) converte la capacita lasciata da un'origine ai prezzi della successiva con P_j(t+1)/P_j(t), indice dei
+prezzi della produzione lorda dell'industria j aggregato a S32, ma non fissa la formula di aggregazione dei codici Summary."""
+evidenza = """
+data/plan/f0/capacity_price_factors_proposals.csv e go_price_index_summary.csv (GDP by Industry, tavole 18 e 15, anni <= 2018).
+Per 10 degli 11 settori di capacita il settore e un solo codice Summary: le tre formule coincidono. Differiscono solo per
+MIN (211, 212, 213): 2014-2015 Laspeyres 0,7235, Paasche 0,7143, Fisher 0,7189; negli anni seguenti lo scarto e minore."""
+istanze_bloccate = "Conversione della capacita fra le origini 2014-2018 (tutte le configurazioni, dall'origine 2015)"
+proxy_proposta = """
+Indice di Fisher dei codici Summary del settore, con pesi della produzione lorda nominale degli anni t e t+1 (coerente con gli
+indici a catena del BEA). Alla nuova origine t+1 usa solo dati fino a t+1. Laspeyres e Paasche restano tabulati come confronto."""
+fonte_proxy = "BEA GDP by Industry, tavole 18 (indici dei prezzi della produzione lorda) e 15 (produzione lorda), release 2025"
+sensibilita_preregistrata = "Nessuna variante preregistrata: lo scarto fra le formule riguarda solo MIN."
+fase_di_risoluzione = "Prima della F2"
+
+[approvazione]
+richiesta = true
+approvata = false
+data = ""
+nota = ""

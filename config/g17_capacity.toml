@@ -1,0 +1,77 @@
+# Corrispondenze G.17 degli 11 settori con capacita attiva (contratto, par. 2: "raccordo G.17 verificato").
+# Origine: tools/quantify_s32_capacity_parameters.py (MATCHES) e Verifica apertura 2018.
+# F0 controlla solo la presenza delle serie nei file archiviati per il 1997-2017; nessun valore e ricalcolato.
+
+[[match]]
+s32 = "MIN"
+g17 = "G21"
+bea_go = "21"
+[[match]]
+s32 = "MET"
+g17 = "G331"
+bea_go = "331"
+[[match]]
+s32 = "FAB"
+g17 = "G332"
+bea_go = "332"
+[[match]]
+s32 = "MAC"
+g17 = "G333"
+bea_go = "333"
+[[match]]
+s32 = "ELC"
+g17 = "G334"
+bea_go = "334"
+[[match]]
+s32 = "ELT"
+g17 = "G335"
+bea_go = "335"
+[[match]]
+s32 = "MOT"
+g17 = "G3361T3"
+bea_go = "3361MV"
+[[match]]
+s32 = "OTR"
+g17 = "G3364T9"
+bea_go = "3364OT"
+[[match]]
+s32 = "NMM"
+g17 = "G327"
+bea_go = "327"
+[[match]]
+s32 = "CHE"
+g17 = "G325"
+bea_go = "325"
+[[match]]
+s32 = "PLR"
+g17 = "G326"
+bea_go = "326"
+
+# Componenti di MANR: solo per la variante composita, non per la configurazione centrale.
+[[manr_component]]
+g17 = "G321"
+bea_go = "321"
+[[manr_component]]
+g17 = "G311A2"
+bea_go = "311FT"
+[[manr_component]]
+g17 = "G313A4"
+bea_go = "313TT"
+[[manr_component]]
+g17 = "G315A6"
+bea_go = "315AL"
+[[manr_component]]
+g17 = "G322"
+bea_go = "322"
+[[manr_component]]
+g17 = "G323"
+bea_go = "323"
+[[manr_component]]
+g17 = "G324"
+bea_go = "324"
+[[manr_component]]
+g17 = "G337"
+bea_go = "337"
+[[manr_component]]
+g17 = "G339"
+bea_go = "339"

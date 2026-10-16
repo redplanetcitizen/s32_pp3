@@ -1,0 +1,78 @@
+# Codice e configurazione riusati da S32-PP1 (contratto S32-PP2, par. 0): copiati da git al commit indicato,
+# byte per byte. Ogni modifica e dichiarata qui; i file sotto src/pp1 non si modificano.
+
+origine_repository = "motore_piano/s32_pp1"
+origine_commit = "b1260fbdc0e1e231bfa866f7d2ced28aab36a29a"
+origine_tag = "s32-pp1-F6"
+
+[[file]]
+origine = "src/csvio.jl"
+destinazione = "src/pp1/csvio.jl"
+sha256_origine = "f158bca2634ce3f0a3025d72688045bcbc3efaae4000503757d1b9944a4be96e"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/sources.jl"
+destinazione = "src/pp1/sources.jl"
+sha256_origine = "40551c2093e7129e283f3a54a6d973cf29a9b8a36754523973daed1a4b2d3307"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/bea_io.jl"
+destinazione = "src/pp1/bea_io.jl"
+sha256_origine = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/classification.jl"
+destinazione = "src/pp1/classification.jl"
+sha256_origine = "b74d598406700dd0c8cf8b23fdf39fdbd722ea027610aa28d0338ac0ea1485f5"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/availability.jl"
+destinazione = "src/pp1/availability.jl"
+sha256_origine = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f2_capacity.jl"
+destinazione = "src/pp1/f2_capacity.jl"
+sha256_origine = "9c6003e9d032bb646f1d3e5b7dac25d36342b3ee26fb2a29bc281d874bf9b318"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/gaps.jl"
+destinazione = "src/pp1/gaps.jl"
+sha256_origine = "e5d939819fc1b03188c293ce1e57a22a1a829279e1d0419c759ebeb1c291932b"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/receipt.jl"
+destinazione = "src/pp1/receipt.jl"
+sha256_origine = "eef3539493772763ac7742e35597e773f7ee81b9fb4834a7744227fbbaadec09"
+modifica = "nessuna"
+
+[[file]]
+origine = "config/s32_classification.toml"
+destinazione = "config/s32_classification.toml"
+sha256_origine = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+modifica = "nessuna"
+
+[[file]]
+origine = "config/g17_capacity.toml"
+destinazione = "config/g17_capacity.toml"
+sha256_origine = "e918a5a1acfc65151417a0b3ce8d02ccceb746b61c4b12e1959f58278c8707f1"
+modifica = "nessuna"
+
+[[file]]
+origine = "Manifest.toml"
+destinazione = "Manifest.toml"
+sha256_origine = "9bbb764eb5a02ec1a0a1cbd57077b8c84e48956f8d47c31a17fe2bdc25523345"
+modifica = "project_hash e voce del pacchetto stesso (nome S32PP2, uuid, dipendenze dichiarate) aggiornati da Pkg.resolve dopo il cambio di nome; versioni di tutte le dipendenze invariate"
+
+[[file]]
+origine = "Project.toml"
+destinazione = "Project.toml"
+sha256_origine = "315089e42e21a538fda0ab3fbf1289e4004fd43a88dc4f42ffa60fc853555f87"
+modifica = "nome S32PP1 -> S32PP2 e nuovo uuid; dipendenze e versioni invariate"

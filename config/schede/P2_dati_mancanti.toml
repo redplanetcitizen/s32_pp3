@@ -1,0 +1,46 @@
+id = "P2"
+titolo = "Dati mancanti: celle con tre puntini e codici Summary suddivisi"
+tipo = "lacuna_dati"
+stato = "aperta_da_approvare"
+input_mancante = """
+(1) Le celle "..." delle tavole Summary Use, Make e matrice import, 1997-2018 per il piano e 2015-2019 per il valutatore:
+la fonte non dichiara che valgano zero. (2) I codici Summary 23, 5412OP e 81 contengono piu gruppi S32 (23: BMR e CONR; 5412OP: ENG e PBSR; 81: AVM, EPM, IMM e OTHR)
+che le tavole annuali Summary non separano."""
+evidenza = """
+data/plan/f0/line_checks.csv, use_s32.csv, make_s32.csv, import_s32.csv, consumption_s32.csv.
+Righe di totale 1997-2018: 4.757 linee su 5.214 hanno il totale pubblicato uguale alla somma delle celle numeriche entro
+l'arrotondamento (le celle "..." non vi contribuiscono). 17 no: la riga import 211 in 16 anni (celle numeriche sotto -F050
+di 30-3.026 milioni: i "..." nascondono valori, come gia trovato in S32-PP1 F3) e la riga import Used nel 2012 (-29).
+440 linee senza totale numerico: le 20 righe import con -F050 anch'esso "..." (23, 441, 445, 452, 485, 486, 493, 4A0,
+525, 532RL, 55, 624, 721, 722, GFGD, GFGN, GSLE, GSLG, HS, ORE) in ogni anno.
+Origine 2014: Use 731 valori S32 su 1.440 contengono "...", tutti in linee verificate; Make 622 su 840, tutti verificati;
+import 965 su 1.440, di cui 503 verificati e 462 no. Consumi: famiglie 5 valori S32 su 30 con "...", pubblico 30 su 30,
+tutti in colonne verificate. I totali pubblicati (produzione per industria e per prodotto, -F050) non hanno "..." tranne
+le 9 voci S32 delle righe import con -F050 "..."."""
+istanze_bloccate = """
+Ogni valore con stato puntini_P2_* e ogni riga o colonna SPLIT_23, SPLIT_5412OP, SPLIT_81, per tutte le origini 2014-2018:
+coefficienti B e D, quote d'importazione, serie dei consumi. Senza approvazione, origini ed esecuzioni a valle non sono
+valutabili (contratto, par. 10)."""
+proxy_proposta = """
+(a) Regola L02 di S32-PP1 estesa alle tre tavole: "..." vale zero solo dove il totale pubblicato della linea (colonna di
+Use e Make, riga della matrice import) coincide con la somma delle celle numeriche entro l'arrotondamento; nelle colonne
+di consumo degli anni benchmark vale anche la condizione (b) di L02 (figli Detail tutti vuoti), da verificare nella F1.
+Il valore risultante e gia calcolato nella colonna value_under_P2_proposal e non e attivato.
+(b) Righe import con -F050 "...": zero solo se la stessa riga ha "..." nella colonna F050 della Use e il totale della
+colonna F050 della Use coincide con la sua somma numerica (verifica gia usata in S32-PP1 per L15).
+(c) Righe in cui i "..." nascondono valori (import 211 in 16 anni, Used 2012): si usa il totale pubblicato -F050 per le
+importazioni del prodotto; le celle della riga restano mancanti e nessuna ripartizione e proposta in F0. Le grandezze che
+richiedono la ripartizione per industria utilizzatrice di quelle righe restano non valutabili salvo una regola approvata
+in F2.
+(d) Codici suddivisi: quote dell'ultimo benchmark Detail con anno <= origine (2012 per le origini 2014-2016, 2017 per le
+origini 2017-2018), per prodotto e componente per i consumi (regola L04-L06 di S32-PP1); per Make, Use e import lo stesso
+benchmark Detail, con il metodo da fissare nella F2."""
+fonte_proxy = "Le stesse tavole BEA Summary (righe e colonne di totale) e Detail 2007, 2012, 2017 dello ZIP d'archivio"
+sensibilita_preregistrata = "Nessuna variante numerica. Se respinta, i valori restano mancanti e le origini interessate non sono valutabili."
+fase_di_risoluzione = "Prima della F1 (consumi) e della F2 (coefficienti)"
+
+[approvazione]
+richiesta = true
+approvata = false
+data = ""
+nota = ""
