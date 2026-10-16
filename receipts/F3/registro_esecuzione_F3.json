@@ -1,0 +1,22 @@
+{
+  "finished_utc": "2026-10-16T19:05:26.219",
+  "git_head": "1701cac0097f2e0b15339a6356b6df1411b6a2dc",
+  "git_uncommitted": [],
+  "julia": "1.12.7",
+  "packages": {
+    "Dates": "1.11.0",
+    "HiGHS": "1.26.0",
+    "JSON": "1.10.0",
+    "JuMP": "1.32.1",
+    "LinearAlgebra": "1.12.0",
+    "SHA": "0.7.0",
+    "TOML": "1.0.3",
+    "XLSX": "0.13.1",
+    "ZipArchives": "2.6.1"
+  },
+  "phase": "F3",
+  "real_data_solves": 0,
+  "started_utc": "2026-10-16T19:04:48.130",
+  "toy_run_commit": "61c88371811f2fef5b786e27648c17004718b04e",
+  "toy_solves": 36
+}

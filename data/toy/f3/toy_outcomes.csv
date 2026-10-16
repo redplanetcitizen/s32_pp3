@@ -1,0 +1,10 @@
+case,outcome,outcome_hand,farkas_valid,opening_capacity
+T1_ferma,sostegno_parziale,—,,10
+T2_dismissione,sostegno_parziale,—,,10
+T3_catena_ferma,previsione_sostenuta,—,,9.9
+T4_catena_dismissione,sostegno_parziale,—,,5.4329262859756104
+T5_margine_minimo,previsione_sostenuta,—,,6
+T6_finestra_2,sostegno_parziale,—,,10
+T6b_catena_finestra_2,previsione_sostenuta,—,,9.9
+T7_riattivazione,sostegno_parziale,—,,9
+T8_inammissibile,inammissibile,inammissibile,true,1

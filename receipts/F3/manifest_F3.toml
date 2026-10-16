@@ -1,0 +1,130 @@
+built_utc = "2026-10-16T19:05:26.219"
+contract = "S32-PP2"
+git_head_at_build = "1701cac0097f2e0b15339a6356b6df1411b6a2dc"
+git_uncommitted_code_changes_at_build = []
+phase = "F3"
+real_data_solves = 0
+status = "delivered_pending_approval"
+toy_run_commit = "61c88371811f2fef5b786e27648c17004718b04e"
+toy_solves = 36
+toy_solves_max = 40
+
+[code]
+"Manifest.toml" = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+"Project.toml" = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+"scripts/build_f0.jl" = "e6c2becd2c5c389cd5179520eacec86dde1f6a79f4418b37fec3addf6a584899"
+"scripts/build_f1.jl" = "01803a4748fef8d6657d0a37baa8472913914c0e8e3f8e030efa1f4749131af8"
+"scripts/build_f2.jl" = "ec3dd6fea780944170798b29336a34e4627d6eff3bbc7a661d751fec05a1c66f"
+"scripts/build_f3.jl" = "301e4a8d867582708f3ca3ef68b56784c838aed90678ba7483b61149bd7968bc"
+"scripts/evidence_p2c.jl" = "9b49fb7d417ba70d0a0f18fc2bf2d813e0dc654ea9f94e0929682c7f780c7ff0"
+"scripts/run_toy_f3.jl" = "c4864580ace41c40a4474663f5268861606a4811e8ae952aa25cdd3c8aac11d6"
+"src/S32PP2.jl" = "e0df8c29a1ff06f4a0cdfab724cea0d0d7c6f6f45351b90066b7fa0b1aa38b78"
+"src/f0_build.jl" = "12bb531e86cb204e39bbba7e6281c0daa03381a3a07051615e615b57e60afa13"
+"src/f0_receipt.jl" = "7fb4ae00c5730be3a84876979c40b3e8cc3a077a4316a87b9d763e7a273bea7e"
+"src/f0_series.jl" = "4ddafb8ef0ad10ad3dcaccc13fe94b2cc6be5ed9b3cfe6b3ac91129da2faf788"
+"src/f0_tables.jl" = "42d402f82349e3c5aa74d58d15c296c8596cdef75d3bb9d9f3916c87ed9a4ff5"
+"src/f1_build.jl" = "6c8cc99c71361854dd4cb5751803fede101d7e4bb8183af0b29257669c618cb4"
+"src/f1_receipt.jl" = "93e4df1e5d1245a649c2f7c75e01341f597b1c44315991c6bf7401bda80b5e2d"
+"src/f2_build.jl" = "fbd2881336165be4f986b5d3bbe4ce2aa75b89da7b9cca3b9768551e5dc9521f"
+"src/f2_origin.jl" = "98c078162ac16093688877f55bf9aac14652577147cd25a17c4332f56ae421b3"
+"src/f2_receipt.jl" = "ecc7acb2fd23e3d308ee030dabe1eee8a38aeb8f13a10c34ade208805b71a4e7"
+"src/f2_tables.jl" = "98afb1b85315fe54e3a491523e2ab9a530d92f53a937f9ee2bd3bde3567d4ca0"
+"src/f3_build.jl" = "cddbaea4489e0da1fa30feb5e9c1feed60aec9bae30f729c7a98bede96a5355f"
+"src/f3_instances.jl" = "476a35a53c2470be6d4f21430ca5e5cb22585f5de72430a55a812132041795ed"
+"src/f3_receipt.jl" = "4baf5603152617367d5584808ffdcb4d9ce3f698a8995872b800a9b080094c34"
+"src/f3_toy_pp2.jl" = "708433f7b972f9590d7ffaf32b7590218cf2591e71eb527d06fc3c3111689ffe"
+"src/f3_window.jl" = "93a5c8c883ed003d7589b04b69afe7184fc15e130e84dfb3bef7c3a92d5c9964"
+"src/pp1/availability.jl" = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
+"src/pp1/bea_io.jl" = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
+"src/pp1/classification.jl" = "b74d598406700dd0c8cf8b23fdf39fdbd722ea027610aa28d0338ac0ea1485f5"
+"src/pp1/csvio.jl" = "f158bca2634ce3f0a3025d72688045bcbc3efaae4000503757d1b9944a4be96e"
+"src/pp1/f1_data.jl" = "0ca350326043455a5a1ec245e3b57220264ff0afbd0d2b85a37b355ceaf9eabc"
+"src/pp1/f1_forecast.jl" = "6dbe97d87a7d91abdccf80b205a5223177b1cf1f78ae8dcb57ac1143754a4544"
+"src/pp1/f1_rules.jl" = "3ae2f47ccdef3e782154dedae2c365ceba596207e02aa0094b564c299df0e122"
+"src/pp1/f1_selector.jl" = "0d9cd40645601d3254a1b966ea557040d7f2aa40a384afdf763effae01437df8"
+"src/pp1/f2_capacity.jl" = "9c6003e9d032bb646f1d3e5b7dac25d36342b3ee26fb2a29bc281d874bf9b318"
+"src/pp1/f2_io.jl" = "97e0b5abb9c94600e93688a497abd44eebd5adf26c9758aac71b671c0bd06c15"
+"src/pp1/f2_params.jl" = "1f733e32efd9106f9d8368c3e698898b3a800bf2315f5c4c30b08125372be487"
+"src/pp1/f3_lp.jl" = "e2c9ca308b308bfa83cb8a632fac0344506175697b281611ad2aea5a95b7117e"
+"src/pp1/f3_toy.jl" = "bb372634e5bd39d70efeeec34a0034ed2ed28739c20a41cfbfda8ff6d07f6b2e"
+"src/pp1/gaps.jl" = "e5d939819fc1b03188c293ce1e57a22a1a829279e1d0419c759ebeb1c291932b"
+"src/pp1/receipt.jl" = "eef3539493772763ac7742e35597e773f7ee81b9fb4834a7744227fbbaadec09"
+"src/pp1/sources.jl" = "40551c2093e7129e283f3a54a6d973cf29a9b8a36754523973daed1a4b2d3307"
+"src/pp1_extracts/f6_certify.jl" = "056725f09fdb876563fd52cb0e2421f7455ad6e9de1a84af3f789fa0542ef8a1"
+"src/pp1_extracts/pref5_scaled_instance.jl" = "ae5086b19492f39fd7efc300001e6e9619ee3a2f5518476e0afe58ac8309acb3"
+"src/vendor/s15/DemandForecast.jl" = "3caed255a143e66c85205f020a8c88719dd72b72dce2e433a25ca1cad20809be"
+
+[inputs]
+"config/f3.toml" = "f425bd9eae1b5e06d7bb3afe850b31752cf7f65dc18770ddc498984094c4761c"
+"config/f3_toy.toml" = "447111febdbada20f6680b7cc8d40be638b62d707f9cf26a84509134c5340f24"
+"config/provenienza_S32PP1.toml" = "5c568b9f2dfcebe084a71c4f6aed7d6d2d5ba7941ca4b4953050bf01ca612efb"
+"config/s32_classification.toml" = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+"receipts/F1/manifest_F1.toml" = "db48eafac58d521cc8e3db1e6fdcdc6f3b14eadba750e115d5628acf0def7f70"
+"receipts/F2/manifest_F2.toml" = "e553fb4137f7603bfc5d9cd12f9cf1d4ba4661a40a469e60d7ee1845baad0123"
+"receipts/F3/registro_risoluzioni_giocattolo.csv" = "906ecdbdfa49ab71de2fda2d5d62aebf152ea93a32ed12c31556ae513ffc6ec6"
+
+[[plan_outputs]]
+bytes = 1465
+path = "data/plan/f3\\bridge_inputs.csv"
+sha256 = "1eea7923ec1fa0e5c28bb6e3c7574aec51ba884bb602179217da7ef0db952062"
+[[plan_outputs]]
+bytes = 549
+path = "data/plan/f3\\bridge_structure.csv"
+sha256 = "ad00d34944bd5ad5d4c9c9582db191b2a977aa170a8828d0b813639ac92dc781"
+[[plan_outputs]]
+bytes = 1820
+path = "data/plan/f3\\identities.csv"
+sha256 = "55c1868bf1ba58decb7e8fea11b9ab56bac0425331217e7b976835366e50ba9f"
+[[plan_outputs]]
+bytes = 28810
+path = "data/plan/f3\\instance_audit.csv"
+sha256 = "68e32a7cea9de2dde425cdc899b4320ca5c483952d567372d4ffadac47872f5b"
+[[plan_outputs]]
+bytes = 632
+path = "data/plan/f3\\scale_identity.csv"
+sha256 = "b277d79a6017a67bd959853ed99ad0ebc6351969aa618f248a0994fed64d884f"
+[[plan_outputs]]
+bytes = 138
+path = "data/plan/f3\\solve_refusal.csv"
+sha256 = "6885779bb770c9a490e1b3a22132ac286876338ad0bb64c547eb966f32dcb355"
+[[plan_outputs]]
+bytes = 1543
+path = "data/plan/f3\\structural_placeholder_capacity.csv"
+sha256 = "2d061416b2d912f0ca42af9cbc826a46c819aea8e3a53af6a73dcc2ccb4a8bb3"
+[[plan_outputs]]
+bytes = 15646
+path = "data/plan/f3\\temporal_wall.csv"
+sha256 = "e2e85deb3eec3548954299ab4175cedf0256236c3641b660c10b33c01a4cb040"
+
+[[toy_outputs]]
+bytes = 331
+path = "data/toy/f3\\toy_attribution.csv"
+sha256 = "6ff0910a42d12936cd7c24bfe65adc03a366db9076f7bb7cbbc5791eddb1f21e"
+[[toy_outputs]]
+bytes = 1352
+path = "data/toy/f3\\toy_hand_checks.csv"
+sha256 = "c573f2a03eb7e0a798b444ed9c1ed3e571b8fb53107b188eafab691a39f54041"
+[[toy_outputs]]
+bytes = 3638
+path = "data/toy/f3\\toy_levels.csv"
+sha256 = "97f5e755d88bb8f47f45a7bfb304f922c1e783ff850f05950ab6ef4b6452e5ce"
+[[toy_outputs]]
+bytes = 203
+path = "data/toy/f3\\toy_multiple_optima.csv"
+sha256 = "2f9e14a8a7866951bb19b5377a079fedcb683d63e287d04e00d5160def38c349"
+[[toy_outputs]]
+bytes = 474
+path = "data/toy/f3\\toy_outcomes.csv"
+sha256 = "a93ec77ea598f55e09790e2f3a0221a6a957e3fe052132fbc0dfd8603f46c94b"
+[[toy_outputs]]
+bytes = 525
+path = "data/toy/f3\\toy_perturbations.csv"
+sha256 = "99e4abbc7f5f9579110c81b5a6f5a02b0c2eaf49f36f11c1b613a42b2678b43d"
+[[toy_outputs]]
+bytes = 3486
+path = "data/toy/f3\\toy_plans.csv"
+sha256 = "af27de83fbbab2cfcaceb5a1a78fa4e41030e5cf20b0409e499661a43191c955"
+[[toy_outputs]]
+bytes = 41
+path = "data/toy/f3\\toy_run_commit.txt"
+sha256 = "9156f346b07bab40005f2fe6ae7d462a31a738ec215941b21015ad2d84cc1b9e"

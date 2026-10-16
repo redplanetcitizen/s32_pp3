@@ -1,0 +1,7 @@
+year,level,variables_pp1,variables_new,rows_pp1,rows_new,rows_identical,bounds_identical,objective_identical,note
+2018,L1,244,244,482,482,true,true,true,
+2018,L2,244,244,483,483,true,true,true,
+2018,L3,244,244,484,484,true,true,true,
+2019,L1,244,244,482,482,true,true,true,C 2019 = C 2018 solo per la struttura; in F6 viene dal piano 2018
+2019,L2,244,244,483,483,true,true,true,C 2019 = C 2018 solo per la struttura; in F6 viene dal piano 2018
+2019,L3,244,244,484,484,true,true,true,C 2019 = C 2018 solo per la struttura; in F6 viene dal piano 2018

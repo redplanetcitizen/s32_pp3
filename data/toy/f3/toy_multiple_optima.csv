@@ -1,0 +1,2 @@
+id,case,sector,J_min,J_max,J_min_hand,J_max_hand,statuses,matches_hand
+M1_T6b_J1,T6b_catena_finestra_2,g,0.46894731941511686,0.4689474125263962,0.4689473684210526,0.4689473684210526,OPTIMAL;OPTIMAL,true
