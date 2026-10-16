@@ -1,0 +1,60 @@
+origin,parameter,rule,sources,years_read,unit,card_or_rule
+2014,"B, B^d, D, quote d'importazione s","tavole Summary 2014 con P2 (a, b), P2-c lettura 1; suddivisioni con la Detail 2012",BEA_IO_MUI_ZIP:10c634abb1d6,2014; 2012,milioni di dollari correnti 2014; coefficienti,"P2, P2-c"
+2014,u_bar,massimo delle medie annuali G.17 1997-2014,G17_UTILIZATION:388cc0379bbd,1997-2014,quota,F2 S32-PP1
+2014,"C in servizio, C d'apertura",raccordo L-03: produzione Use Summary 2014 / media capacita x utilizzo 2014; dicembre 2013 e 2014,G17_CAPACITY:411064d9d342; G17_UTILIZATION:388cc0379bbd; BEA_IO_MUI_ZIP:10c634abb1d6,2013-2014,milioni di dollari 2014,L-03
+2014,"kappa0, d, d^F","kappa0 = K E+S fine 2014 / C d'apertura; d appaiato sulla transizione di 2014; d^F = d (centrale), d/2 (variante)",FA_T301E:175031831d85; FA_T301S:d36455f14c0f; FA_T304E:32455e1c8ee3; FA_T304S:6519fb11f57c; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2014,dollari di capitale per dollaro di capacita; quota annua,F2 S32-PP1; L-02
+2014,m,"manutenzione acquistata 2014 (BMR, AVM, EPM, IMM) / C in servizio 2014",BEA_IO_MUI_ZIP:10c634abb1d6,2014,per dollaro di capacita,F2 S32-PP1
+2014,pi,"composizione F02E/F02S Summary 2014 pesata con J_E, J_S Fixed Assets 2014",BEA_IO_MUI_ZIP:10c634abb1d6; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2014,quota,F2 S32-PP1
+2014,l,ore BLS 2014 per gruppo; BMR con la quota V00100 della Use Detail 2012; HSG/ORE con V001 Summary 2014,BLS_HOURS_DETAILED:cda144957d8d; BEA_IO_MUI_ZIP:10c634abb1d6,2014; 2012,ore per migliaio di dollari 2014,L10-L11 S32-PP1
+2014,f^exo,"colonne esogene Summary 2014, investimento dei settori scoperti, Used e Other con segno",BEA_IO_MUI_ZIP:10c634abb1d6,2014,milioni di dollari 2014,par. 6.2 S32-PP1
+2014,B_est,somma delle importazioni dei 32 prodotti nell'anno 2014 sulla base del LP,BEA_IO_MUI_ZIP:10c634abb1d6,2014,milioni di dollari 2014,L13
+2014,s_bar*,"max(massimo 1997-2014 di m/(q+m) sui totali pubblicati, quota di 2014)",BEA_IO_MUI_ZIP:10c634abb1d6,1997-2014,quota,"L13 ricalcolata; P2 (b), (c)"
+2014,x_hat terminale,"chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0",F1: forecasts_R0.csv; F0,2014,milioni di dollari 2014,T1-T5 S32-PP1
+2015,"B, B^d, D, quote d'importazione s","tavole Summary 2015 con P2 (a, b), P2-c lettura 1; suddivisioni con la Detail 2012",BEA_IO_MUI_ZIP:10c634abb1d6,2015; 2012,milioni di dollari correnti 2015; coefficienti,"P2, P2-c"
+2015,u_bar,massimo delle medie annuali G.17 1997-2015,G17_UTILIZATION:388cc0379bbd,1997-2015,quota,F2 S32-PP1
+2015,"C in servizio, C d'apertura",raccordo L-03: produzione Use Summary 2015 / media capacita x utilizzo 2015; dicembre 2014 e 2015,G17_CAPACITY:411064d9d342; G17_UTILIZATION:388cc0379bbd; BEA_IO_MUI_ZIP:10c634abb1d6,2014-2015,milioni di dollari 2015,L-03
+2015,"kappa0, d, d^F","kappa0 = K E+S fine 2015 / C d'apertura; d appaiato sulla transizione di 2015; d^F = d (centrale), d/2 (variante)",FA_T301E:175031831d85; FA_T301S:d36455f14c0f; FA_T304E:32455e1c8ee3; FA_T304S:6519fb11f57c; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2015,dollari di capitale per dollaro di capacita; quota annua,F2 S32-PP1; L-02
+2015,m,"manutenzione acquistata 2015 (BMR, AVM, EPM, IMM) / C in servizio 2015",BEA_IO_MUI_ZIP:10c634abb1d6,2015,per dollaro di capacita,F2 S32-PP1
+2015,pi,"composizione F02E/F02S Summary 2015 pesata con J_E, J_S Fixed Assets 2015",BEA_IO_MUI_ZIP:10c634abb1d6; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2015,quota,F2 S32-PP1
+2015,l,ore BLS 2015 per gruppo; BMR con la quota V00100 della Use Detail 2012; HSG/ORE con V001 Summary 2015,BLS_HOURS_DETAILED:cda144957d8d; BEA_IO_MUI_ZIP:10c634abb1d6,2015; 2012,ore per migliaio di dollari 2015,L10-L11 S32-PP1
+2015,f^exo,"colonne esogene Summary 2015, investimento dei settori scoperti, Used e Other con segno",BEA_IO_MUI_ZIP:10c634abb1d6,2015,milioni di dollari 2015,par. 6.2 S32-PP1
+2015,B_est,somma delle importazioni dei 32 prodotti nell'anno 2015 sulla base del LP,BEA_IO_MUI_ZIP:10c634abb1d6,2015,milioni di dollari 2015,L13
+2015,s_bar*,"max(massimo 1997-2015 di m/(q+m) sui totali pubblicati, quota di 2015)",BEA_IO_MUI_ZIP:10c634abb1d6,1997-2015,quota,"L13 ricalcolata; P2 (b), (c)"
+2015,x_hat terminale,"chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0",F1: forecasts_R0.csv; F0,2015,milioni di dollari 2015,T1-T5 S32-PP1
+2015,fattori Fisher della capacita,"da 2014 a 2015, indici di prezzo della produzione lorda",GDPBI_T18_GO_PRICE:24ee12798e7e; GDPBI_T15_GO:4995d2810b25,2014-2015,rapporto,L-01
+2016,"B, B^d, D, quote d'importazione s","tavole Summary 2016 con P2 (a, b), P2-c lettura 1; suddivisioni con la Detail 2012",BEA_IO_MUI_ZIP:10c634abb1d6,2016; 2012,milioni di dollari correnti 2016; coefficienti,"P2, P2-c"
+2016,u_bar,massimo delle medie annuali G.17 1997-2016,G17_UTILIZATION:388cc0379bbd,1997-2016,quota,F2 S32-PP1
+2016,"C in servizio, C d'apertura",raccordo L-03: produzione Use Summary 2016 / media capacita x utilizzo 2016; dicembre 2015 e 2016,G17_CAPACITY:411064d9d342; G17_UTILIZATION:388cc0379bbd; BEA_IO_MUI_ZIP:10c634abb1d6,2015-2016,milioni di dollari 2016,L-03
+2016,"kappa0, d, d^F","kappa0 = K E+S fine 2016 / C d'apertura; d appaiato sulla transizione di 2016; d^F = d (centrale), d/2 (variante)",FA_T301E:175031831d85; FA_T301S:d36455f14c0f; FA_T304E:32455e1c8ee3; FA_T304S:6519fb11f57c; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2016,dollari di capitale per dollaro di capacita; quota annua,F2 S32-PP1; L-02
+2016,m,"manutenzione acquistata 2016 (BMR, AVM, EPM, IMM) / C in servizio 2016",BEA_IO_MUI_ZIP:10c634abb1d6,2016,per dollaro di capacita,F2 S32-PP1
+2016,pi,"composizione F02E/F02S Summary 2016 pesata con J_E, J_S Fixed Assets 2016",BEA_IO_MUI_ZIP:10c634abb1d6; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2016,quota,F2 S32-PP1
+2016,l,ore BLS 2016 per gruppo; BMR con la quota V00100 della Use Detail 2012; HSG/ORE con V001 Summary 2016,BLS_HOURS_DETAILED:cda144957d8d; BEA_IO_MUI_ZIP:10c634abb1d6,2016; 2012,ore per migliaio di dollari 2016,L10-L11 S32-PP1
+2016,f^exo,"colonne esogene Summary 2016, investimento dei settori scoperti, Used e Other con segno",BEA_IO_MUI_ZIP:10c634abb1d6,2016,milioni di dollari 2016,par. 6.2 S32-PP1
+2016,B_est,somma delle importazioni dei 32 prodotti nell'anno 2016 sulla base del LP,BEA_IO_MUI_ZIP:10c634abb1d6,2016,milioni di dollari 2016,L13
+2016,s_bar*,"max(massimo 1997-2016 di m/(q+m) sui totali pubblicati, quota di 2016)",BEA_IO_MUI_ZIP:10c634abb1d6,1997-2016,quota,"L13 ricalcolata; P2 (b), (c)"
+2016,x_hat terminale,"chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0",F1: forecasts_R0.csv; F0,2016,milioni di dollari 2016,T1-T5 S32-PP1
+2016,fattori Fisher della capacita,"da 2015 a 2016, indici di prezzo della produzione lorda",GDPBI_T18_GO_PRICE:24ee12798e7e; GDPBI_T15_GO:4995d2810b25,2015-2016,rapporto,L-01
+2017,"B, B^d, D, quote d'importazione s","tavole Summary 2017 con P2 (a, b), P2-c lettura 1; suddivisioni con la Detail 2017",BEA_IO_MUI_ZIP:10c634abb1d6,2017; 2017,milioni di dollari correnti 2017; coefficienti,"P2, P2-c"
+2017,u_bar,massimo delle medie annuali G.17 1997-2017,G17_UTILIZATION:388cc0379bbd,1997-2017,quota,F2 S32-PP1
+2017,"C in servizio, C d'apertura",raccordo L-03: produzione Use Summary 2017 / media capacita x utilizzo 2017; dicembre 2016 e 2017,G17_CAPACITY:411064d9d342; G17_UTILIZATION:388cc0379bbd; BEA_IO_MUI_ZIP:10c634abb1d6,2016-2017,milioni di dollari 2017,L-03
+2017,"kappa0, d, d^F","kappa0 = K E+S fine 2017 / C d'apertura; d appaiato sulla transizione di 2017; d^F = d (centrale), d/2 (variante)",FA_T301E:175031831d85; FA_T301S:d36455f14c0f; FA_T304E:32455e1c8ee3; FA_T304S:6519fb11f57c; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2017,dollari di capitale per dollaro di capacita; quota annua,F2 S32-PP1; L-02
+2017,m,"manutenzione acquistata 2017 (BMR, AVM, EPM, IMM) / C in servizio 2017",BEA_IO_MUI_ZIP:10c634abb1d6,2017,per dollaro di capacita,F2 S32-PP1
+2017,pi,"composizione F02E/F02S Summary 2017 pesata con J_E, J_S Fixed Assets 2017",BEA_IO_MUI_ZIP:10c634abb1d6; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2017,quota,F2 S32-PP1
+2017,l,ore BLS 2017 per gruppo; BMR con la quota V00100 della Use Detail 2017; HSG/ORE con V001 Summary 2017,BLS_HOURS_DETAILED:cda144957d8d; BEA_IO_MUI_ZIP:10c634abb1d6,2017; 2017,ore per migliaio di dollari 2017,L10-L11 S32-PP1
+2017,f^exo,"colonne esogene Summary 2017, investimento dei settori scoperti, Used e Other con segno",BEA_IO_MUI_ZIP:10c634abb1d6,2017,milioni di dollari 2017,par. 6.2 S32-PP1
+2017,B_est,somma delle importazioni dei 32 prodotti nell'anno 2017 sulla base del LP,BEA_IO_MUI_ZIP:10c634abb1d6,2017,milioni di dollari 2017,L13
+2017,s_bar*,"max(massimo 1997-2017 di m/(q+m) sui totali pubblicati, quota di 2017)",BEA_IO_MUI_ZIP:10c634abb1d6,1997-2017,quota,"L13 ricalcolata; P2 (b), (c)"
+2017,x_hat terminale,"chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0",F1: forecasts_R0.csv; F0,2017,milioni di dollari 2017,T1-T5 S32-PP1
+2017,fattori Fisher della capacita,"da 2016 a 2017, indici di prezzo della produzione lorda",GDPBI_T18_GO_PRICE:24ee12798e7e; GDPBI_T15_GO:4995d2810b25,2016-2017,rapporto,L-01
+2018,"B, B^d, D, quote d'importazione s","tavole Summary 2018 con P2 (a, b), P2-c lettura 1; suddivisioni con la Detail 2017",BEA_IO_MUI_ZIP:10c634abb1d6,2018; 2017,milioni di dollari correnti 2018; coefficienti,"P2, P2-c"
+2018,u_bar,massimo delle medie annuali G.17 1997-2018,G17_UTILIZATION:388cc0379bbd,1997-2018,quota,F2 S32-PP1
+2018,"C in servizio, C d'apertura",raccordo L-03: produzione Use Summary 2018 / media capacita x utilizzo 2018; dicembre 2017 e 2018,G17_CAPACITY:411064d9d342; G17_UTILIZATION:388cc0379bbd; BEA_IO_MUI_ZIP:10c634abb1d6,2017-2018,milioni di dollari 2018,L-03
+2018,"kappa0, d, d^F","kappa0 = K E+S fine 2018 / C d'apertura; d appaiato sulla transizione di 2018; d^F = d (centrale), d/2 (variante)",FA_T301E:175031831d85; FA_T301S:d36455f14c0f; FA_T304E:32455e1c8ee3; FA_T304S:6519fb11f57c; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2018,dollari di capitale per dollaro di capacita; quota annua,F2 S32-PP1; L-02
+2018,m,"manutenzione acquistata 2018 (BMR, AVM, EPM, IMM) / C in servizio 2018",BEA_IO_MUI_ZIP:10c634abb1d6,2018,per dollaro di capacita,F2 S32-PP1
+2018,pi,"composizione F02E/F02S Summary 2018 pesata con J_E, J_S Fixed Assets 2018",BEA_IO_MUI_ZIP:10c634abb1d6; FA_T307E:5cb139b88395; FA_T307S:61856d55ce12,2018,quota,F2 S32-PP1
+2018,l,ore BLS 2018 per gruppo; BMR con la quota V00100 della Use Detail 2017; HSG/ORE con V001 Summary 2018,BLS_HOURS_DETAILED:cda144957d8d; BEA_IO_MUI_ZIP:10c634abb1d6,2018; 2017,ore per migliaio di dollari 2018,L10-L11 S32-PP1
+2018,f^exo,"colonne esogene Summary 2018, investimento dei settori scoperti, Used e Other con segno",BEA_IO_MUI_ZIP:10c634abb1d6,2018,milioni di dollari 2018,par. 6.2 S32-PP1
+2018,B_est,somma delle importazioni dei 32 prodotti nell'anno 2018 sulla base del LP,BEA_IO_MUI_ZIP:10c634abb1d6,2018,milioni di dollari 2018,L13
+2018,s_bar*,"max(massimo 1997-2018 di m/(q+m) sui totali pubblicati, quota di 2018)",BEA_IO_MUI_ZIP:10c634abb1d6,1997-2018,quota,"L13 ricalcolata; P2 (b), (c)"
+2018,x_hat terminale,"chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0",F1: forecasts_R0.csv; F0,2018,milioni di dollari 2018,T1-T5 S32-PP1
+2018,fattori Fisher della capacita,"da 2017 a 2018, indici di prezzo della produzione lorda",GDPBI_T18_GO_PRICE:24ee12798e7e; GDPBI_T15_GO:4995d2810b25,2017-2018,rapporto,L-01

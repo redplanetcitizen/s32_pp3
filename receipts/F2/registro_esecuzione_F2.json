@@ -1,0 +1,22 @@
+{
+  "finished_utc": "2026-10-16T17:33:44.028",
+  "git_head": "d807d785243ac776e18e5aa90329b67851b3326b",
+  "git_uncommitted": [],
+  "julia": "1.12.7",
+  "lp_solves": 0,
+  "max_year_read": 2018,
+  "packages": {
+    "Dates": "1.11.0",
+    "HiGHS": "1.26.0",
+    "JSON": "1.10.0",
+    "JuMP": "1.32.1",
+    "LinearAlgebra": "1.12.0",
+    "SHA": "0.7.0",
+    "TOML": "1.0.3",
+    "XLSX": "0.13.1",
+    "ZipArchives": "2.6.1"
+  },
+  "phase": "F2",
+  "read_log_entries": 152,
+  "started_utc": "2026-10-16T17:32:51.731"
+}

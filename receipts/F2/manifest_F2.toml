@@ -1,0 +1,141 @@
+built_utc = "2026-10-16T17:33:44.028"
+contract = "S32-PP2"
+git_head_at_build = "d807d785243ac776e18e5aa90329b67851b3326b"
+git_uncommitted_code_changes_at_build = []
+lp_solves = 0
+max_year_read = 2018
+origins = [2014, 2015, 2016, 2017, 2018]
+phase = "F2"
+status = "delivered_pending_approval"
+windows = [1, 2, 3]
+
+[check_only_S32PP1]
+"s32_pp1@b1260fb:data/derived/f2/capacity_and_capital.csv" = "054d0398b20b4e5f5a5ca6c80731290338aa6b75f79b3d7d36eaa6fc72c9b96d"
+"s32_pp1@b1260fb:data/derived/f2/kappa_d_pairs.csv" = "3c11fb31ab5cb7268a256e627c6e8c8a540ccbcb99c53ddece640f64bf0fe981"
+"s32_pp1@b1260fb:data/derived/f2/labor_intensity.csv" = "7d64090069db338992e231984b931653d27ce5be85c777588cf9579b13448393"
+"s32_pp1@b1260fb:data/derived/f2/maintenance_m.csv" = "ed9c24f422007b54080ea0cda1b206a221bc49aaa92f7e824e055c9994bc5d7d"
+
+[code]
+"Manifest.toml" = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+"Project.toml" = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+"scripts/build_f0.jl" = "e6c2becd2c5c389cd5179520eacec86dde1f6a79f4418b37fec3addf6a584899"
+"scripts/build_f1.jl" = "01803a4748fef8d6657d0a37baa8472913914c0e8e3f8e030efa1f4749131af8"
+"scripts/build_f2.jl" = "ec3dd6fea780944170798b29336a34e4627d6eff3bbc7a661d751fec05a1c66f"
+"scripts/evidence_p2c.jl" = "9b49fb7d417ba70d0a0f18fc2bf2d813e0dc654ea9f94e0929682c7f780c7ff0"
+"src/S32PP2.jl" = "5253fb0416fd52314cacb4d81c9e11ff364b4bd3d549b6b00dbe09c0d51568b7"
+"src/f0_build.jl" = "12bb531e86cb204e39bbba7e6281c0daa03381a3a07051615e615b57e60afa13"
+"src/f0_receipt.jl" = "7fb4ae00c5730be3a84876979c40b3e8cc3a077a4316a87b9d763e7a273bea7e"
+"src/f0_series.jl" = "4ddafb8ef0ad10ad3dcaccc13fe94b2cc6be5ed9b3cfe6b3ac91129da2faf788"
+"src/f0_tables.jl" = "42d402f82349e3c5aa74d58d15c296c8596cdef75d3bb9d9f3916c87ed9a4ff5"
+"src/f1_build.jl" = "6c8cc99c71361854dd4cb5751803fede101d7e4bb8183af0b29257669c618cb4"
+"src/f1_receipt.jl" = "93e4df1e5d1245a649c2f7c75e01341f597b1c44315991c6bf7401bda80b5e2d"
+"src/f2_build.jl" = "9566a5ed30ef48d693754a0f809b721c007cbc2f87899565bb8bc913786e615e"
+"src/f2_origin.jl" = "1845be3fee9a89c658699f838a6ef6b408b0d31414daa530d8016c7af8578e44"
+"src/f2_receipt.jl" = "fad5f07c4c067f5c9bea39df6a057cb233fe4c8d0e02a4cbc6362f9cdaaace75"
+"src/f2_tables.jl" = "98afb1b85315fe54e3a491523e2ab9a530d92f53a937f9ee2bd3bde3567d4ca0"
+"src/pp1/availability.jl" = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
+"src/pp1/bea_io.jl" = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
+"src/pp1/classification.jl" = "b74d598406700dd0c8cf8b23fdf39fdbd722ea027610aa28d0338ac0ea1485f5"
+"src/pp1/csvio.jl" = "f158bca2634ce3f0a3025d72688045bcbc3efaae4000503757d1b9944a4be96e"
+"src/pp1/f1_data.jl" = "0ca350326043455a5a1ec245e3b57220264ff0afbd0d2b85a37b355ceaf9eabc"
+"src/pp1/f1_forecast.jl" = "6dbe97d87a7d91abdccf80b205a5223177b1cf1f78ae8dcb57ac1143754a4544"
+"src/pp1/f1_rules.jl" = "3ae2f47ccdef3e782154dedae2c365ceba596207e02aa0094b564c299df0e122"
+"src/pp1/f1_selector.jl" = "0d9cd40645601d3254a1b966ea557040d7f2aa40a384afdf763effae01437df8"
+"src/pp1/f2_capacity.jl" = "9c6003e9d032bb646f1d3e5b7dac25d36342b3ee26fb2a29bc281d874bf9b318"
+"src/pp1/f2_io.jl" = "97e0b5abb9c94600e93688a497abd44eebd5adf26c9758aac71b671c0bd06c15"
+"src/pp1/f2_params.jl" = "1f733e32efd9106f9d8368c3e698898b3a800bf2315f5c4c30b08125372be487"
+"src/pp1/gaps.jl" = "e5d939819fc1b03188c293ce1e57a22a1a829279e1d0419c759ebeb1c291932b"
+"src/pp1/receipt.jl" = "eef3539493772763ac7742e35597e773f7ee81b9fb4834a7744227fbbaadec09"
+"src/pp1/sources.jl" = "40551c2093e7129e283f3a54a6d973cf29a9b8a36754523973daed1a4b2d3307"
+
+[inputs]
+"config/f0.toml" = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
+"config/f2.toml" = "f618b13036bda31ff8a6b8a288e5b45e65323f1a60e9733af326cfeb5626925a"
+"config/g17_capacity.toml" = "e918a5a1acfc65151417a0b3ce8d02ccceb746b61c4b12e1959f58278c8707f1"
+"config/provenienza_S32PP1.toml" = "3539adf25db3392b47c60f4e920211b46de4fa23ccb43cb3603231970787d8ac"
+"config/s32_classification.toml" = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+"config/schede/P2-c_importazioni_nascoste.toml" = "8406e810f36f2b0e38beeacafa6a39ed3712fbfa21bebc9b32e81e68c64d8240"
+"config/sources.toml" = "cb9ae3341876b87e366b17751f9de9f222206cd1b44db5ea355f15b6492be1e5"
+"receipts/F0/manifest_F0.toml" = "f7e3cee257605c6acdd9a952c8c258d2d46607bab84d2a72ac7a4678ee8c44d3"
+"receipts/F1/manifest_F1.toml" = "db48eafac58d521cc8e3db1e6fdcdc6f3b14eadba750e115d5628acf0def7f70"
+
+[[plan_outputs]]
+bytes = 29708
+path = "data/plan/f2\\L3_L4_references_by_origin.csv"
+sha256 = "068bbb4baba955bd052438e313613ecd3c279a1880ea3cc29af11eb846ffaf60"
+[[plan_outputs]]
+bytes = 13427
+path = "data/plan/f2\\capacity_and_capital_by_origin.csv"
+sha256 = "3d035727b2ffee88d4991f80d39e1a1323fd5ff007fc8fe408a8e291b01525c9"
+[[plan_outputs]]
+bytes = 4054
+path = "data/plan/f2\\capacity_price_factors_by_origin.csv"
+sha256 = "af50acc2f143a9d36167fc1bb6e59f88f65ed7655cc0cbbf5f82b993cd94cf24"
+[[plan_outputs]]
+bytes = 9259
+path = "data/plan/f2\\check_origin_2017_vs_S32PP1.csv"
+sha256 = "9f2d9bae599a4ace6ee4d49428cb59f5e3b3d48099249cfcbac82077520c893d"
+[[plan_outputs]]
+bytes = 1809
+path = "data/plan/f2\\closure_diagnostics_by_origin.csv"
+sha256 = "3167bed727b3ca97d561a09e7ef04dca5f17d658e6e883e4de35ab3f713ab1c2"
+[[plan_outputs]]
+bytes = 59773
+path = "data/plan/f2\\f_exo_register_by_origin.csv"
+sha256 = "80f6713638bed7da3fe1b0f5f7989cc6ac3552a55dec04c69c96c2d54b79e0f2"
+[[plan_outputs]]
+bytes = 913
+path = "data/plan/f2\\import_budget_B_est_by_origin.csv"
+sha256 = "cf4992ee5865d4f6680b810ba1808ad8c2928567a45440797be5278afd82d92f"
+[[plan_outputs]]
+bytes = 19632
+path = "data/plan/f2\\import_caps_by_origin.csv"
+sha256 = "4840283394360df50fe7b16d0034d4013549fdecf57aa9267e5be21a00c24c1a"
+[[plan_outputs]]
+bytes = 26031
+path = "data/plan/f2\\import_share_history.csv"
+sha256 = "477c1ebffa3dd126521b266f8d452e99c8b3b5fdf0c7882ce2e31be6bc91bfda"
+[[plan_outputs]]
+bytes = 108494
+path = "data/plan/f2\\investment_pi_by_origin.csv"
+sha256 = "a68545c2368448fe9b2d34214bf201662c9abd7c1589f814ee4722ee50053a04"
+[[plan_outputs]]
+bytes = 20821
+path = "data/plan/f2\\kappa_d_pairs_by_origin.csv"
+sha256 = "b30062a57a425ab541b8e346341c66464ad1e62c0b072e915023434302d5c7f6"
+[[plan_outputs]]
+bytes = 12880
+path = "data/plan/f2\\labor_intensity_by_origin.csv"
+sha256 = "d53501cd14b7878fb65fa0cbbb10900ba747806f90330c390923db301bb477f8"
+[[plan_outputs]]
+bytes = 14991
+path = "data/plan/f2\\maintenance_m_by_origin.csv"
+sha256 = "f6c9162ea9b1caa7bc50a9fd7f33075920434415f69bb8f8ffc48244324237b1"
+[[plan_outputs]]
+bytes = 854743
+path = "data/plan/f2\\matrices_by_origin.csv"
+sha256 = "5c6b480ebac3f431d8af0fe808977f71ce522663672325ff5816f57ee74ed9a6"
+[[plan_outputs]]
+bytes = 26983
+path = "data/plan/f2\\p2_log.csv"
+sha256 = "0992ccec3e095445d1c77c329ee8a030ec633399c62e11aef81b88480332798c"
+[[plan_outputs]]
+bytes = 11618
+path = "data/plan/f2\\provenance_by_origin.csv"
+sha256 = "5156684224ae95e203f6bf8e0ae3eaf41d6082ef31e46ae0ce2ac3b0c3abda5f"
+[[plan_outputs]]
+bytes = 11280
+path = "data/plan/f2\\read_log.csv"
+sha256 = "f2019e81fd255e7689ab4bda3396a8575f9fcbf3a2ad163da09c01d3c7ec0968"
+[[plan_outputs]]
+bytes = 18393
+path = "data/plan/f2\\s32_vectors_by_origin.csv"
+sha256 = "8eb02665b0d1d16a5b6a38750c50190fd44c04e73eca89bd7fce3eb1ba77a158"
+[[plan_outputs]]
+bytes = 193049
+path = "data/plan/f2\\split_log.csv"
+sha256 = "39c9127b44cdffd0b13b53312bd905d0e15c19ae68b10f63ab37333197a073e8"
+[[plan_outputs]]
+bytes = 131907
+path = "data/plan/f2\\terminal_parts_by_origin.csv"
+sha256 = "faf613d60aba8e1e868eadadf9d3e413605edd8dff8be6f48db1898c509a7cad"

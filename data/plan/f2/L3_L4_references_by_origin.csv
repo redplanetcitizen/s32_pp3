@@ -1,0 +1,276 @@
+origin,family,row,reference,formula,status
+2014,importazioni_totale,totale,2440089,B_est,fisso
+2014,importazioni_prodotto,AGR,57663.16065107931,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,MIN,394125.6176710824,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,UTL,4501.3833119081455,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,BMR,0,s_bar*_p x (q_p + m_p) dell'anno 2014,riferimento_nullo_fuori_da_L3_L4
+2014,importazioni_prodotto,CONR,0,s_bar*_p x (q_p + m_p) dell'anno 2014,riferimento_nullo_fuori_da_L3_L4
+2014,importazioni_prodotto,MET,99030.39966255959,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,FAB,63792.53303402588,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,MAC,154967,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,ELC,317984,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,ELT,90094,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,MOT,305717.55941515736,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,OTR,63518.76769881248,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,NMM,24060.541188996274,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,CHE,216319.40049087518,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,PLR,49215.11016612065,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,MANR,556638.1597042391,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,WHL,0,s_bar*_p x (q_p + m_p) dell'anno 2014,riferimento_nullo_fuori_da_L3_L4
+2014,importazioni_prodotto,RET,0,s_bar*_p x (q_p + m_p) dell'anno 2014,riferimento_nullo_fuori_da_L3_L4
+2014,importazioni_prodotto,TRN,52241.17497954862,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,INF,14837.077050647684,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,FIRR,97949.86191661275,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,HSG,0,s_bar*_p x (q_p + m_p) dell'anno 2014,riferimento_nullo_fuori_da_L3_L4
+2014,importazioni_prodotto,ITS,28233.823043496428,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,ENG,14147.673462064204,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,PBSR,141452.09183497005,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,EHS,4483.996559259918,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,AER,1066.5389215858863,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,AVM,896.0837462060276,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,EPM,234.50452427789202,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,IMM,303.12864833110274,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,OTHR,3321,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,importazioni_prodotto,GOV,758.1951476161112,s_bar*_p x (q_p + m_p) dell'anno 2014,fisso
+2014,capacita_anno,MIN,803932.0637694054,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,MIN,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,MET,318439.40333740925,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,MET,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,FAB,383216.8852574714,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,FAB,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,MAC,439937.6963233355,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,MAC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,ELC,409591.0900529752,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,ELC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,ELT,139773.63181238368,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,ELT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,MOT,647569.8154799717,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,MOT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,OTR,322042.366980233,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,OTR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,NMM,149602.61616897842,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,NMM,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,CHE,925734.8998490531,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,CHE,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2014,capacita_anno,PLR,249373.18131411323,u_bar_j x C_j di dicembre 2014 (raccordo L-03),fisso
+2014,capacita_lasciata,PLR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,importazioni_totale,totale,2323095,B_est,fisso
+2015,importazioni_prodotto,AGR,53618,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,MIN,244373.7084354334,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,UTL,4306.39458009294,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,BMR,0,s_bar*_p x (q_p + m_p) dell'anno 2015,riferimento_nullo_fuori_da_L3_L4
+2015,importazioni_prodotto,CONR,0,s_bar*_p x (q_p + m_p) dell'anno 2015,riferimento_nullo_fuori_da_L3_L4
+2015,importazioni_prodotto,MET,84202.19312736053,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,FAB,64918.00000000001,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,MAC,151444.82441888898,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,ELC,317467.19630801876,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,ELT,92035.57268481118,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,MOT,322449.73869950837,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,OTR,63878.22577667358,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,NMM,25042.07763190451,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,CHE,235736.5099588301,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,PLR,49482.41626347877,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,MANR,505147.80506512395,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,WHL,0,s_bar*_p x (q_p + m_p) dell'anno 2015,riferimento_nullo_fuori_da_L3_L4
+2015,importazioni_prodotto,RET,0,s_bar*_p x (q_p + m_p) dell'anno 2015,riferimento_nullo_fuori_da_L3_L4
+2015,importazioni_prodotto,TRN,52682.33506548612,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,INF,15671.36843899399,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,FIRR,102737.40661270855,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,HSG,0,s_bar*_p x (q_p + m_p) dell'anno 2015,riferimento_nullo_fuori_da_L3_L4
+2015,importazioni_prodotto,ITS,29113,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,ENG,14627.049207819857,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,PBSR,147284.48694171637,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,EHS,4976,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,AER,1313.998170578899,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,AVM,928.6245732869803,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,EPM,248.71262236515932,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,IMM,324.67673097677556,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,OTHR,3799,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,importazioni_prodotto,GOV,771.1646095069453,s_bar*_p x (q_p + m_p) dell'anno 2015,fisso
+2015,capacita_anno,MIN,,"u_bar_j (0.91781975) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,MIN,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,MET,,"u_bar_j (0.8927402499999999) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,MET,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,FAB,,"u_bar_j (0.90260925) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,FAB,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,MAC,,"u_bar_j (0.8621049166666666) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,MAC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,ELC,,"u_bar_j (0.8431883333333333) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,ELC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,ELT,,"u_bar_j (0.8828570833333333) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,ELT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,MOT,,"u_bar_j (0.840372) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,MOT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,OTR,,"u_bar_j (0.843605916666667) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,OTR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,NMM,,"u_bar_j (0.8470162499999999) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,NMM,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,CHE,,"u_bar_j (0.8126306666666666) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,CHE,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2015,capacita_anno,PLR,,"u_bar_j (0.8848682499999999) x C_j lasciata dal piano dell'origine 2014, convertita con Fisher",in_esecuzione_catena
+2015,capacita_lasciata,PLR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,importazioni_totale,totale,2255670,B_est,fisso
+2016,importazioni_prodotto,AGR,55066,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,MIN,185659.27630864273,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,UTL,4158.772384663292,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,BMR,0,s_bar*_p x (q_p + m_p) dell'anno 2016,riferimento_nullo_fuori_da_L3_L4
+2016,importazioni_prodotto,CONR,0,s_bar*_p x (q_p + m_p) dell'anno 2016,riferimento_nullo_fuori_da_L3_L4
+2016,importazioni_prodotto,MET,74314.36954058571,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,FAB,62830.56162869603,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,MAC,142953.40780417278,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,ELC,312140.89745861094,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,ELT,90094,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,MOT,321173.61308281665,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,OTR,58833.991942652654,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,NMM,26094.87062598877,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,CHE,236288,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,PLR,48760.40505377044,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,MANR,486131.9079019267,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,WHL,0,s_bar*_p x (q_p + m_p) dell'anno 2016,riferimento_nullo_fuori_da_L3_L4
+2016,importazioni_prodotto,RET,0,s_bar*_p x (q_p + m_p) dell'anno 2016,riferimento_nullo_fuori_da_L3_L4
+2016,importazioni_prodotto,TRN,52816.19283131475,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,INF,16841.852114119367,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,FIRR,106303.9227149206,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,HSG,0,s_bar*_p x (q_p + m_p) dell'anno 2016,riferimento_nullo_fuori_da_L3_L4
+2016,importazioni_prodotto,ITS,31048.17772295735,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,ENG,14702.471849991789,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,PBSR,154490.9491356701,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,EHS,5620.998047113856,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,AER,1529.998983321151,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,AVM,1028.6876758873684,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,EPM,280.4670021490357,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,IMM,368.35268876428563,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,OTHR,4304,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,importazioni_prodotto,GOV,786.0189883735841,s_bar*_p x (q_p + m_p) dell'anno 2016,fisso
+2016,capacita_anno,MIN,,"u_bar_j (0.91781975) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,MIN,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,MET,,"u_bar_j (0.8927402499999999) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,MET,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,FAB,,"u_bar_j (0.90260925) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,FAB,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,MAC,,"u_bar_j (0.8621049166666666) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,MAC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,ELC,,"u_bar_j (0.8431883333333333) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,ELC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,ELT,,"u_bar_j (0.8828570833333333) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,ELT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,MOT,,"u_bar_j (0.840372) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,MOT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,OTR,,"u_bar_j (0.843605916666667) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,OTR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,NMM,,"u_bar_j (0.8470162499999999) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,NMM,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,CHE,,"u_bar_j (0.8126306666666666) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,CHE,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2016,capacita_anno,PLR,,"u_bar_j (0.8848682499999999) x C_j lasciata dal piano dell'origine 2015, convertita con Fisher",in_esecuzione_catena
+2016,capacita_lasciata,PLR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,importazioni_totale,totale,2413420,B_est,fisso
+2017,importazioni_prodotto,AGR,59113.536892903445,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,MIN,235195.01317453408,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,UTL,4207.320876782549,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,BMR,0,s_bar*_p x (q_p + m_p) dell'anno 2017,riferimento_nullo_fuori_da_L3_L4
+2017,importazioni_prodotto,CONR,0,s_bar*_p x (q_p + m_p) dell'anno 2017,riferimento_nullo_fuori_da_L3_L4
+2017,importazioni_prodotto,MET,84806.6136926506,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,FAB,65308,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,MAC,158985.78912253713,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,ELC,330602,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,ELT,100586,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,MOT,325879,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,OTR,64814.93018485173,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,NMM,27196.731422401837,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,CHE,244815.49046485545,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,PLR,51635,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,MANR,512995.298372134,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,WHL,0,s_bar*_p x (q_p + m_p) dell'anno 2017,riferimento_nullo_fuori_da_L3_L4
+2017,importazioni_prodotto,RET,0,s_bar*_p x (q_p + m_p) dell'anno 2017,riferimento_nullo_fuori_da_L3_L4
+2017,importazioni_prodotto,TRN,56687.97384816781,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,INF,17667.806146819305,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,FIRR,111557.95968603595,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,HSG,0,s_bar*_p x (q_p + m_p) dell'anno 2017,riferimento_nullo_fuori_da_L3_L4
+2017,importazioni_prodotto,ITS,34144,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,ENG,15731.243880755099,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,PBSR,162397.02443753512,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,EHS,6301.006307825066,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,AER,1613.5933683301216,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,AVM,1090.3869882878053,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,EPM,283.08105112731573,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,IMM,359.7273411841875,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,OTHR,4785,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,importazioni_prodotto,GOV,803.6956047985143,s_bar*_p x (q_p + m_p) dell'anno 2017,fisso
+2017,capacita_anno,MIN,,"u_bar_j (0.91781975) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,MIN,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,MET,,"u_bar_j (0.8927402499999999) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,MET,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,FAB,,"u_bar_j (0.90260925) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,FAB,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,MAC,,"u_bar_j (0.8621049166666666) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,MAC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,ELC,,"u_bar_j (0.8431883333333333) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,ELC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,ELT,,"u_bar_j (0.8828570833333333) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,ELT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,MOT,,"u_bar_j (0.840372) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,MOT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,OTR,,"u_bar_j (0.843605916666667) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,OTR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,NMM,,"u_bar_j (0.8470162499999999) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,NMM,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,CHE,,"u_bar_j (0.8126306666666666) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,CHE,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2017,capacita_anno,PLR,,"u_bar_j (0.8848682499999999) x C_j lasciata dal piano dell'origine 2016, convertita con Fisher",in_esecuzione_catena
+2017,capacita_lasciata,PLR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,importazioni_totale,totale,2591325,B_est,fisso
+2018,importazioni_prodotto,AGR,59849.11725464765,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,MIN,291468.9941559384,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,UTL,4548.627577010907,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,BMR,0,s_bar*_p x (q_p + m_p) dell'anno 2018,riferimento_nullo_fuori_da_L3_L4
+2018,importazioni_prodotto,CONR,0,s_bar*_p x (q_p + m_p) dell'anno 2018,riferimento_nullo_fuori_da_L3_L4
+2018,importazioni_prodotto,MET,96162.7190916971,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,FAB,73168,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,MAC,180228.70349089196,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,ELC,343800,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,ELT,111087,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,MOT,345842.9603825349,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,OTR,68263.54268570647,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,NMM,28482,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,CHE,265799,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,PLR,57642,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,MANR,553234.3403005671,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,WHL,0,s_bar*_p x (q_p + m_p) dell'anno 2018,riferimento_nullo_fuori_da_L3_L4
+2018,importazioni_prodotto,RET,0,s_bar*_p x (q_p + m_p) dell'anno 2018,riferimento_nullo_fuori_da_L3_L4
+2018,importazioni_prodotto,TRN,61742.881963777654,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,INF,18629.578018930664,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,FIRR,117314.13940206527,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,HSG,0,s_bar*_p x (q_p + m_p) dell'anno 2018,riferimento_nullo_fuori_da_L3_L4
+2018,importazioni_prodotto,ITS,36696.13435114504,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,ENG,16674.054189567,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,PBSR,173271.55919002375,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,EHS,6545.020315314503,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,AER,1701.522871951625,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,AVM,1151.4487900540444,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,EPM,302.7141680415647,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,IMM,382.13067452804125,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,OTHR,5061,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,importazioni_prodotto,GOV,845.4303938985641,s_bar*_p x (q_p + m_p) dell'anno 2018,fisso
+2018,capacita_anno,MIN,,"u_bar_j (0.91781975) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,MIN,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,MET,,"u_bar_j (0.8927402499999999) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,MET,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,FAB,,"u_bar_j (0.90260925) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,FAB,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,MAC,,"u_bar_j (0.8621049166666666) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,MAC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,ELC,,"u_bar_j (0.8431883333333333) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,ELC,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,ELT,,"u_bar_j (0.8828570833333333) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,ELT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,MOT,,"u_bar_j (0.840372) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,MOT,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,OTR,,"u_bar_j (0.843605916666667) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,OTR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,NMM,,"u_bar_j (0.8470162499999999) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,NMM,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,CHE,,"u_bar_j (0.8126306666666666) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,CHE,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
+2018,capacita_anno,PLR,,"u_bar_j (0.8848682499999999) x C_j lasciata dal piano dell'origine 2017, convertita con Fisher",in_esecuzione_catena
+2018,capacita_lasciata,PLR,,x_fix_j(T+1) + lambda* x_cons_j(T+1) (parti T1-T5 in terminal_parts_by_origin.csv),in_esecuzione_dopo_L1
