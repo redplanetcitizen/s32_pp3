@@ -257,6 +257,7 @@ function pp1_check_2017(pp1repo, caprows, hrows, mrows)
     end
     for r in hrows
         (r[1] == 2017 && r[6] == "centrale") || continue
+        push!(out, Any["hours", r[2], r[3], num(li[r[2]]["hours_million_2017"]), rel(r[3], num(li[r[2]]["hours_million_2017"]))])
         push!(out, Any["l", r[2], r[5], num(li[r[2]]["l_thousand_hours_per_million_usd"]), rel(r[5], num(li[r[2]]["l_thousand_hours_per_million_usd"]))])
     end
     for r in mrows

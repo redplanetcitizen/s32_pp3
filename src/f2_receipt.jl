@@ -156,12 +156,12 @@ function receipt_text_f2(f2cfg, R, head, dirty)
     p("## 9. Controllo all'origine 2017 con la F2 approvata di S32-PP1")
     p()
     chk = R["chk"]
-    for nm in ("ubar", "d", "kappa0", "C_opening", "l", "m")
+    for nm in ("ubar", "d", "hours", "kappa0", "C_opening", "l", "m")
         rs = [r for r in chk if r[1] == nm]
         p("- **$nm**: massimo scarto relativo $(fmt_r(maximum(abs(r[5]) for r in rs); d = 7)) su $(length(rs)) valori.")
     end
     p()
-    p("Le differenze di κ⁰, C e m vengono dalla base della produzione (Summary 2017 qui, Detail 2017 in S32-PP1); d e ū non dipendono dalla scala. File di S32-PP1 letti solo per il controllo, con le impronte in `impronte_F2.csv`.")
+    p("Le differenze di κ⁰, C, ℓ e m vengono dalla base della produzione (Make e Use Summary 2017 qui, Detail 2017 in S32-PP1); d e ū non dipendono dalla scala e le ore coincidono. File di S32-PP1 letti solo per il controllo, con le impronte in `impronte_F2.csv`.")
     p()
     p("## 10. Limiti e segnalazioni")
     p()

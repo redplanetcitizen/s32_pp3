@@ -121,10 +121,9 @@ end
 @testset "Controllo all'origine 2017 con S32-PP1" begin
     chk = f2("check_origin_2017_vs_S32PP1.csv")
     @test all(r -> abs(num(r["relative_difference"])) <= 1e-12, (r for r in chk if r["parameter"] in ("ubar", "d")))
-    # l: stesse ore; la produzione dei gruppi figli dei codici suddivisi viene dalla Summary e non dalla Detail.
-    kids = Set(g for p in keys(cls.split_detail) for g in S32PP2.split_groups(cls, p))
-    @test all(r -> abs(num(r["relative_difference"])) <= 1e-6, (r for r in chk if r["parameter"] == "l" && !(r["key"] in kids)))
-    @test all(r -> abs(num(r["relative_difference"])) <= 1e-4, (r for r in chk if r["parameter"] == "l" && r["key"] in kids))
+    # Stesse ore; l differisce solo per la produzione x (Make Summary 2017 qui, Detail 2017 in S32-PP1).
+    @test all(r -> abs(num(r["relative_difference"])) <= 1e-9, (r for r in chk if r["parameter"] == "hours"))
+    @test all(r -> abs(num(r["relative_difference"])) <= 1e-4, (r for r in chk if r["parameter"] == "l"))
 end
 
 @testset "Ricevuta F2" begin
