@@ -1,6 +1,6 @@
-built_utc = "2026-10-16T17:33:44.028"
+built_utc = "2026-10-16T17:44:13.601"
 contract = "S32-PP2"
-git_head_at_build = "d807d785243ac776e18e5aa90329b67851b3326b"
+git_head_at_build = "f4cd2e490346b874603d026928750f6a5a799182"
 git_uncommitted_code_changes_at_build = []
 lp_solves = 0
 max_year_read = 2018
@@ -29,9 +29,9 @@ windows = [1, 2, 3]
 "src/f0_tables.jl" = "42d402f82349e3c5aa74d58d15c296c8596cdef75d3bb9d9f3916c87ed9a4ff5"
 "src/f1_build.jl" = "6c8cc99c71361854dd4cb5751803fede101d7e4bb8183af0b29257669c618cb4"
 "src/f1_receipt.jl" = "93e4df1e5d1245a649c2f7c75e01341f597b1c44315991c6bf7401bda80b5e2d"
-"src/f2_build.jl" = "9566a5ed30ef48d693754a0f809b721c007cbc2f87899565bb8bc913786e615e"
-"src/f2_origin.jl" = "1845be3fee9a89c658699f838a6ef6b408b0d31414daa530d8016c7af8578e44"
-"src/f2_receipt.jl" = "fad5f07c4c067f5c9bea39df6a057cb233fe4c8d0e02a4cbc6362f9cdaaace75"
+"src/f2_build.jl" = "fbd2881336165be4f986b5d3bbe4ce2aa75b89da7b9cca3b9768551e5dc9521f"
+"src/f2_origin.jl" = "98c078162ac16093688877f55bf9aac14652577147cd25a17c4332f56ae421b3"
+"src/f2_receipt.jl" = "ecc7acb2fd23e3d308ee030dabe1eee8a38aeb8f13a10c34ade208805b71a4e7"
 "src/f2_tables.jl" = "98afb1b85315fe54e3a491523e2ab9a530d92f53a937f9ee2bd3bde3567d4ca0"
 "src/pp1/availability.jl" = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
 "src/pp1/bea_io.jl" = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
@@ -50,7 +50,7 @@ windows = [1, 2, 3]
 
 [inputs]
 "config/f0.toml" = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
-"config/f2.toml" = "f618b13036bda31ff8a6b8a288e5b45e65323f1a60e9733af326cfeb5626925a"
+"config/f2.toml" = "c5650abe48169c3b74ce786d793e52705794399d88450e7b7f502b7dfc8b4a0c"
 "config/g17_capacity.toml" = "e918a5a1acfc65151417a0b3ce8d02ccceb746b61c4b12e1959f58278c8707f1"
 "config/provenienza_S32PP1.toml" = "3539adf25db3392b47c60f4e920211b46de4fa23ccb43cb3603231970787d8ac"
 "config/s32_classification.toml" = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
@@ -59,6 +59,14 @@ windows = [1, 2, 3]
 "receipts/F0/manifest_F0.toml" = "f7e3cee257605c6acdd9a952c8c258d2d46607bab84d2a72ac7a4678ee8c44d3"
 "receipts/F1/manifest_F1.toml" = "db48eafac58d521cc8e3db1e6fdcdc6f3b14eadba750e115d5628acf0def7f70"
 
+[integrates]
+base_commit = "7eb77af"
+base_manifest_sha256 = "2193d44ea44a5d232742c1365e07fe175eddcc19c9d4e9cc5ee7289b5cd4b440"
+
+[[plan_outputs]]
+bytes = 2132
+path = "data/plan/f2\\L04_diagnostic_xhat.csv"
+sha256 = "37bc3ca63bc39ba81a4824c7a6933f3bc6e5544ca8852edcbfd656b1c233bdeb"
 [[plan_outputs]]
 bytes = 29708
 path = "data/plan/f2\\L3_L4_references_by_origin.csv"
@@ -108,6 +116,10 @@ bytes = 12880
 path = "data/plan/f2\\labor_intensity_by_origin.csv"
 sha256 = "d53501cd14b7878fb65fa0cbbb10900ba747806f90330c390923db301bb477f8"
 [[plan_outputs]]
+bytes = 2039
+path = "data/plan/f2\\labor_supply_H_by_origin.csv"
+sha256 = "a055122b9dd2a5bd12b9f69ae2a297def0b79c245fd54aecbab8262e2defb67e"
+[[plan_outputs]]
 bytes = 14991
 path = "data/plan/f2\\maintenance_m_by_origin.csv"
 sha256 = "f6c9162ea9b1caa7bc50a9fd7f33075920434415f69bb8f8ffc48244324237b1"
@@ -120,9 +132,9 @@ bytes = 26983
 path = "data/plan/f2\\p2_log.csv"
 sha256 = "0992ccec3e095445d1c77c329ee8a030ec633399c62e11aef81b88480332798c"
 [[plan_outputs]]
-bytes = 11618
+bytes = 12393
 path = "data/plan/f2\\provenance_by_origin.csv"
-sha256 = "5156684224ae95e203f6bf8e0ae3eaf41d6082ef31e46ae0ce2ac3b0c3abda5f"
+sha256 = "158a1f0fb173eaa944ce32355eae361b1c3074fcaff7622d5642d2402d0d48b6"
 [[plan_outputs]]
 bytes = 11280
 path = "data/plan/f2\\read_log.csv"

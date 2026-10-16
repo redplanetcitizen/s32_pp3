@@ -1,7 +1,7 @@
 # Ricevuta della fase F2 — contratto S32-PP2
 
 Parametri per origine 2014–2018 con provenienza (par. 3 e 9), finestre W = 1, 2, 3. **Stato: consegnata, in attesa di approvazione. Nessuna ottimizzazione.**  
-Costruita il 2026-10-16T17:33:44 UTC · commit `d807d785243a`. Anno massimo letto: **2018**; ogni origine usa solo anni ≤ origine (`provenance_by_origin.csv`, verificato nelle prove).
+Costruita il 2026-10-16T17:44:13 UTC · commit `f4cd2e490346`. Anno massimo letto: **2018**; ogni origine usa solo anni ≤ origine (`provenance_by_origin.csv`, verificato nelle prove).
 
 ## 1. Input e regole
 
@@ -125,17 +125,54 @@ x̂^fix dell'origine 2014 (J*, capacità di dicembre 2014): 2.312.264 milioni.
 
 Le differenze di κ⁰, C, ℓ e m vengono dalla base della produzione (Make e Use Summary 2017 qui, Detail 2017 in S32-PP1); d e ū non dipendono dalla scala e le ore coincidono. File di S32-PP1 letti solo per il controllo, con le impronte in `impronte_F2.csv`.
 
-## 10. Limiti e segnalazioni
+## 10. Offerta di lavoro H per origine
 
-- **Nuova scheda L-04, da decidere** (`config/schede/L-04_coefficienti_domestici_negativi.toml`): B^d è negativo in 3 celle, origine 2016 ELC → OTHR (-4,14e-6); origine 2018 MAC → AGR (-0,000705); origine 2018 OTR → MIN (-3,42e-6). Nel 2018 MAC → AGR la cella import pubblicata supera la cella Use (1.738 contro 1.422 milioni sui due codici di AGR); OTR → MIN è un arrotondamento (3 contro 1); nel 2016 ELC → OTHR nasce dalla suddivisione di 81 con blocchi Detail diversi per Use e Import. Proposta: tenerle come limite dichiarato (L ≥ 0 e x̂ ≥ 0 verificati). Senza approvazione le origini 2016 e 2018 non sono valutabili (par. 10). Nessun valore è stato cambiato.
+Serie L12 del pacchetto F0 dal 2011, solo anni ≤ origine; regola R0 congelata di F1 con i ripieghi del par. 3 (codice `src/pp1/f1_rules.jl` invariato): persistenza dell'ultimo valore con 4–5 osservazioni, H_τ + h · media(D3, D5) con 6–10. Milioni di ore (`labor_supply_H_by_origin.csv`).
+
+| Origine | Osservazioni | Ramo | H_τ | D3 | D5 | H τ+1 | H τ+2 | H τ+3 | Diagnostica 52 settimane τ+1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2014 | 4 | persistence | 277.007 | 3.260 | — | 277.007 | 277.007 | 277.007 | 312.967 |
+| 2015 | 5 | persistence | 279.168 | 2.729 | — | 279.168 | 279.168 | 279.168 | 315.391 |
+| 2016 | 6 | mean_D3_D5 | 284.560 | 3.395 | 3.467 | 287.992 | 291.423 | 294.854 | 323.197 |
+| 2017 | 7 | mean_D3_D5 | 287.935 | 3.643 | 3.391 | 291.452 | 294.968 | 298.485 | 325.475 |
+| 2018 | 8 | mean_D3_D5 | 294.118 | 4.983 | 3.949 | 298.584 | 303.049 | 307.515 | 331.516 |
+
+La variante a 52 settimane è riportata solo come diagnostica e non entra in alcun parametro.
+
+## 11. Diagnostica della scheda L-04 (riportata, non adottata)
+
+x̂(W) = x_exo + Σ_k G_k C_k + x̂^cons(W) con λ = 1 e C = raccordo L-03 di dicembre τ (solo riferimento della diagnostica), con B^d com'è e con le celle della scheda a zero. Scarto = valore con celle a zero − valore com'è, in milioni (`L04_diagnostic_xhat.csv`).
+
+| Origine | W | Parte | Scarto massimo (settore) | Scarto relativo massimo | Scarto totale | Scarto totale relativo |
+|---|---|---|---|---|---|---|
+| 2016 | — | x_exo | 0,05 (ELC) | 2,61e-7 | 0,07 | 8,58e-9 |
+| 2016 | — | x_fix_C_raccordo | 0,06 (ELC) | 2,55e-7 | 0,08 | 8,51e-9 |
+| 2016 | 1 | x_cons | 2,1 (ELC) | 1,63e-5 | 2,82 | 1,14e-7 |
+| 2016 | 1 | x_hat_lambda_1 | 2,16 (ELC) | 6,19e-6 | 2,89 | 8,61e-8 |
+| 2016 | 2 | x_cons | 2,14 (ELC) | 1,62e-5 | 2,88 | 1,14e-7 |
+| 2016 | 2 | x_hat_lambda_1 | 2,2 (ELC) | 6,26e-6 | 2,95 | 8,66e-8 |
+| 2016 | 3 | x_cons | 2,19 (ELC) | 1,61e-5 | 2,93 | 1,14e-7 |
+| 2016 | 3 | x_hat_lambda_1 | 2,24 (ELC) | 6,32e-6 | 3,01 | 8,71e-8 |
+| 2018 | — | x_exo | 92,35 (MAC) | 0,000321 | 165,98 | 1,74e-5 |
+| 2018 | — | x_fix_C_raccordo | 94,67 (MAC) | 0,000306 | 170,25 | 1,7e-5 |
+| 2018 | 1 | x_cons | 254,83 (MAC) | 0,00459 | 455,58 | 1,67e-5 |
+| 2018 | 1 | x_hat_lambda_1 | 349,5 (MAC) | 0,000957 | 625,83 | 1,68e-5 |
+| 2018 | 2 | x_cons | 259,73 (MAC) | 0,00457 | 464,33 | 1,67e-5 |
+| 2018 | 2 | x_hat_lambda_1 | 354,4 (MAC) | 0,000967 | 634,59 | 1,68e-5 |
+| 2018 | 3 | x_cons | 264,63 (MAC) | 0,00455 | 473,09 | 1,67e-5 |
+| 2018 | 3 | x_hat_lambda_1 | 359,3 (MAC) | 0,000977 | 643,34 | 1,68e-5 |
+
+## 12. Limiti e segnalazioni
+
+- **Scheda L-04, approvata come limite dichiarato** il 2026-10-16: le 3 celle con B^d negativo restano come pubblicate o derivate; la diagnostica del par. 11 non è adottata.
 - **L-02**: stock, ammortamenti e investimenti Fixed Assets sono dell'annata 2025 per ogni origine (valori rivisti dopo τ): limite dichiarato e approvato.
-- **Offerta di lavoro H**: non è nell'elenco della F2 (par. 9) né nelle istruzioni di avvio; la serie è nel pacchetto F0 e la regola (R0 con ripiego) è fissata dal par. 3. Va indicato in quale fase calcolarla.
+- **Promemoria per la F6** (nota del committente del 16 ottobre 2026): la prova ponte usa gli input approvati di S32-PP1 con le loro impronte (par. 7), non i parametri 2017 di S32-PP2.
 - **Consumo pubblico**: la previsione decrescente alle origini 2014–2015 è una proprietà di R0 (nota di approvazione F1) e entra in x̂^cons; il rapporto finale la distinguerà dagli effetti del piano.
 - **Ore BLS**: file congelato di S15 (radice workspace), stessa fonte di S32-PP1.
 
-## 11. File
+## 13. File
 
-`data/plan/f2/`: `L3_L4_references_by_origin.csv`, `capacity_and_capital_by_origin.csv`, `capacity_price_factors_by_origin.csv`, `check_origin_2017_vs_S32PP1.csv`, `closure_diagnostics_by_origin.csv`, `f_exo_register_by_origin.csv`, `import_budget_B_est_by_origin.csv`, `import_caps_by_origin.csv`, `import_share_history.csv`, `investment_pi_by_origin.csv`, `kappa_d_pairs_by_origin.csv`, `labor_intensity_by_origin.csv`, `maintenance_m_by_origin.csv`, `matrices_by_origin.csv`, `p2_log.csv`, `provenance_by_origin.csv`, `read_log.csv`, `s32_vectors_by_origin.csv`, `split_log.csv`, `terminal_parts_by_origin.csv`.  
+`data/plan/f2/`: `L04_diagnostic_xhat.csv`, `L3_L4_references_by_origin.csv`, `capacity_and_capital_by_origin.csv`, `capacity_price_factors_by_origin.csv`, `check_origin_2017_vs_S32PP1.csv`, `closure_diagnostics_by_origin.csv`, `f_exo_register_by_origin.csv`, `import_budget_B_est_by_origin.csv`, `import_caps_by_origin.csv`, `import_share_history.csv`, `investment_pi_by_origin.csv`, `kappa_d_pairs_by_origin.csv`, `labor_intensity_by_origin.csv`, `labor_supply_H_by_origin.csv`, `maintenance_m_by_origin.csv`, `matrices_by_origin.csv`, `p2_log.csv`, `provenance_by_origin.csv`, `read_log.csv`, `s32_vectors_by_origin.csv`, `split_log.csv`, `terminal_parts_by_origin.csv`.  
 `receipts/F2/`: `manifest_F2.toml`, `impronte_F2.csv`, `registro_esecuzione_F2.json`, questa ricevuta; prove della scheda P2-c (`P2c_*.csv`).
 
 In attesa di approvazione del committente. Nessuna ottimizzazione eseguita.
