@@ -108,3 +108,16 @@ origine = "vendor/s15/DemandForecast.jl"
 destinazione = "src/vendor/s15/DemandForecast.jl"
 sha256_origine = "3caed255a143e66c85205f020a8c88719dd72b72dce2e433a25ca1cad20809be"
 modifica = "nessuna"
+
+# Aggiunti per la F2 (16 ottobre 2026).
+[[file]]
+origine = "src/f2_io.jl"
+destinazione = "src/pp1/f2_io.jl"
+sha256_origine = "97e0b5abb9c94600e93688a497abd44eebd5adf26c9758aac71b671c0bd06c15"
+modifica = "nessuna"
+
+[[file]]
+origine = "src/f2_params.jl"
+destinazione = "src/pp1/f2_params.jl"
+sha256_origine = "1f733e32efd9106f9d8368c3e698898b3a800bf2315f5c4c30b08125372be487"
+modifica = "nessuna"

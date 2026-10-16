@@ -13,6 +13,7 @@ using SHA
 using TOML
 using XLSX
 using ZipArchives
+using LinearAlgebra
 
 const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
 
@@ -29,6 +30,8 @@ include("pp1/f1_selector.jl")
 include("pp1/f1_data.jl")
 include("pp1/f1_rules.jl")
 include("pp1/f1_forecast.jl")
+include("pp1/f2_io.jl")
+include("pp1/f2_params.jl")
 
 # S32-PP2.
 include("f0_tables.jl")
@@ -37,7 +40,11 @@ include("f0_build.jl")
 include("f0_receipt.jl")
 include("f1_build.jl")
 include("f1_receipt.jl")
+include("f2_tables.jl")
+include("f2_origin.jl")
+include("f2_build.jl")
+include("f2_receipt.jl")
 
-export build_f0, build_f1
+export build_f0, build_f1, build_f2
 
 end

@@ -1,0 +1,118 @@
+# Fase F2 del contratto S32-PP2 (par. 3, 4, 5, 6 e 9): parametri per le origini 2014-2018, solo dati fino all'origine.
+# Milioni di dollari correnti dell'anno d'origine (il LP di tau lavora ai prezzi di tau). Fissata prima del calcolo.
+# Dove non e detto altro, il metodo e quello approvato in F2 di S32-PP1 (codice riusato invariato: src/pp1/f2_io.jl,
+# src/pp1/f2_params.jl), applicato alle tavole Summary dell'anno d'origine invece che alla Detail 2017.
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+windows = [1, 2, 3]                       # W: la finestra tau+1 ... tau+W, terminale V6 sull'anno tau+W+1
+benchmark = [2007, 2012, 2017]            # ultimo benchmark <= origine per le suddivisioni (P2 (d))
+
+# Celle delle tavole Summary dell'anno d'origine: regole della scheda P2 come approvate.
+#  (a) "..." = zero dove il totale pubblicato della linea coincide con la somma numerica (Use e Make: colonna; import: riga);
+#  (b) righe import con -F050 "...": zero se la riga ha "..." anche nella colonna F050 della Use e il totale di quella colonna verifica;
+#  (c) totali per prodotto da -F050; P2-c lettura 1 per le righe con valori nascosti (solo import 211 nel 2014).
+# Codici suddivisi 23, 5412OP, 81 (P2 (d), metodo fissato qui): ogni cella Summary che li coinvolge si ripartisce fra i gruppi
+# figli con le quote del blocco corrispondente della tavola Detail del benchmark (stessa tavola, righe figlie x colonne
+# figlie). Se il blocco e nullo, ha celle "..." o segni misti, si usano le quote marginali di riga e di colonna del padre
+# nella stessa tavola Detail (prodotto delle due), registrando il caso in split_log.csv.
+[p2c]
+# Righe della matrice import con valori nascosti a cui si applica la lettura 1 della scheda P2-c (approvata il 16 ottobre 2026).
+card = "P2-c"
+rows = [{ year = 2014, code = "211" }]
+
+[split]
+method = "blocco_detail_del_benchmark_con_ripiego_marginale"
+
+[capacity]
+# u_bar(tau) = massimo delle medie annuali G.17 1997-tau (regola di S32-PP1, ricalcolata a ogni origine).
+# Raccordo (L-03): scala(tau) = produzione dell'industria (Use Summary, Total Industry Output) / media di tau di capacita x
+# utilizzo; C d'apertura di tau+1 = scala x capacita G.17 di dicembre tau; C in servizio in tau = scala x dicembre tau-1.
+first_year = 1997
+
+[capital]
+# kappa_0(tau) = stock netto E+S di fine tau / C d'apertura di tau+1; d appaiato sulla transizione di tau:
+#   d = 1 - (C_apertura(tau+1) - J(tau) / kappa) / C_in_servizio(tau). Solo kappa_0: il contratto S32-PP2 non ha varianti di kappa.
+# Capacita ferma (par. 7, valori del contratto): d^F = d nella centrale, d/2 nella variante dF_half.
+kappa_factors = [1.0]
+stock_tables = ["FA_T301E", "FA_T301S"]
+depreciation_tables = ["FA_T304E", "FA_T304S"]
+investment_tables = ["FA_T307E", "FA_T307S"]
+dF_central_factor = 1.0
+dF_variant_factor = 0.5
+phi_central = 0.5
+phi_variant = 0.25
+reactivation_rho_years = 1.0
+
+[capital.fa_lines]
+MIN = [5]
+MET = [18]
+FAB = [19]
+MAC = [20]
+ELC = [21]
+ELT = [22]
+MOT = [23]
+OTR = [24]
+NMM = [17]
+CHE = [38]
+PLR = [39]
+
+[maintenance]
+# m = manutenzione acquistata in tau (gruppi BMR, AVM, EPM, IMM) / capacita in servizio in tau. La chiave "opening_2017" del
+# codice di S32-PP1 indica qui la capacita in servizio nell'anno dei dati (tau).
+groups = ["BMR", "AVM", "EPM", "IMM"]
+capacity_base = "opening_2017"
+
+[investment]
+equipment_column = "F02E"
+structures_column = "F02S"
+
+[exogenous]
+columns = ["F02N", "F02R", "F030", "F040", "F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N"]
+
+[hours]
+# L10-L11 di S32-PP1 con l'anno d'origine: ore BLS "All workers" di tau; BMR con la quota dei redditi da lavoro dipendente
+# della Use Detail dell'ultimo benchmark <= tau; HSG e ORE con il V001 della Use Summary di tau.
+source = "BLS_HOURS_DETAILED"
+year = 0                                  # sostituito con l'anno d'origine a ogni origine
+construction_naics = ["236", "237", "238"]
+bmr_central = "compensation_share_detail_benchmark"
+bmr_sensitivity = "average_23_intensity"
+real_estate_naics = "531"
+
+[hours.map]
+AGR = ["111", "112", "113", "114", "115"]
+MIN = ["211", "212", "213"]
+UTL = ["221"]
+MET = ["331"]
+FAB = ["332"]
+MAC = ["333"]
+ELC = ["334"]
+ELT = ["335"]
+MOT = ["3361", "3362", "3363"]
+OTR = ["3364", "3365", "3366", "3369"]
+NMM = ["327"]
+CHE = ["325"]
+PLR = ["326"]
+MANR = ["311", "312", "313", "314", "315", "316", "321", "322", "323", "324", "337", "339"]
+WHL = ["42"]
+RET = ["44,45"]
+TRN = ["481", "482", "483", "484", "485", "486", "487", "488", "492", "493"]
+INF = ["511", "512", "515", "517", "518", "519"]
+FIRR = ["521", "522", "523", "524", "525", "532", "533"]
+ITS = ["5415"]
+ENG = ["5413"]
+PBSR = ["5411", "5412", "5414", "5416", "5417", "5418", "5419", "55", "561", "562"]
+EHS = ["61", "621", "622", "623", "624"]
+AER = ["711", "712", "713", "721", "722"]
+AVM = ["8111"]
+EPM = ["8112"]
+IMM = ["8113"]
+OTHR = ["8114", "812", "813", "814"]
+GOV = ["901", "491"]
+
+[imports]
+# Quote d'importazione dell'anno d'origine s_p = m_p / (q_p + m_p) (chiusura terminale). B_est(tau) = somma delle importazioni
+# dei 32 prodotti nell'anno tau (regola L13). s_bar_p(tau) = massimo 1997-tau di m/(q+m) sui totali pubblicati per prodotto
+# (P2 (c)); i gruppi figli dei codici suddivisi prendono la quota del padre; s_bar*_p = max(s_bar_p(tau), s_p(tau)).
+rule = "supply_share_origin_year"
