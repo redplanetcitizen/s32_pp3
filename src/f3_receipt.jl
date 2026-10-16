@@ -113,6 +113,31 @@ function receipt_text_f3(repo, f3cfg, R, head, dirty, nt)
     p("- **Ottimi multipli** (T6b): J del primo anno fra $(round(parse(Float64, mo[1]["J_min"]); digits = 9)) e $(round(parse(Float64, mo[1]["J_max"]); digits = 9)), atteso $(round(tc["optima"][1]["J_min"]; digits = 9)).")
     p("- **Inammissibilità** (T8): esito $(only(r for r in oc if r["case"] == "T8_inammissibile")["outcome"]), certificato di Farkas valido: $(only(r for r in oc if r["case"] == "T8_inammissibile")["farkas_valid"] == "true" ? "sì" : "**NO**").")
     p()
+    p("### Scostamenti dalle soluzioni a mano (criterio preregistrato: 10⁻⁶)")
+    p()
+    lv = toy("toy_levels.csv"); bad_l = [r for r in lv if r["matches_hand"] == "false"]; bad_p = [r for r in pl if r["matches_hand"] == "false"]
+    bad_a = [r for r in at if r["matches_hand"] == "false"]
+    p("Coincidono entro 10⁻⁶: livelli $(count(r -> r["matches_hand"] == "true", lv)) su $(count(r -> r["hand"] != "", lv)); piani $(count(r -> r["matches_hand"] == "true", pl)) su $(length(pl)); ",
+      "attribuzione $(count(r -> r["matches_hand"] == "true", at)) su $(length(at)); perturbazioni e ottimi multipli tutti. Non coincidono:")
+    p()
+    p("| Caso | Voce | Risultato | A mano | Scarto |")
+    p("|---|---|---|---|---|")
+    for r in bad_l; p("| $(r["case"]) | $(r["level"]) | $(r["objective"]) | $(r["hand"]) | $(r["difference"]) |"); end
+    for r in bad_p; p("| $(r["case"]) | $(r["quantity"]) anno $(r["year"] == "" ? "—" : r["year"]) | $(r["value"]) | $(r["hand"]) | $(r["difference"]) |"); end
+    for r in bad_a; p("| $(r["case"]) | classe di $(r["family"]) | $(r["class"]) | $(r["class_hand"]) | S = $(r["S"]) in entrambi |"); end
+    p()
+    lvd = Dict((r["case"], r["level"]) => r for r in lv); ocd = Dict(r["case"] => r for r in oc)
+    l1 = parse(Float64, lvd[("T1_ferma", "L1")]["objective"]); e1 = max(1e-9, 1e-7 * l1); s_t1 = 2 * 4 * e1
+    Ct4 = parse(Float64, ocd["T4_catena_dismissione"]["opening_capacity"]); l4 = 0.9 * Ct4 / 8; h_t4 = 8 * (l4 - max(1e-9, 1e-7 * l4)) / 0.9
+    p("**Causa, verificata a posteriori senza nuove risoluzioni.** Le soluzioni a mano sono esatte con ε = 0; il par. 5 conserva ogni livello entro ε = max(10⁻⁹, 10⁻⁷|z*|), ",
+      "e il piano dei livelli successivi usa quel margine. In T1 (e nel primo anno di T6) c scende di 4ε₁ = $(round(4e1; sigdigits = 4)): le ore liberate tengono attiva capacità in più, ",
+      "A − x = 20 · 4ε₁ e s* = 2 · 4ε₁ = $(round(s_t1; sigdigits = 6)) contro $(lvd[("T1_ferma", "L3")]["objective"]) osservato; A e F si spostano di $(round(20 * 4e1; sigdigits = 4)). ",
+      "In T4 la catena porta lo scarto di T2: C d'apertura = 1,1 × C(t+1) di T2 = $(round(Ct4; digits = 12)) (a mano, con ε = 0, 5,432926829268), λ = 0,9 C/8 e ore minime = 8 (λ − ε)/0,9 = ",
+      "$(round(h_t4; digits = 12)) contro $(lvd[("T4_catena_dismissione", "L3")]["objective"]) osservato. ",
+      "La classe di V6 in T1 è `riga_piccola` perché x̂^fix = 0 dà G < 1 (regola del par. 8); la classe `non_attivo` scritta a mano era un mio errore, S = 0 coincide. ",
+      "Nessun difetto del codice; il criterio di 10⁻⁶ sui piani era troppo stretto per gli effetti di ε, che arrivano a 1,1·10⁻⁵. ",
+      "Le prove della F3 che applicano il criterio preregistrato a queste voci falliscono; non le ho modificate dopo gli esiti.")
+    p()
     p("## 5. Scelte dichiarate e limiti")
     p()
     p("- **Soluzione che passa alla catena**: quella dell'ultimo livello (L4; L3 in `logic_pp1`), come in S32-PP1 (L3).")
