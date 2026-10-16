@@ -106,3 +106,52 @@ function terminal_parts(tech, L, f_exo, m, pi_, capb, cls, G, fc, tau, windows)
     xcons = Dict(W => L * tech.D * dom(forecast_vector(fc, G, tau, W + 1)) for W in windows)
     return xexo, Gk, xcons, jstar, idx
 end
+
+"""
+Labor supply H by origin (par. 3): the L12 series of F0 with years <= tau only, rule R0 of F1 with its fallbacks
+(src/pp1/f1_rules.jl, unchanged); the 52-week series with the same rule as a diagnostic.
+"""
+function labor_supply_by_origin(Hrows, origins, horizons, first_year, rcfg)
+    out = Vector{Vector{Any}}()
+    for tau in origins
+        hist = sort([r for r in Hrows if first_year <= parse(Int, r["year"]) <= tau]; by = r -> parse(Int, r["year"]))
+        [parse(Int, r["year"]) for r in hist] == collect(first_year:tau) || error("H series not complete $(first_year)-$(tau)")
+        v = [parse(Float64, r["H_million_hours"]) for r in hist]; v52 = [parse(Float64, r["H_52_weeks_million_hours"]) for r in hist]
+        n = length(v)
+        d3 = n >= 4 ? drift_slope(v, 3) : missing; d5 = n >= 6 ? drift_slope(v, 5) : missing
+        for h in horizons
+            f = rule_R0(v, h, rcfg); f52 = rule_R0(v52, h, rcfg)
+            push!(out, Any[tau, h, tau + h, first_year, n, f.fallback == "" ? "mediana_g3_g5_g10" : f.fallback, v[end], d3, d5,
+                           f.forecast, v52[end], f52.forecast])
+        end
+    end
+    return out
+end
+const H_HEADER = ["origin", "horizon", "year", "first_year", "n_observations", "R0_branch", "H_origin", "D3", "D5",
+                  "H_forecast_million_hours", "H52_origin_diagnostic", "H52_forecast_diagnostic"]
+
+"""
+Diagnostic of card L-04 (reported, not adopted): x_hat(W) = x_exo + sum_k G_k C_k + x_cons(W), lambda = 1, C = raccordo L-03
+of December tau, with B^d as derived and with the cells of the card set to zero. Returns rows per W and part.
+"""
+function l04_diagnostic(tech, f_exo, m, pi_, capb, cls, G, fc, tau, windows, cells)
+    idx = Dict(g => i for (i, g) in enumerate(G)); jstar = [g for g in G if cls.capacity_active[g]]
+    Bd0 = copy(tech.Bd)
+    for (r, c) in cells; Bd0[idx[r], idx[c]] = 0.0; end
+    t0 = Technology(tech.B, Bd0, tech.B_obs, tech.D, tech.x, tech.q, tech.imports, tech.s_imp)
+    parts(t) = (L = closure_matrix(t)[1]; terminal_parts(t, L, f_exo, m, pi_, capb, cls, G, fc, tau, windows))
+    xe, Gk, xc, _, _ = parts(tech); xe0, Gk0, xc0, _, _ = parts(t0)
+    xfix = xe .+ sum(Gk[k] .* capb[k]["C2018"] for k in jstar); xfix0 = xe0 .+ sum(Gk0[k] .* capb[k]["C2018"] for k in jstar)
+    rows = Vector{Vector{Any}}()
+    function add!(w, part, a, b)
+        d = b .- a; i = argmax(abs.(d))
+        push!(rows, Any[tau, w, part, G[i], d[i], abs(d[i]) / a[i], sum(d), sum(a), sum(d) / sum(a)])
+    end
+    add!("", "x_exo", xe, xe0); add!("", "x_fix_C_raccordo", xfix, xfix0)
+    for w in windows
+        add!(w, "x_cons", xc[w], xc0[w]); add!(w, "x_hat_lambda_1", xfix .+ xc[w], xfix0 .+ xc0[w])
+    end
+    return rows
+end
+const L04_HEADER = ["origin", "W", "part", "s32_of_max_difference", "max_difference_cells_zero_minus_as_derived",
+                    "max_difference_relative", "total_difference", "total_as_derived", "total_difference_relative"]

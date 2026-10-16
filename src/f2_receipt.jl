@@ -19,6 +19,8 @@ function write_receipt_f2(repo, f2cfg, R)
         "lp_solves" => 0, "origins" => f2cfg["origins"]["years"], "windows" => f2cfg["origins"]["windows"], "max_year_read" => R["max_read"],
         "inputs" => Dict(f => h for (f, h) in inputs), "code" => Dict(f => h for (f, _, h) in code),
         "check_only_S32PP1" => Dict(f => h for (f, h) in R["pp1files"]),
+        "integrates" => haskey(f2cfg, "integration") ? Dict("base_commit" => f2cfg["integration"]["base_commit"],
+                                                            "base_manifest_sha256" => f2cfg["integration"]["base_manifest_sha256"]) : Dict{String,Any}(),
         "plan_outputs" => [Dict("path" => f, "bytes" => b, "sha256" => h) for (f, b, h) in outs])
     open(io -> TOML.print(io, manifest; sorted = true), joinpath(rdir, "manifest_F2.toml"), "w")
     vers, _ = manifest_versions(repo)
@@ -27,6 +29,7 @@ function write_receipt_f2(repo, f2cfg, R)
         "max_year_read" => R["max_read"], "lp_solves" => 0); pretty = true), joinpath(rdir, "registro_esecuzione_F2.json"), "w")
     R["outfiles"] = [basename(f) for (f, _, _) in outs]
     write(joinpath(rdir, "ricevuta_F2.md"), receipt_text_f2(f2cfg, R, head, dirty))
+    haskey(f2cfg, "integration") && write(joinpath(rdir, "integrazione_ricevuta_F2.md"), integration_text_f2(repo, f2cfg, R, outs, head))
 end
 
 fmt_r(v; d = 4) = ismissing(v) ? "—" : replace(string(round(v; digits = d)), "." => ",")
@@ -163,23 +166,102 @@ function receipt_text_f2(f2cfg, R, head, dirty)
     p()
     p("Le differenze di κ⁰, C, ℓ e m vengono dalla base della produzione (Make e Use Summary 2017 qui, Detail 2017 in S32-PP1); d e ū non dipendono dalla scala e le ore coincidono. File di S32-PP1 letti solo per il controllo, con le impronte in `impronte_F2.csv`.")
     p()
-    p("## 10. Limiti e segnalazioni")
+    p("## 10. Offerta di lavoro H per origine")
     p()
-    p("- **Nuova scheda L-04, da decidere** (`config/schede/L-04_coefficienti_domestici_negativi.toml`): B^d è negativo in $(length(R["negbd"])) celle, ",
+    p(h_section(R))
+    p("## 11. Diagnostica della scheda L-04 (riportata, non adottata)")
+    p()
+    p(l04_section(R))
+    p("## 12. Limiti e segnalazioni")
+    p()
+    l04ok = R["l04"]["approvazione"]["approvata"] === true
+    l04ok && p("- **Scheda L-04, approvata come limite dichiarato** il $(R["l04"]["approvazione"]["data"]): le $(length(R["negbd"])) celle con B^d negativo restano come pubblicate o derivate; la diagnostica del par. 11 non è adottata.")
+    l04ok || p("- **Nuova scheda L-04, da decidere** (`config/schede/L-04_coefficienti_domestici_negativi.toml`): B^d è negativo in $(length(R["negbd"])) celle, ",
       join(["origine $(r[1]) $(r[3]) → $(r[4]) ($(replace(string(round(r[5]; sigdigits = 3)), "." => ",")))" for r in R["negbd"]], "; "),
       ". Nel 2018 MAC → AGR la cella import pubblicata supera la cella Use (1.738 contro 1.422 milioni sui due codici di AGR); OTR → MIN è un arrotondamento (3 contro 1); ",
       "nel 2016 ELC → OTHR nasce dalla suddivisione di 81 con blocchi Detail diversi per Use e Import. Proposta: tenerle come limite dichiarato (L ≥ 0 e x̂ ≥ 0 verificati). ",
       "Senza approvazione le origini 2016 e 2018 non sono valutabili (par. 10). Nessun valore è stato cambiato.")
     p("- **L-02**: stock, ammortamenti e investimenti Fixed Assets sono dell'annata 2025 per ogni origine (valori rivisti dopo τ): limite dichiarato e approvato.")
-    p("- **Offerta di lavoro H**: non è nell'elenco della F2 (par. 9) né nelle istruzioni di avvio; la serie è nel pacchetto F0 e la regola (R0 con ripiego) è fissata dal par. 3. Va indicato in quale fase calcolarla.")
+    p("- **Promemoria per la F6** (nota del committente del 16 ottobre 2026): la prova ponte usa gli input approvati di S32-PP1 con le loro impronte (par. 7), non i parametri 2017 di S32-PP2.")
     p("- **Consumo pubblico**: la previsione decrescente alle origini 2014–2015 è una proprietà di R0 (nota di approvazione F1) e entra in x̂^cons; il rapporto finale la distinguerà dagli effetti del piano.")
     p("- **Ore BLS**: file congelato di S15 (radice workspace), stessa fonte di S32-PP1.")
     p()
-    p("## 11. File")
+    p("## 13. File")
     p()
     p("`data/plan/f2/`: ", join(["`$f`" for f in R["outfiles"]], ", "), ".  ")
     p("`receipts/F2/`: `manifest_F2.toml`, `impronte_F2.csv`, `registro_esecuzione_F2.json`, questa ricevuta; prove della scheda P2-c (`P2c_*.csv`).")
     p()
+    p("In attesa di approvazione del committente. Nessuna ottimizzazione eseguita.")
+    return String(take!(io))
+end
+
+function h_section(R)
+    io = IOBuffer(); p(x...) = println(io, x...)
+    H = R["Hrows"]
+    p("Serie L12 del pacchetto F0 dal 2011, solo anni ≤ origine; regola R0 congelata di F1 con i ripieghi del par. 3 (codice `src/pp1/f1_rules.jl` invariato): ",
+      "persistenza dell'ultimo valore con 4–5 osservazioni, H_τ + h · media(D3, D5) con 6–10. Milioni di ore (`labor_supply_H_by_origin.csv`).")
+    p()
+    p("| Origine | Osservazioni | Ramo | H_τ | D3 | D5 | H τ+1 | H τ+2 | H τ+3 | Diagnostica 52 settimane τ+1 |")
+    p("|---|---|---|---|---|---|---|---|---|---|")
+    for t in unique(r[1] for r in H)
+        rs = sort([r for r in H if r[1] == t]; by = r -> r[2]); r1 = rs[1]
+        p("| $t | $(r1[5]) | $(r1[6]) | $(fmt_n(r1[7])) | $(ismissing(r1[8]) ? "—" : fmt_n(r1[8])) | $(ismissing(r1[9]) ? "—" : fmt_n(r1[9])) | ",
+          join([fmt_n(r[10]) for r in rs], " | "), " | $(fmt_n(r1[12])) |")
+    end
+    p()
+    p("La variante a 52 settimane è riportata solo come diagnostica e non entra in alcun parametro.")
+    return String(take!(io))
+end
+
+function l04_section(R)
+    io = IOBuffer(); p(x...) = println(io, x...)
+    p("x̂(W) = x_exo + Σ_k G_k C_k + x̂^cons(W) con λ = 1 e C = raccordo L-03 di dicembre τ (solo riferimento della diagnostica), con B^d com'è e con le celle della scheda a zero. ",
+      "Scarto = valore con celle a zero − valore com'è, in milioni (`L04_diagnostic_xhat.csv`).")
+    p()
+    p("| Origine | W | Parte | Scarto massimo (settore) | Scarto relativo massimo | Scarto totale | Scarto totale relativo |")
+    p("|---|---|---|---|---|---|---|")
+    for r in R["l04rows"]
+        p("| $(r[1]) | $(r[2] == "" ? "—" : r[2]) | $(r[3]) | $(fmt_r(r[5]; d = 2)) ($(r[4])) | $(replace(string(round(r[6]; sigdigits = 3)), "." => ",")) | $(fmt_r(r[7]; d = 2)) | $(replace(string(round(r[9]; sigdigits = 3)), "." => ",")) |")
+    end
+    return String(take!(io))
+end
+
+"""Integration of the delivered F2 receipt: outputs against the base manifest (fingerprint checked), H and L-04."""
+function integration_text_f2(repo, f2cfg, R, outs, head)
+    ic = f2cfg["integration"]
+    txt = read(`git -C $repo show $(ic["base_commit"]):receipts/F2/manifest_F2.toml`, String)
+    bytes2hex(sha256(txt)) == ic["base_manifest_sha256"] || error("base F2 manifest differs from the recorded fingerprint")
+    base = Dict(basename(o["path"]) => o["sha256"] for o in TOML.parse(txt)["plan_outputs"])
+    now_ = Dict(basename(f) => h for (f, _, h) in outs)
+    same = sort([f for f in keys(now_) if get(base, f, "") == now_[f]]); changed = sort([f for f in keys(now_) if haskey(base, f) && base[f] != now_[f]])
+    new = sort([f for f in keys(now_) if !haskey(base, f)]); gone = sort([f for f in keys(base) if !haskey(now_, f)])
+    io = IOBuffer(); p(x...) = println(io, x...)
+    p("# Integrazione della ricevuta F2 — contratto S32-PP2")
+    p()
+    p("Risponde all'esame del committente della ricevuta F2 (manifest `$(ic["base_manifest_sha256"][1:8])…$(ic["base_manifest_sha256"][end-4:end])`, commit $(ic["base_commit"])) del 16 ottobre 2026. ",
+      "**Stato: integrazione consegnata, in attesa di approvazione. Nessuna ottimizzazione.**  ")
+    p("Ricostruita il $(R["finished_utc"][1:19]) UTC · commit `$(head[1:min(end, 12)])`. Manifest nuovo: `receipts/F2/manifest_F2.toml`; impronte in `receipts/F2/impronte_F2.csv`; ricevuta completa aggiornata in `receipts/F2/ricevuta_F2.md`.")
+    p()
+    p("## 1. Cosa cambia rispetto alla consegna")
+    p()
+    p("- **Scheda L-04** registrata come approvata (limite dichiarato), con la nota del committente; nessun valore cambia.")
+    p("- **Offerta di lavoro H** per origine e anno della finestra fino a 3 avanti (par. 3): nuovo file `labor_supply_H_by_origin.csv`, righe H in `provenance_by_origin.csv`.")
+    p("- **Diagnostica L-04** per le origini 2016 e 2018, riportata e non adottata: nuovo file `L04_diagnostic_xhat.csv`.")
+    p("- **Promemoria per la F6** registrato nella ricevuta: la prova ponte usa gli input approvati di S32-PP1 con le loro impronte (par. 7), non i parametri 2017 di S32-PP2.")
+    p()
+    p("## 2. Uscite contro il manifest consegnato")
+    p()
+    p("- Identiche byte per byte ($(length(same))): ", join(["`$f`" for f in same], ", "), ".")
+    p("- Cambiate ($(length(changed))): ", isempty(changed) ? "nessuna" : join(["`$f`" for f in changed], ", "), ".")
+    p("- Nuove ($(length(new))): ", isempty(new) ? "nessuna" : join(["`$f`" for f in new], ", "), ".")
+    isempty(gone) || p("- Non più prodotte: ", join(["`$f`" for f in gone], ", "), ".")
+    p()
+    p("## 3. Offerta di lavoro H")
+    p()
+    p(h_section(R))
+    p("## 4. Diagnostica della scheda L-04")
+    p()
+    p(l04_section(R))
     p("In attesa di approvazione del committente. Nessuna ottimizzazione eseguita.")
     return String(take!(io))
 end

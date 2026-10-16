@@ -116,3 +116,22 @@ GOV = ["901", "491"]
 # dei 32 prodotti nell'anno tau (regola L13). s_bar_p(tau) = massimo 1997-tau di m/(q+m) sui totali pubblicati per prodotto
 # (P2 (c)); i gruppi figli dei codici suddivisi prendono la quota del padre; s_bar*_p = max(s_bar_p(tau), s_p(tau)).
 rule = "supply_share_origin_year"
+
+[labor_supply]
+# Offerta di lavoro H per origine (par. 3; integrazione della F2 chiesta dal committente il 16 ottobre 2026): serie L12 del
+# pacchetto F0 (data/plan/f0/labor_supply_H.csv, dal 2011), solo anni <= origine; regola R0 congelata di config/f1.toml con i
+# ripieghi (4-5 osservazioni: persistenza; 6-10: H_tau + h * media(D3, D5)). Anni della finestra fino a 3 avanti.
+# La variante a 52 settimane e solo diagnostica.
+first_year = 2011
+horizons = [1, 2, 3]
+
+[l04_diagnostic]
+# Scheda L-04 approvata come limite dichiarato: diagnostica riportata e non adottata. x_hat(W) = x_fix + x_cons(W) con
+# lambda = 1 e capacita di riferimento il raccordo L-03 di dicembre tau (solo riferimento della diagnostica), con B^d com'e e
+# con le celle della scheda a zero.
+card = "L-04"
+
+[integration]
+# Integrazione della ricevuta F2 consegnata nel commit 7eb77af (manifest 2193d44e...b4440).
+base_commit = "7eb77af"
+base_manifest_sha256 = "2193d44ea44a5d232742c1365e07fe175eddcc19c9d4e9cc5ee7289b5cd4b440"

@@ -126,6 +126,36 @@ end
     @test all(r -> abs(num(r["relative_difference"])) <= 1e-4, (r for r in chk if r["parameter"] == "l"))
 end
 
+@testset "Offerta di lavoro H per origine" begin
+    H = f2("labor_supply_H_by_origin.csv")
+    @test length(H) == length(O) * 3
+    f0H = Dict(parse(Int, r["year"]) => num(r["H_million_hours"]) for r in read_csv_dicts(joinpath(PLAN, "labor_supply_H.csv")))
+    for r in H
+        t = parse(Int, r["origin"]); h = parse(Int, r["horizon"]); n = parse(Int, r["n_observations"])
+        @test n == t - 2011 + 1 && parse(Int, r["year"]) == t + h && num(r["H_origin"]) == f0H[t]
+        if t in (2014, 2015)
+            @test r["R0_branch"] == "persistence" && num(r["H_forecast_million_hours"]) == f0H[t]
+        else
+            @test r["R0_branch"] == "mean_D3_D5"
+            d3 = (f0H[t] - f0H[t - 3]) / 3; d5 = (f0H[t] - f0H[t - 5]) / 5
+            @test isapprox(num(r["H_forecast_million_hours"]), f0H[t] + h * (d3 + d5) / 2; rtol = 1e-12)
+        end
+    end
+    @test Set(r["horizon"] for r in H) == Set(["1", "2", "3"])
+end
+
+@testset "Diagnostica L-04" begin
+    D = f2("L04_diagnostic_xhat.csv")
+    l04 = only(c for c in load_gaps(joinpath(ROOT, "config", "schede")) if c["id"] == "L-04")
+    @test l04["approvazione"]["approvata"] === true
+    @test Set(parse(Int, r["origin"]) for r in D) == Set(c["origine"] for c in l04["celle"])
+    for t in Set(c["origine"] for c in l04["celle"]), w in Ws
+        @test count(r -> r["origin"] == string(t) && r["W"] == string(w) && r["part"] in ("x_cons", "x_hat_lambda_1"), D) == 2
+    end
+    # Riportata, non adottata: le matrici d'uscita conservano le celle negative (prova sopra) e nessun parametro cita L-04 come regola.
+    @test !any(r -> occursin("L-04", r["card_or_rule"]), f2("provenance_by_origin.csv"))
+end
+
 @testset "Ricevuta F2" begin
     m = TOML.parsefile(joinpath(ROOT, "receipts", "F2", "manifest_F2.toml"))
     @test m["phase"] == "F2" && m["status"] == "delivered_pending_approval" && m["lp_solves"] == 0 && m["max_year_read"] <= maximum(O)
@@ -133,7 +163,8 @@ end
         @test sha256_file(joinpath(ROOT, o["path"])) == o["sha256"]
     end
     @test Set(basename(o["path"]) for o in m["plan_outputs"]) == Set(readdir(OUT2))
-    @test isfile(joinpath(ROOT, "receipts", "F2", "ricevuta_F2.md"))
+    @test isfile(joinpath(ROOT, "receipts", "F2", "ricevuta_F2.md")) && isfile(joinpath(ROOT, "receipts", "F2", "integrazione_ricevuta_F2.md"))
+    @test m["integrates"]["base_commit"] == "7eb77af"
 end
 
 end

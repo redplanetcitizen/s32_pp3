@@ -53,6 +53,14 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
     end
     hist = import_share_history(a, cls, first_y:last_o)
     hpath = srcpath(srcs, f2cfg["hours"]["source"])
+    f1cfg = TOML.parsefile(joinpath(repo, "config", "f1.toml"))
+    lsc = f2cfg["labor_supply"]
+    Hrows = labor_supply_by_origin(read_csv_dicts(joinpath(f0plan, "labor_supply_H.csv")), origins, lsc["horizons"], lsc["first_year"], f1cfg["rules"])
+    l04 = cards[f2cfg["l04_diagnostic"]["card"]]
+    l04["approvazione"]["approvata"] === true || error("card L-04 not approved: F2 stopped")
+    l04cells = Dict{Int,Vector{Tuple{String,String}}}()
+    for c in l04["celle"]; push!(get!(l04cells, c["origine"], Tuple{String,String}[]), (c["riga"], c["colonna"])); end
+    l04rows = Vector{Vector{Any}}()
     cfgio = Dict("io" => Dict("use_detail" => IO_DETAIL["use"], "use_summary" => IO_SUMMARY["use"]))
 
     vrows = Vector{Vector{Any}}(); mxrows = Vector{Vector{Any}}(); p2rows = Vector{Vector{Any}}(); sprows = Vector{Vector{Any}}()
@@ -130,6 +138,7 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
 
         # Terminal parts (T1-T5) by window and the fixed references of L3 and L4.
         xexo, Gk, xcons, _, _ = terminal_parts(tech, L, f_exo, m, pi_, capb, cls, G, fc, tau, windows)
+        haskey(l04cells, tau) && append!(l04rows, l04_diagnostic(tech, f_exo, m, pi_, capb, cls, G, fc, tau, windows, l04cells[tau]))
         for g in G
             i = idx[g]
             push!(trows, Any[tau, "x_exo", "", "", "", g, xexo[i], xexo[i] >= 0 ? "non_negativo" : "NEGATIVO"])
@@ -180,6 +189,7 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
         push!(provrows, Any[tau, "B_est", "somma delle importazioni dei 32 prodotti nell'anno $(tau) sulla base del LP", io, "$(tau)", "milioni di dollari $(tau)", "L13"])
         push!(provrows, Any[tau, "s_bar*", "max(massimo $(first_y)-$(tau) di m/(q+m) sui totali pubblicati, quota di $(tau))", io, "$(first_y)-$(tau)", "quota", "L13 ricalcolata; P2 (b), (c)"])
         push!(provrows, Any[tau, "x_hat terminale", "chiusura T1-T5: L D (1-s) per f^exo, per m_k + pi_k d_k kappa_k (G_k) e per c_hat(tau+W+1) di R0", "F1: forecasts_R0.csv; F0", "$(tau)", "milioni di dollari $(tau)", "T1-T5 S32-PP1"])
+        push!(provrows, Any[tau, "H", "serie L12 $(lsc["first_year"])-$(tau), regola R0 di F1 con i ripieghi (par. 3)", "F0 labor_supply_H.csv; " * src_tag(srcs, ["BLS_CPS_L12"]), "$(lsc["first_year"])-$(tau)", "milioni di ore", "par. 3; L12"])
         tau > first(origins) && push!(provrows, Any[tau, "fattori Fisher della capacita", "da $(tau - 1) a $(tau), indici di prezzo della produzione lorda", src_tag(srcs, ["GDPBI_T18_GO_PRICE", "GDPBI_T15_GO"]), "$(tau - 1)-$(tau)", "rapporto", "L-01"])
 
         summ[tau] = Dict{String,Any}("bench" => bench, "x" => sum(tech.x), "imports" => Best, "diag" => diag,
@@ -208,6 +218,8 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
     W("terminal_parts_by_origin.csv", ["origin", "part", "capacity_sector_k", "W", "terminal_year", "s32", "value", "sign"], trows)
     W("L3_L4_references_by_origin.csv", ["origin", "family", "row", "reference", "formula", "status"], refrows)
     W("provenance_by_origin.csv", PROV_HEADER, provrows)
+    W("labor_supply_H_by_origin.csv", H_HEADER, Hrows)
+    W("L04_diagnostic_xhat.csv", L04_HEADER, l04rows)
 
     # Negative domestic coefficients (card L-04): reported, not changed.
     negbd = [r for r in mxrows if r[2] == "Bd" && r[5] < 0]
@@ -224,7 +236,7 @@ function build_f2(; repo::AbstractString = REPO_ROOT)
                          "max_read" => maximum(rl), "summ" => summ, "caprows" => caprows, "improws" => improws, "brows" => brows,
                          "fisrows" => fisrows, "trows" => trows, "hrows" => hrows_all, "diagrows" => diagrows, "p2rows" => p2rows,
                          "sprows" => sprows, "refrows" => refrows, "f0_manifest" => m0, "f1_manifest" => m1,
-                         "chk" => chk, "pp1files" => pp1files, "negbd" => negbd, "regrows" => regrows, "vrows" => vrows, "pairrows" => pairrows)
+                         "chk" => chk, "pp1files" => pp1files, "negbd" => negbd, "Hrows" => Hrows, "l04rows" => l04rows, "l04" => l04, "regrows" => regrows, "vrows" => vrows, "pairrows" => pairrows)
     write_receipt_f2(repo, f2cfg, R)
     return R
 end
