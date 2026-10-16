@@ -1,0 +1,14 @@
+source,role,first_year,last_year,status
+BEA_PCE_BRIDGE_SUMMARY,"F0, disponibilita per la F1: raccordo PCE per i deflatori",1997,2024,copre_1997_2018
+NIPA_T20404,"F0, disponibilita per la F1: indici dei prezzi PCE",1929,2025,copre_1997_2018
+NIPA_T30904,"F0, disponibilita per la F1: indici dei prezzi della spesa pubblica",1929,2025,copre_1997_2018
+NIPA_T20405,"F0, controllo indipendente dei consumi delle famiglie",1929,2025,copre_1997_2018
+NIPA_T30905,"F0, controllo indipendente dei consumi pubblici",1929,2025,copre_1997_2018
+NIPA_T10105,"F0, disponibilita per la F2: commercio estero (B_est)",1929,2025,copre_1997_2018
+FA_T301E,"F0, disponibilita per la F2: stock netti E (kappa, d)",1947,2024,copre_1997_2018
+FA_T301S,"F0, disponibilita per la F2: stock netti S",1947,2024,copre_1997_2018
+FA_T304E,"F0, disponibilita per la F2: ammortamenti E",1947,2024,copre_1997_2018
+FA_T304S,"F0, disponibilita per la F2: ammortamenti S",1947,2024,copre_1997_2018
+FA_T307E,"F0, disponibilita per la F2: investimenti E",1947,2024,copre_1997_2018
+FA_T307S,"F0, disponibilita per la F2: investimenti S",1947,2024,copre_1997_2018
+BEA_BLS_KLEMS,"F0, disponibilita per la F2: ore per industria (l)",,,verificata_anni_da_leggere_in_F2

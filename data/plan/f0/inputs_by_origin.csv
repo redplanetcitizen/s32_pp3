@@ -1,0 +1,31 @@
+origin,input,file,years,unit,sources,note
+2014,"Use, Make, matrice import S32 dell'anno d'origine",use_s32.csv; make_s32.csv; import_s32.csv,2014,milioni di dollari correnti,BEA_IO_MUI_ZIP,"celle ""..."" e codici suddivisi: scheda P2"
+2014,Serie dei consumi per prodotto e componente,consumption_s32.csv,1997-2014,milioni di dollari correnti,BEA_IO_MUI_ZIP,scheda P2
+2014,"Importazioni, produzione per prodotto e per industria (s_bar*, B_est)",published_totals.csv; import_s32.csv,1997-2014,milioni di dollari correnti,BEA_IO_MUI_ZIP,totali pubblicati; celle: scheda P2
+2014,Indici dei prezzi della produzione lorda per industria,go_price_index_summary.csv,1997-2014,indice 2017 = 100,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,aggregazione a S32: scheda L-01
+2014,Offerta di lavoro H,labor_supply_H.csv,2011-2014,milioni di ore,BLS_CPS_L12,regola L12 di S32-PP1
+2014,Capacita d'apertura (dicembre 2014),capacity_opening_december_2014.csv,2014,milioni di dollari correnti di produzione annua,G17_CAPACITY; G17_UTILIZATION; BEA_IO_MUI_ZIP,raccordo di F2 di S32-PP1 con produzione Summary: scheda L-03
+2015,"Use, Make, matrice import S32 dell'anno d'origine",use_s32.csv; make_s32.csv; import_s32.csv,2015,milioni di dollari correnti,BEA_IO_MUI_ZIP,"celle ""..."" e codici suddivisi: scheda P2"
+2015,Serie dei consumi per prodotto e componente,consumption_s32.csv,1997-2015,milioni di dollari correnti,BEA_IO_MUI_ZIP,scheda P2
+2015,"Importazioni, produzione per prodotto e per industria (s_bar*, B_est)",published_totals.csv; import_s32.csv,1997-2015,milioni di dollari correnti,BEA_IO_MUI_ZIP,totali pubblicati; celle: scheda P2
+2015,Indici dei prezzi della produzione lorda per industria,go_price_index_summary.csv,1997-2015,indice 2017 = 100,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,aggregazione a S32: scheda L-01
+2015,Offerta di lavoro H,labor_supply_H.csv,2011-2015,milioni di ore,BLS_CPS_L12,regola L12 di S32-PP1
+2015,Fattore di conversione della capacita P(2015)/P(2014),capacity_price_factors_proposals.csv,2014-2015,rapporto,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,capacita lasciata dal piano precedente (par. 6); formula: scheda L-01
+2016,"Use, Make, matrice import S32 dell'anno d'origine",use_s32.csv; make_s32.csv; import_s32.csv,2016,milioni di dollari correnti,BEA_IO_MUI_ZIP,"celle ""..."" e codici suddivisi: scheda P2"
+2016,Serie dei consumi per prodotto e componente,consumption_s32.csv,1997-2016,milioni di dollari correnti,BEA_IO_MUI_ZIP,scheda P2
+2016,"Importazioni, produzione per prodotto e per industria (s_bar*, B_est)",published_totals.csv; import_s32.csv,1997-2016,milioni di dollari correnti,BEA_IO_MUI_ZIP,totali pubblicati; celle: scheda P2
+2016,Indici dei prezzi della produzione lorda per industria,go_price_index_summary.csv,1997-2016,indice 2017 = 100,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,aggregazione a S32: scheda L-01
+2016,Offerta di lavoro H,labor_supply_H.csv,2011-2016,milioni di ore,BLS_CPS_L12,regola L12 di S32-PP1
+2016,Fattore di conversione della capacita P(2016)/P(2015),capacity_price_factors_proposals.csv,2015-2016,rapporto,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,capacita lasciata dal piano precedente (par. 6); formula: scheda L-01
+2017,"Use, Make, matrice import S32 dell'anno d'origine",use_s32.csv; make_s32.csv; import_s32.csv,2017,milioni di dollari correnti,BEA_IO_MUI_ZIP,"celle ""..."" e codici suddivisi: scheda P2"
+2017,Serie dei consumi per prodotto e componente,consumption_s32.csv,1997-2017,milioni di dollari correnti,BEA_IO_MUI_ZIP,scheda P2
+2017,"Importazioni, produzione per prodotto e per industria (s_bar*, B_est)",published_totals.csv; import_s32.csv,1997-2017,milioni di dollari correnti,BEA_IO_MUI_ZIP,totali pubblicati; celle: scheda P2
+2017,Indici dei prezzi della produzione lorda per industria,go_price_index_summary.csv,1997-2017,indice 2017 = 100,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,aggregazione a S32: scheda L-01
+2017,Offerta di lavoro H,labor_supply_H.csv,2011-2017,milioni di ore,BLS_CPS_L12,regola L12 di S32-PP1
+2017,Fattore di conversione della capacita P(2017)/P(2016),capacity_price_factors_proposals.csv,2016-2017,rapporto,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,capacita lasciata dal piano precedente (par. 6); formula: scheda L-01
+2018,"Use, Make, matrice import S32 dell'anno d'origine",use_s32.csv; make_s32.csv; import_s32.csv,2018,milioni di dollari correnti,BEA_IO_MUI_ZIP,"celle ""..."" e codici suddivisi: scheda P2"
+2018,Serie dei consumi per prodotto e componente,consumption_s32.csv,1997-2018,milioni di dollari correnti,BEA_IO_MUI_ZIP,scheda P2
+2018,"Importazioni, produzione per prodotto e per industria (s_bar*, B_est)",published_totals.csv; import_s32.csv,1997-2018,milioni di dollari correnti,BEA_IO_MUI_ZIP,totali pubblicati; celle: scheda P2
+2018,Indici dei prezzi della produzione lorda per industria,go_price_index_summary.csv,1997-2018,indice 2017 = 100,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,aggregazione a S32: scheda L-01
+2018,Offerta di lavoro H,labor_supply_H.csv,2011-2018,milioni di ore,BLS_CPS_L12,regola L12 di S32-PP1
+2018,Fattore di conversione della capacita P(2018)/P(2017),capacity_price_factors_proposals.csv,2017-2018,rapporto,GDPBI_T18_GO_PRICE; GDPBI_T15_GO,capacita lasciata dal piano precedente (par. 6); formula: scheda L-01
