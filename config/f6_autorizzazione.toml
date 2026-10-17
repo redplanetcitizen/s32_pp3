@@ -1,5 +1,5 @@
-# Autorizzazione della F6 (contratto S32-PP2), compilata su dettatura del committente il 17 ottobre 2026.
-approvata = true
+# Autorizzazione della F6 (contratto S32-PP2), compilata su dettatura del committente il 17 ottobre 2026; consumata con l'esecuzione.
+approvata = false
 budget = 206
 code_fingerprint = "167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049"
 committente = "Francesco Murano"
@@ -10,3 +10,8 @@ limite_secondi = 60.0
 nota = "Autorizzazione dettata dal committente dopo verifica delle impronte di manifest e codice; budget 206"
 preregistration_manifest_sha256 = "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90"
 tentativi_per_esecuzione = 1
+stato = "consumata"
+data_esecuzione = "2026-10-17"
+commit_esecuzione = "2303f02be289043236309847a3514904a36bd22f"
+ottimizzazioni_eseguite = 200
+ricevuta = "receipts/F6/ricevuta_F6.md"
