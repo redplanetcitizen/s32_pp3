@@ -136,8 +136,11 @@ dell'origine 2015, prezzi 2015) contro 91.365 (origine 2017). Il calo del fabbis
    - anche la riga della capacità lasciata di OTR è al minimo: scarto di V6 a L3 / (x̂^fix + λ* x̂^cons) = 10.660/299.418 = 0,0356
      (2014), 5.720/312.267 = 0,0183 (2015), 4.635/285.998 = 0,0162 (2016), uguali a s* (aritmetica);
    - all'origine 2016 lo scarto di V6 di OTR passa da 44.982 a L2 a 4.635 a L3 (`reports.csv`; da 44.987 a 10.660 nel 2014): la
-     capacità terminale di OTR si riduce nel passaggio a L3, non a L1–L2. Il margine dell'anno è misurato su A, quindi si soddisfa
-     anche fermando capacità; la capacità ferma riduce la manutenzione (φ < 1) e libera risorse per gli altri margini.
+     capacità terminale di OTR si riduce nel passaggio a L3, non a L1–L2. Il terzo livello massimizza il margine minimo e non dà
+     valore ai margini sopra il minimo: alle origini 2014–2016 il margine dell'anno e il margine terminale di OTR sono portati a s*,
+     cioè la riserva di capacità di OTR viene spesa per alzare il margine limitante. Fermare capacità riduce il margine dell'anno e
+     libera poca manutenzione; la quota maggiore delle risorse liberate viene plausibilmente dal mancato investimento (J = 0), che
+     avrebbe richiesto produzione e importazioni sulle righe al minimo. Questa ultima parte non è verificata.
    Il fermo di 36.182 e J = 0 riflettono quindi anche il pareggio dei margini di L3–L4, non solo l'informazione dell'origine.
    Limite della lettura: il risparmio di manutenzione del fermo è piccolo (Σ m × (1 − φ) × F = 32 milioni, aritmetica), e le tavole
    non dicono quali righe di margine (importazioni o capacità di altri settori) abbiano usato le risorse liberate dal fermo e dal
@@ -331,8 +334,9 @@ dell'anno d'origine. Le λ dei due contratti non sono confrontabili come effetto
 7. Nella variante a priorità, l'esito va classificato separatamente per P e per R?
 8. Il confronto fra piano e capacità osservata richiede un indice di prezzo della capacità per riportare piano e raccordo alla stessa
    base?
-9. Il margine della capacità dell'anno va misurato su C invece che su A, perché su A il terzo livello può soddisfarlo fermando
-   capacità?
+9. Il terzo livello min-max non dà valore ai margini sopra il minimo e li riduce a s* per alzare il margine limitante: serve una
+   protezione esplicita della capacità futura (min-max lessicografico sulle righe successive, peso sui margini terminali, margine
+   minimo per settore)?
 
 ---
 
