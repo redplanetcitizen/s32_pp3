@@ -1,13 +1,11 @@
 {
   "code_fingerprint": "167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049",
-  "finished_utc": "2026-10-17T10:53:33.712",
-  "git_head": "7e1d79f47e06ab2213c465c33a431b6dda5af121",
-  "git_uncommitted": [
-    " M config/f6_autorizzazione.toml"
-  ],
+  "finished_utc": "2026-10-17T10:54:53.191",
+  "git_head": "762fb54624ef50ce7235ca368888d550df4ad974",
+  "git_uncommitted": [],
   "julia": "1.12.7",
   "lp_solves": 0,
-  "manifest_sha256": "77e144ab5883c90aad241a416d5ac3cb5c4715141f5b301786bf94d3ac28fc36",
+  "manifest_sha256": "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90",
   "packages": {
     "Dates": "1.11.0",
     "HiGHS": "1.26.0",
@@ -20,5 +18,5 @@
     "ZipArchives": "2.6.1"
   },
   "phase": "F5",
-  "started_utc": "2026-10-17T10:53:04.680"
+  "started_utc": "2026-10-17T10:54:24.908"
 }

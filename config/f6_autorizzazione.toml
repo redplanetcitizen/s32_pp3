@@ -8,5 +8,5 @@ data = ""
 fase = "F6"
 limite_secondi = 60.0
 nota = "Bozza della F5: autorizza le 206 ottimizzazioni preregistrate solo se il committente la approva con una riga scritta da lui; il motore verifica l'impronta del manifest F5, l'impronta del codice e gli input preregistrati prima della prima ottimizzazione."
-preregistration_manifest_sha256 = "77e144ab5883c90aad241a416d5ac3cb5c4715141f5b301786bf94d3ac28fc36"
+preregistration_manifest_sha256 = "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90"
 tentativi_per_esecuzione = 1

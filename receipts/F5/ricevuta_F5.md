@@ -1,8 +1,8 @@
 # Ricevuta della fase F5 — preregistrazione (contratto S32-PP2)
 
 Preregistrazione delle 206 ottimizzazioni della F6, con configurazioni, dipendenze, tolleranze, impronte di input, codice e valutatore, e bozza dell'autorizzazione F6 (non approvata). **Versione ricostruita dopo l'esame del 17 ottobre 2026** (commit della consegna precedente eead3a0, manifest a6cb0709…c0ee): regola di L3 approvata con la convenzione di segno, scheda P1 approvata, istanza reale di `priority` scritta e provata senza risoluzioni. **Stato: consegnata, in attesa di approvazione. Nessuna ottimizzazione.**  
-Costruita il 2026-10-17T10:53:33 UTC · commit `7e1d79f47e06` · codice non committato al momento della build.  
-Impronta della preregistrazione (manifest F5): `77e144ab5883c90aad241a416d5ac3cb5c4715141f5b301786bf94d3ac28fc36`. Impronta del codice (52 file, prove escluse): `167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049`.
+Costruita il 2026-10-17T10:54:53 UTC · commit `762fb54624ef`.  
+Impronta della preregistrazione (manifest F5): `ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90`. Impronta del codice (52 file, prove escluse): `167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049`.
 
 ## 1. File preregistrati
 

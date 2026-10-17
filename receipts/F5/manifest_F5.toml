@@ -1,9 +1,9 @@
 budget_total = 206
-built_utc = "2026-10-17T10:53:33.712"
+built_utc = "2026-10-17T10:54:53.191"
 code_fingerprint = "167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049"
 contract = "S32-PP2"
-git_head_at_build = "7e1d79f47e06ab2213c465c33a431b6dda5af121"
-git_uncommitted_code_changes_at_build = [" M config/f6_autorizzazione.toml"]
+git_head_at_build = "762fb54624ef50ce7235ca368888d550df4ad974"
+git_uncommitted_code_changes_at_build = []
 lp_solves = 0
 phase = "F5"
 planned_runs = 206
