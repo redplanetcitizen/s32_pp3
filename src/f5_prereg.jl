@@ -148,7 +148,7 @@ function build_f5_plan(; repo::AbstractString = REPO_ROOT)
         end
         inst, o = assemble_window(ctx[:reader], ctx[:cls], pr, c["id"], tau)
         for l in levels_of(o)
-            m, _, _ = build_window(inst, l, o; anchors = Dict{Symbol,Float64}(:L1 => 0.9, :L2 => 50.0, :L3 => 0.01))
+            m, _, _ = build_window(inst, l, o; anchors = Dict{Symbol,Float64}(:L1 => 0.9, :L1a => 0.9, :L1b => 0.8, :L2 => 50.0, :L3 => 0.01))
             push!(dry, Any["$(c["id"]).$(tau).$(l)", num_variables(m), sum(num_constraints(m, F, S) for (F, S) in list_of_constraint_types(m)), "costruito"])
         end
     end
