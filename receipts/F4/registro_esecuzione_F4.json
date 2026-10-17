@@ -1,0 +1,20 @@
+{
+  "finished_utc": "2026-10-17T10:04:31.055",
+  "git_head": "90f3a5b83f96bcec4d26b1ede7a4583ff59a2c67",
+  "git_uncommitted": [],
+  "julia": "1.12.7",
+  "lp_solves": 0,
+  "packages": {
+    "Dates": "1.11.0",
+    "HiGHS": "1.26.0",
+    "JSON": "1.10.0",
+    "JuMP": "1.32.1",
+    "LinearAlgebra": "1.12.0",
+    "SHA": "0.7.0",
+    "TOML": "1.0.3",
+    "XLSX": "0.13.1",
+    "ZipArchives": "2.6.1"
+  },
+  "phase": "F4",
+  "started_utc": "2026-10-17T10:04:28.362"
+}

@@ -1,0 +1,35 @@
+built_utc = "2026-10-17T10:04:31.055"
+contract = "S32-PP2"
+git_head_at_build = "90f3a5b83f96bcec4d26b1ede7a4583ff59a2c67"
+git_uncommitted_code_changes_at_build = []
+lp_solves = 0
+origin = 2014
+phase = "F4"
+status = "delivered_pending_approval"
+year = 2015
+
+[inputs]
+"config/f3.toml" = "f425bd9eae1b5e06d7bb3afe850b31752cf7f65dc18770ddc498984094c4761c"
+"config/f4.toml" = "274031a4e18e48d12cf61001123f9079695897303070588c849a1e4137ded41b"
+"receipts/F1/manifest_F1.toml" = "db48eafac58d521cc8e3db1e6fdcdc6f3b14eadba750e115d5628acf0def7f70"
+"receipts/F2/manifest_F2.toml" = "e553fb4137f7603bfc5d9cd12f9cf1d4ba4661a40a469e60d7ee1845baad0123"
+"receipts/F3/manifest_F3.toml" = "1e0d0f8441f75971f42c5cbf6255a98c1551d69cd4236671a9dd4d6b3be36663"
+"src/f3_instances.jl" = "476a35a53c2470be6d4f21430ca5e5cb22585f5de72430a55a812132041795ed"
+"src/f4_screening.jl" = "7fb51df8495ac36e51f62de836289b4845dce29accb6d6cfc857761f5092865d"
+
+[[plan_outputs]]
+bytes = 1235
+path = "data/plan/f4\\provenance.csv"
+sha256 = "a380e79b32be302e7a0f6c5239de87aac3c2faa9fa6b78620374e1b6463aefc3"
+[[plan_outputs]]
+bytes = 1318
+path = "data/plan/f4\\screening_2015_aggregates.csv"
+sha256 = "8e3751a9e502087f16f9a3e03a994be356d5836ce6e6459fd58b7aaf3a463a85"
+[[plan_outputs]]
+bytes = 2464
+path = "data/plan/f4\\screening_2015_capacity.csv"
+sha256 = "e002f53440d0b3c23b5906620648cee03b3e9a9ceb65dadbd01b9a26c22c380b"
+[[plan_outputs]]
+bytes = 4931
+path = "data/plan/f4\\screening_2015_products.csv"
+sha256 = "f0b17dc9426c1d53afd2d5f168b50c93574ac449785d7753a44809528042ab4f"

@@ -1,0 +1,22 @@
+item,value,unit
+ore_richieste_lettura_a,265275.3684139943,milioni di ore
+H_2015_origine_2014,277006.6113458647,milioni di ore; ramo persistence
+rapporto_H_su_ore_lettura_a,1.0442228880955218,
+ore_richieste_lettura_b,262751.89698013844,milioni di ore
+rapporto_H_su_ore_lettura_b,1.054251613516624,
+H52_2015_diagnostico,312966.63840000005,milioni di ore
+ore_implicite_2014_ell_x,265969.335,milioni di ore (x dell'origine 2014)
+importazioni_lettura_a,2.510897960248943e6,milioni di $ 2014
+B_est_origine_2014,2440089,milioni di $ 2014
+importazioni_lettura_a_meno_B_est,70808.96024894295,milioni di $ 2014
+prodotti_lettura_a_sopra_sbar_star,11,FAB;MAC;ELC;ELT;OTR;ITS;ENG;EHS;AER;OTHR;GOV
+rapporto_massimo_quota_a_su_sbar_star,1.5643251257212303,OTHR
+importazioni_lettura_b,2.6948382156164143e6,milioni di $ 2014
+importazioni_lettura_b_meno_B_est,254749.21561641432,milioni di $ 2014
+produzione_totale_lettura_a,3.1537968945026375e7,milioni di $ 2014
+produzione_totale_lettura_b,3.1162220748527016e7,milioni di $ 2014
+produzione_totale_origine_2014,31784622,milioni di $ 2014
+consumo_previsto_2015,1.464738699185947e7,milioni di $ 2014
+f_exo_2014,5.302642999999998e6,milioni di $ 2014
+residuo_massimo_sistema_lettura_a,4.656612873077393e-10,milioni di $
+residuo_massimo_sistema_lettura_b,8.149072527885437e-10,milioni di $
