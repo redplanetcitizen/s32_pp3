@@ -1,0 +1,10 @@
+{
+  "bridge_passed": true,
+  "budget": 206,
+  "finished_utc": "2026-10-17T11:01:07.157",
+  "git_head_at_execution": "2303f02be289043236309847a3514904a36bd22f",
+  "julia": "1.12.7",
+  "optimizations": 200,
+  "register_entries": 200,
+  "started_utc": "2026-10-17T11:00:39.124"
+}

@@ -1,0 +1,88 @@
+bridge_passed = true
+budget = 206
+code_fingerprint = "167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049"
+contract = "S32-PP2"
+execution_commit = "2303f02be289043236309847a3514904a36bd22f"
+optimizations = 200
+phase = "F6"
+preregistration_manifest_sha256 = "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90"
+status = "delivered_pending_review"
+
+[[outputs]]
+path = "data/plan/f6/attribution.csv"
+sha256 = "784d83ca3c5e59d47c63d12554e4d95b0c8c62592ce437e7634b60faf62e789c"
+[[outputs]]
+path = "data/plan/f6/bridge.csv"
+sha256 = "fcca856b0acf6e69baf9f758bc1e8d45708712818ff9f90b978eb2379ff38e2c"
+[[outputs]]
+path = "data/plan/f6/duals_sample.csv"
+sha256 = "01b205fffe74a915ffb20ae216b64de0c3296e3eb6b2057aa5a69048600159d9"
+[[outputs]]
+path = "data/plan/f6/esecuzione.json"
+sha256 = "24369dfa7420a798892043725b00257c849e68f8d64786de1adec4fd0ba2e15c"
+[[outputs]]
+path = "data/plan/f6/l3.csv"
+sha256 = "c6c7ebbb9202450d81f47bd8c688eef069d79e578a6d61d78c3e4562389da8a1"
+[[outputs]]
+path = "data/plan/f6/levels.csv"
+sha256 = "3194bc1c39a27f5ea5cf5984104a8d81481176ce5c6742dcf05604b731f0fb61"
+[[outputs]]
+path = "data/plan/f6/multiple_optima.csv"
+sha256 = "d4d3ec43fb7e778ea82b4781b4a0ada5a6052201316cb04efed7da850ded3d46"
+[[outputs]]
+path = "data/plan/f6/negative_capacity_S.csv"
+sha256 = "647cf84a1a92684494f706b9b4d27e9fbc24285c0647e6da8d4742b1f4ea5689"
+[[outputs]]
+path = "data/plan/f6/outcomes.csv"
+sha256 = "54c7af952f7a5744ec00400265677b78e9d77e12d402f6f8ff2cfe1706eb08c1"
+[[outputs]]
+path = "data/plan/f6/plan_aggregates.csv"
+sha256 = "bf22b8da343b3fbe060293e98f8c49aaba55790e0e027d23517ae586b78f245d"
+[[outputs]]
+path = "data/plan/f6/plan_capacity.csv"
+sha256 = "110160c419a01ba227492e5e26708b7da896188afe1532c182a4a4f3ca2d6ea4"
+[[outputs]]
+path = "data/plan/f6/plan_consumption.csv"
+sha256 = "bbdeda466b59134ea2cb0e74282f37487e3e9cef0416df31fa86c39be246f633"
+[[outputs]]
+path = "data/plan/f6/plan_imports.csv"
+sha256 = "a290cff207c85c2641b727aa02326868ad21c9c8bbe46ef25abc10976ccba908"
+[[outputs]]
+path = "data/plan/f6/reports.csv"
+sha256 = "1c840bd5078c7fe8ba827a8a9c4fe914c5ec15e6b07a49916d7fdfd4e56787d7"
+[[outputs]]
+path = "data/plan/f6/run_register.csv"
+sha256 = "14f3c62a5a2b1301e8eabfd42f7b56dc7b37d0cf1dca9177141995f1c1047681"
+[[outputs]]
+path = "data/plan/f6/run_statuses.csv"
+sha256 = "13ad1ff753d733cd766725616cd4d74a673c699c4811667495c33cafac77ec54"
+[[outputs]]
+path = "data/plan/f6/scale_test.csv"
+sha256 = "9db697c5ecfac8155f16301145b144f910d02bad29505031de00cf96c30ff4de"
+[[outputs]]
+path = "data/evaluation/f6/applied_capacity.csv"
+sha256 = "05942f6fde5bc12cb09d554aa3eac365e5402d526cd71969dfa960faf48da543"
+[[outputs]]
+path = "data/evaluation/f6/applied_consumption.csv"
+sha256 = "9e5d8b58a1c1ca9933805ef2f4a5e7d9a0c0297dceced9b6658952116aa4a41f"
+[[outputs]]
+path = "data/evaluation/f6/applied_consumption_totals.csv"
+sha256 = "9445c878247e289af4251c5895c90264c1d5e238575d1e83ef7dafba20c4399e"
+[[outputs]]
+path = "data/evaluation/f6/applied_hours.csv"
+sha256 = "feed1d613fafd15804501ae9b3b026088c4e8c06173a1b7984e538fc8323c17f"
+[[outputs]]
+path = "data/evaluation/f6/applied_imports.csv"
+sha256 = "5d2a36bfa23fd02642d84092cc5401ee79d303e9e3cdc46b5322d83caef31618"
+[[outputs]]
+path = "data/evaluation/f6/applied_imports_totals.csv"
+sha256 = "2eec2527e84cbdf8f58d4b9e76d1589dae2c68f7b8a725fecede1caca1402790"
+[[outputs]]
+path = "data/evaluation/f6/comparison_S32PP1_2018_2019.csv"
+sha256 = "0288f981fada973d1f569ac2b2f4c50ed9f6e3c34870f8f9a892c977a0bbef14"
+[[outputs]]
+path = "data/evaluation/f6/forecast_error_by_origin_horizon.csv"
+sha256 = "edde9f4ff1b298668acaff2f6a231e34d6a5e0282f9743c5edc564a39abd998b"
+[[outputs]]
+path = "data/evaluation/f6/forecast_wape_by_origin_horizon.csv"
+sha256 = "d9d0dfaf7d053e7457c1d7c9f42ebcda71a405181f4614e4d134743bed92b764"
