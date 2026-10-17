@@ -1,0 +1,36 @@
+# Nota di approvazione della fase F4 del contratto S32-PP2 (par. 9), dettata dal committente.
+
+contratto = "S32-PP2"
+fase = "F4"
+stato = "chiusa"
+committente = "Francesco Murano"
+data = "2026-10-17"
+ricevuta = "receipts/F4/ricevuta_F4.md"
+manifest_sha256 = "ab6eaf8812953cf2e7f34231d36a7e3863558a875264c77402ef94fa2327d5ee"
+commit_approvato = "6c615ca"
+tag = "s32-pp2-F4"
+esito_registrato = "solo diagnostico: nessuna ottimizzazione, nessun effetto su parametri o limiti"
+
+testo = """
+Approvazione della chiusura F3 e della ricevuta F4 di S32-PP2 (commit 6c615ca, manifest ab6eaf88…d5ee).
+F3: chiusura approvata come registrata (prova aggiuntiva con ε: 89/89, scarto massimo 7,8·10⁻¹⁵). Aggiungi a receipts/F3
+una nota sullo spostamento del tag s32-pp2-F3 da 260c4dc a 29fa13f (TOML non valido, valori invariati, tag solo locale).
+Prove: modifica test/runtests.jl perché ogni fase venga eseguita anche se una precedente fallisce, con un riepilogo per
+fase. Le 2 prove F3 restano fallite e devono comparire come fallite (non broken, non skip).
+F4: APPROVATA come solo diagnostica. Nessun superamento di capacità; ore richieste / H = 1,044; importazioni implicite
+sopra B^est del 2,9% e 11 prodotti sopra s̄* (OTHR fino a 1,56). Nessun effetto su parametri o limiti.
+Da inserire nella preregistrazione F5: se dopo L3 il margine minimo s* è ≤ ε, L3 è classificato «non informativo» (un
+vincolo di margine è necessariamente attivo per raggiungere λ*) e la scelta fra i piani equivalenti è di L4. Ogni
+esecuzione riporta s*, la classificazione e le righe con margine nullo. Prova di riferimento: T1, T6 e T7 del giocattolo
+(s* ≈ 7,6·10⁻⁷).
+Scrivi receipts/F4/approvazione_F4.toml a nome del committente con questo testo, fai commit e crea il tag annotato
+s32-pp2-F4.
+Avvia la F5 (§9): preregistrazione TOML con configurazioni, esecuzioni e dipendenze, tolleranze, budget di 206, impronte di
+input, codice e valutatore, bozza di f6_autorizzazione.toml (approvata = false). La scheda P1 (gruppi prioritari) è ancora
+aperta: senza mia decisione la variante priority resta non valutabile. Consegna la ricevuta F5 e fermati, senza
+ottimizzazioni."""
+
+[esecuzione_richieste_F3]
+nota_tag = "receipts/F3/nota_tag_F3.toml"
+prove_per_fase = "test/runtests.jl: un testset esterno con le fasi annidate; riepilogo per fase; le 2 prove F3 compaiono come Fail"
+commit = "3687f67"
