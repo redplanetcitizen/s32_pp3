@@ -1,0 +1,12 @@
+# Bozza di autorizzazione della F6 (contratto S32-PP2), generata dalla F5: non approvata.
+approvata = false
+budget = 206
+code_fingerprint = "aed493558ea8585659a8af1c28dc29fffe54e0e965b1b6eed57d639ea46803c6"
+committente = ""
+contratto = "S32-PP2"
+data = ""
+fase = "F6"
+limite_secondi = 60.0
+nota = "Bozza della F5: autorizza le 206 ottimizzazioni preregistrate solo se il committente la approva con una riga scritta da lui; il motore verifica l'impronta del manifest F5, l'impronta del codice e gli input preregistrati prima della prima ottimizzazione."
+preregistration_manifest_sha256 = "a6cb07096a4b768558db6d567648c3b1649cea11ee6eaa729921c471c63cc0ee"
+tentativi_per_esecuzione = 1

@@ -1,0 +1,15 @@
+section,equal
+origins,true
+scale,true
+tolerances,true
+solver.highs_options,true
+solver.time_limit_seconds,true
+configuration.central,true
+configuration.logic_pp1,true
+configuration.w1,true
+configuration.w3,true
+configuration.phi025,true
+configuration.dF_half,true
+configuration.reactivation,true
+configuration.priority,true
+configurations_same_set,true

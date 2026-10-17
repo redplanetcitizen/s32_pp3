@@ -1,0 +1,207 @@
+run_id,group,configuration,origin,level,what,depends_on
+bridge.2018.L1,prova_ponte,bridge_pp1,2017,L1,livello lessicografico in modalita S32-PP1,
+bridge.2018.L2,prova_ponte,bridge_pp1,2017,L2,livello lessicografico in modalita S32-PP1,bridge.2018.L1
+bridge.2018.L3,prova_ponte,bridge_pp1,2017,L3,livello lessicografico in modalita S32-PP1,bridge.2018.L2
+bridge.2019.L1,prova_ponte,bridge_pp1,2018,L1,livello lessicografico in modalita S32-PP1,bridge.2018.L3
+bridge.2019.L2,prova_ponte,bridge_pp1,2018,L2,livello lessicografico in modalita S32-PP1,bridge.2019.L1
+bridge.2019.L3,prova_ponte,bridge_pp1,2018,L3,livello lessicografico in modalita S32-PP1,bridge.2019.L2
+central.2014.L1,istanze,central,2014,L1,livello lessicografico,
+central.2014.L2,istanze,central,2014,L2,livello lessicografico,central.2014.L1
+central.2014.L3,istanze,central,2014,L3,livello lessicografico,central.2014.L2
+central.2014.L4,istanze,central,2014,L4,livello lessicografico,central.2014.L3
+central.2015.L1,istanze,central,2015,L1,livello lessicografico,central.2014.L4
+central.2015.L2,istanze,central,2015,L2,livello lessicografico,central.2015.L1
+central.2015.L3,istanze,central,2015,L3,livello lessicografico,central.2015.L2
+central.2015.L4,istanze,central,2015,L4,livello lessicografico,central.2015.L3
+central.2016.L1,istanze,central,2016,L1,livello lessicografico,central.2015.L4
+central.2016.L2,istanze,central,2016,L2,livello lessicografico,central.2016.L1
+central.2016.L3,istanze,central,2016,L3,livello lessicografico,central.2016.L2
+central.2016.L4,istanze,central,2016,L4,livello lessicografico,central.2016.L3
+central.2017.L1,istanze,central,2017,L1,livello lessicografico,central.2016.L4
+central.2017.L2,istanze,central,2017,L2,livello lessicografico,central.2017.L1
+central.2017.L3,istanze,central,2017,L3,livello lessicografico,central.2017.L2
+central.2017.L4,istanze,central,2017,L4,livello lessicografico,central.2017.L3
+central.2018.L1,istanze,central,2018,L1,livello lessicografico,central.2017.L4
+central.2018.L2,istanze,central,2018,L2,livello lessicografico,central.2018.L1
+central.2018.L3,istanze,central,2018,L3,livello lessicografico,central.2018.L2
+central.2018.L4,istanze,central,2018,L4,livello lessicografico,central.2018.L3
+w1.2014.L1,istanze,w1,2014,L1,livello lessicografico,
+w1.2014.L2,istanze,w1,2014,L2,livello lessicografico,w1.2014.L1
+w1.2014.L3,istanze,w1,2014,L3,livello lessicografico,w1.2014.L2
+w1.2014.L4,istanze,w1,2014,L4,livello lessicografico,w1.2014.L3
+w1.2015.L1,istanze,w1,2015,L1,livello lessicografico,w1.2014.L4
+w1.2015.L2,istanze,w1,2015,L2,livello lessicografico,w1.2015.L1
+w1.2015.L3,istanze,w1,2015,L3,livello lessicografico,w1.2015.L2
+w1.2015.L4,istanze,w1,2015,L4,livello lessicografico,w1.2015.L3
+w1.2016.L1,istanze,w1,2016,L1,livello lessicografico,w1.2015.L4
+w1.2016.L2,istanze,w1,2016,L2,livello lessicografico,w1.2016.L1
+w1.2016.L3,istanze,w1,2016,L3,livello lessicografico,w1.2016.L2
+w1.2016.L4,istanze,w1,2016,L4,livello lessicografico,w1.2016.L3
+w1.2017.L1,istanze,w1,2017,L1,livello lessicografico,w1.2016.L4
+w1.2017.L2,istanze,w1,2017,L2,livello lessicografico,w1.2017.L1
+w1.2017.L3,istanze,w1,2017,L3,livello lessicografico,w1.2017.L2
+w1.2017.L4,istanze,w1,2017,L4,livello lessicografico,w1.2017.L3
+w1.2018.L1,istanze,w1,2018,L1,livello lessicografico,w1.2017.L4
+w1.2018.L2,istanze,w1,2018,L2,livello lessicografico,w1.2018.L1
+w1.2018.L3,istanze,w1,2018,L3,livello lessicografico,w1.2018.L2
+w1.2018.L4,istanze,w1,2018,L4,livello lessicografico,w1.2018.L3
+w3.2014.L1,istanze,w3,2014,L1,livello lessicografico,
+w3.2014.L2,istanze,w3,2014,L2,livello lessicografico,w3.2014.L1
+w3.2014.L3,istanze,w3,2014,L3,livello lessicografico,w3.2014.L2
+w3.2014.L4,istanze,w3,2014,L4,livello lessicografico,w3.2014.L3
+w3.2015.L1,istanze,w3,2015,L1,livello lessicografico,w3.2014.L4
+w3.2015.L2,istanze,w3,2015,L2,livello lessicografico,w3.2015.L1
+w3.2015.L3,istanze,w3,2015,L3,livello lessicografico,w3.2015.L2
+w3.2015.L4,istanze,w3,2015,L4,livello lessicografico,w3.2015.L3
+w3.2016.L1,istanze,w3,2016,L1,livello lessicografico,w3.2015.L4
+w3.2016.L2,istanze,w3,2016,L2,livello lessicografico,w3.2016.L1
+w3.2016.L3,istanze,w3,2016,L3,livello lessicografico,w3.2016.L2
+w3.2016.L4,istanze,w3,2016,L4,livello lessicografico,w3.2016.L3
+w3.2017.L1,istanze,w3,2017,L1,livello lessicografico,w3.2016.L4
+w3.2017.L2,istanze,w3,2017,L2,livello lessicografico,w3.2017.L1
+w3.2017.L3,istanze,w3,2017,L3,livello lessicografico,w3.2017.L2
+w3.2017.L4,istanze,w3,2017,L4,livello lessicografico,w3.2017.L3
+w3.2018.L1,istanze,w3,2018,L1,livello lessicografico,w3.2017.L4
+w3.2018.L2,istanze,w3,2018,L2,livello lessicografico,w3.2018.L1
+w3.2018.L3,istanze,w3,2018,L3,livello lessicografico,w3.2018.L2
+w3.2018.L4,istanze,w3,2018,L4,livello lessicografico,w3.2018.L3
+phi025.2014.L1,istanze,phi025,2014,L1,livello lessicografico,
+phi025.2014.L2,istanze,phi025,2014,L2,livello lessicografico,phi025.2014.L1
+phi025.2014.L3,istanze,phi025,2014,L3,livello lessicografico,phi025.2014.L2
+phi025.2014.L4,istanze,phi025,2014,L4,livello lessicografico,phi025.2014.L3
+phi025.2015.L1,istanze,phi025,2015,L1,livello lessicografico,phi025.2014.L4
+phi025.2015.L2,istanze,phi025,2015,L2,livello lessicografico,phi025.2015.L1
+phi025.2015.L3,istanze,phi025,2015,L3,livello lessicografico,phi025.2015.L2
+phi025.2015.L4,istanze,phi025,2015,L4,livello lessicografico,phi025.2015.L3
+phi025.2016.L1,istanze,phi025,2016,L1,livello lessicografico,phi025.2015.L4
+phi025.2016.L2,istanze,phi025,2016,L2,livello lessicografico,phi025.2016.L1
+phi025.2016.L3,istanze,phi025,2016,L3,livello lessicografico,phi025.2016.L2
+phi025.2016.L4,istanze,phi025,2016,L4,livello lessicografico,phi025.2016.L3
+phi025.2017.L1,istanze,phi025,2017,L1,livello lessicografico,phi025.2016.L4
+phi025.2017.L2,istanze,phi025,2017,L2,livello lessicografico,phi025.2017.L1
+phi025.2017.L3,istanze,phi025,2017,L3,livello lessicografico,phi025.2017.L2
+phi025.2017.L4,istanze,phi025,2017,L4,livello lessicografico,phi025.2017.L3
+phi025.2018.L1,istanze,phi025,2018,L1,livello lessicografico,phi025.2017.L4
+phi025.2018.L2,istanze,phi025,2018,L2,livello lessicografico,phi025.2018.L1
+phi025.2018.L3,istanze,phi025,2018,L3,livello lessicografico,phi025.2018.L2
+phi025.2018.L4,istanze,phi025,2018,L4,livello lessicografico,phi025.2018.L3
+dF_half.2014.L1,istanze,dF_half,2014,L1,livello lessicografico,
+dF_half.2014.L2,istanze,dF_half,2014,L2,livello lessicografico,dF_half.2014.L1
+dF_half.2014.L3,istanze,dF_half,2014,L3,livello lessicografico,dF_half.2014.L2
+dF_half.2014.L4,istanze,dF_half,2014,L4,livello lessicografico,dF_half.2014.L3
+dF_half.2015.L1,istanze,dF_half,2015,L1,livello lessicografico,dF_half.2014.L4
+dF_half.2015.L2,istanze,dF_half,2015,L2,livello lessicografico,dF_half.2015.L1
+dF_half.2015.L3,istanze,dF_half,2015,L3,livello lessicografico,dF_half.2015.L2
+dF_half.2015.L4,istanze,dF_half,2015,L4,livello lessicografico,dF_half.2015.L3
+dF_half.2016.L1,istanze,dF_half,2016,L1,livello lessicografico,dF_half.2015.L4
+dF_half.2016.L2,istanze,dF_half,2016,L2,livello lessicografico,dF_half.2016.L1
+dF_half.2016.L3,istanze,dF_half,2016,L3,livello lessicografico,dF_half.2016.L2
+dF_half.2016.L4,istanze,dF_half,2016,L4,livello lessicografico,dF_half.2016.L3
+dF_half.2017.L1,istanze,dF_half,2017,L1,livello lessicografico,dF_half.2016.L4
+dF_half.2017.L2,istanze,dF_half,2017,L2,livello lessicografico,dF_half.2017.L1
+dF_half.2017.L3,istanze,dF_half,2017,L3,livello lessicografico,dF_half.2017.L2
+dF_half.2017.L4,istanze,dF_half,2017,L4,livello lessicografico,dF_half.2017.L3
+dF_half.2018.L1,istanze,dF_half,2018,L1,livello lessicografico,dF_half.2017.L4
+dF_half.2018.L2,istanze,dF_half,2018,L2,livello lessicografico,dF_half.2018.L1
+dF_half.2018.L3,istanze,dF_half,2018,L3,livello lessicografico,dF_half.2018.L2
+dF_half.2018.L4,istanze,dF_half,2018,L4,livello lessicografico,dF_half.2018.L3
+reactivation.2014.L1,istanze,reactivation,2014,L1,livello lessicografico,
+reactivation.2014.L2,istanze,reactivation,2014,L2,livello lessicografico,reactivation.2014.L1
+reactivation.2014.L3,istanze,reactivation,2014,L3,livello lessicografico,reactivation.2014.L2
+reactivation.2014.L4,istanze,reactivation,2014,L4,livello lessicografico,reactivation.2014.L3
+reactivation.2015.L1,istanze,reactivation,2015,L1,livello lessicografico,reactivation.2014.L4
+reactivation.2015.L2,istanze,reactivation,2015,L2,livello lessicografico,reactivation.2015.L1
+reactivation.2015.L3,istanze,reactivation,2015,L3,livello lessicografico,reactivation.2015.L2
+reactivation.2015.L4,istanze,reactivation,2015,L4,livello lessicografico,reactivation.2015.L3
+reactivation.2016.L1,istanze,reactivation,2016,L1,livello lessicografico,reactivation.2015.L4
+reactivation.2016.L2,istanze,reactivation,2016,L2,livello lessicografico,reactivation.2016.L1
+reactivation.2016.L3,istanze,reactivation,2016,L3,livello lessicografico,reactivation.2016.L2
+reactivation.2016.L4,istanze,reactivation,2016,L4,livello lessicografico,reactivation.2016.L3
+reactivation.2017.L1,istanze,reactivation,2017,L1,livello lessicografico,reactivation.2016.L4
+reactivation.2017.L2,istanze,reactivation,2017,L2,livello lessicografico,reactivation.2017.L1
+reactivation.2017.L3,istanze,reactivation,2017,L3,livello lessicografico,reactivation.2017.L2
+reactivation.2017.L4,istanze,reactivation,2017,L4,livello lessicografico,reactivation.2017.L3
+reactivation.2018.L1,istanze,reactivation,2018,L1,livello lessicografico,reactivation.2017.L4
+reactivation.2018.L2,istanze,reactivation,2018,L2,livello lessicografico,reactivation.2018.L1
+reactivation.2018.L3,istanze,reactivation,2018,L3,livello lessicografico,reactivation.2018.L2
+reactivation.2018.L4,istanze,reactivation,2018,L4,livello lessicografico,reactivation.2018.L3
+logic_pp1.2014.L1,istanze,logic_pp1,2014,L1,livello lessicografico,
+logic_pp1.2014.L2,istanze,logic_pp1,2014,L2,livello lessicografico,logic_pp1.2014.L1
+logic_pp1.2014.L3,istanze,logic_pp1,2014,L3,livello lessicografico,logic_pp1.2014.L2
+logic_pp1.2015.L1,istanze,logic_pp1,2015,L1,livello lessicografico,logic_pp1.2014.L3
+logic_pp1.2015.L2,istanze,logic_pp1,2015,L2,livello lessicografico,logic_pp1.2015.L1
+logic_pp1.2015.L3,istanze,logic_pp1,2015,L3,livello lessicografico,logic_pp1.2015.L2
+logic_pp1.2016.L1,istanze,logic_pp1,2016,L1,livello lessicografico,logic_pp1.2015.L3
+logic_pp1.2016.L2,istanze,logic_pp1,2016,L2,livello lessicografico,logic_pp1.2016.L1
+logic_pp1.2016.L3,istanze,logic_pp1,2016,L3,livello lessicografico,logic_pp1.2016.L2
+logic_pp1.2017.L1,istanze,logic_pp1,2017,L1,livello lessicografico,logic_pp1.2016.L3
+logic_pp1.2017.L2,istanze,logic_pp1,2017,L2,livello lessicografico,logic_pp1.2017.L1
+logic_pp1.2017.L3,istanze,logic_pp1,2017,L3,livello lessicografico,logic_pp1.2017.L2
+logic_pp1.2018.L1,istanze,logic_pp1,2018,L1,livello lessicografico,logic_pp1.2017.L3
+logic_pp1.2018.L2,istanze,logic_pp1,2018,L2,livello lessicografico,logic_pp1.2018.L1
+logic_pp1.2018.L3,istanze,logic_pp1,2018,L3,livello lessicografico,logic_pp1.2018.L2
+priority.2014.L1a,istanze,priority,2014,L1a,livello lessicografico,
+priority.2014.L1b,istanze,priority,2014,L1b,livello lessicografico,priority.2014.L1a
+priority.2014.L2,istanze,priority,2014,L2,livello lessicografico,priority.2014.L1b
+priority.2014.L3,istanze,priority,2014,L3,livello lessicografico,priority.2014.L2
+priority.2014.L4,istanze,priority,2014,L4,livello lessicografico,priority.2014.L3
+priority.2015.L1a,istanze,priority,2015,L1a,livello lessicografico,priority.2014.L4
+priority.2015.L1b,istanze,priority,2015,L1b,livello lessicografico,priority.2015.L1a
+priority.2015.L2,istanze,priority,2015,L2,livello lessicografico,priority.2015.L1b
+priority.2015.L3,istanze,priority,2015,L3,livello lessicografico,priority.2015.L2
+priority.2015.L4,istanze,priority,2015,L4,livello lessicografico,priority.2015.L3
+priority.2016.L1a,istanze,priority,2016,L1a,livello lessicografico,priority.2015.L4
+priority.2016.L1b,istanze,priority,2016,L1b,livello lessicografico,priority.2016.L1a
+priority.2016.L2,istanze,priority,2016,L2,livello lessicografico,priority.2016.L1b
+priority.2016.L3,istanze,priority,2016,L3,livello lessicografico,priority.2016.L2
+priority.2016.L4,istanze,priority,2016,L4,livello lessicografico,priority.2016.L3
+priority.2017.L1a,istanze,priority,2017,L1a,livello lessicografico,priority.2016.L4
+priority.2017.L1b,istanze,priority,2017,L1b,livello lessicografico,priority.2017.L1a
+priority.2017.L2,istanze,priority,2017,L2,livello lessicografico,priority.2017.L1b
+priority.2017.L3,istanze,priority,2017,L3,livello lessicografico,priority.2017.L2
+priority.2017.L4,istanze,priority,2017,L4,livello lessicografico,priority.2017.L3
+priority.2018.L1a,istanze,priority,2018,L1a,livello lessicografico,priority.2017.L4
+priority.2018.L1b,istanze,priority,2018,L1b,livello lessicografico,priority.2018.L1a
+priority.2018.L2,istanze,priority,2018,L2,livello lessicografico,priority.2018.L1b
+priority.2018.L3,istanze,priority,2018,L3,livello lessicografico,priority.2018.L2
+priority.2018.L4,istanze,priority,2018,L4,livello lessicografico,priority.2018.L3
+scale.2017.L1,prova_di_scala,central,2017,L1,"centrale in unita originali, confronto con central.2017.L1",central.2017.L4
+scale.2017.L2,prova_di_scala,central,2017,L2,"centrale in unita originali, confronto con central.2017.L2",scale.2017.L1
+scale.2017.L3,prova_di_scala,central,2017,L3,"centrale in unita originali, confronto con central.2017.L3",scale.2017.L2
+scale.2017.L4,prova_di_scala,central,2017,L4,"centrale in unita originali, confronto con central.2017.L4",scale.2017.L3
+scale.2018.L1,prova_di_scala,central,2018,L1,"centrale in unita originali, confronto con central.2018.L1",central.2018.L4
+scale.2018.L2,prova_di_scala,central,2018,L2,"centrale in unita originali, confronto con central.2018.L2",scale.2018.L1
+scale.2018.L3,prova_di_scala,central,2018,L3,"centrale in unita originali, confronto con central.2018.L3",scale.2018.L2
+scale.2018.L4,prova_di_scala,central,2018,L4,"centrale in unita originali, confronto con central.2018.L4",scale.2018.L3
+duals.2017.L1.C_apertura,campione_duali,central,2017,L1,perturbazione unilaterale di C_apertura,central.2017.L3
+duals.2017.L1.x_fix_ridotto,campione_duali,central,2017,L1,perturbazione unilaterale di x_fix_ridotto,central.2017.L3
+duals.2017.L1.B_est,campione_duali,central,2017,L1,perturbazione unilaterale di B_est,central.2017.L3
+duals.2017.L3.C_apertura,campione_duali,central,2017,L3,perturbazione unilaterale di C_apertura,central.2017.L3
+duals.2017.L3.x_fix_ridotto,campione_duali,central,2017,L3,perturbazione unilaterale di x_fix_ridotto,central.2017.L3
+duals.2017.L3.B_est,campione_duali,central,2017,L3,perturbazione unilaterale di B_est,central.2017.L3
+duals.2018.L1.C_apertura,campione_duali,central,2018,L1,perturbazione unilaterale di C_apertura,central.2018.L3
+duals.2018.L1.x_fix_ridotto,campione_duali,central,2018,L1,perturbazione unilaterale di x_fix_ridotto,central.2018.L3
+duals.2018.L1.B_est,campione_duali,central,2018,L1,perturbazione unilaterale di B_est,central.2018.L3
+duals.2018.L3.C_apertura,campione_duali,central,2018,L3,perturbazione unilaterale di C_apertura,central.2018.L3
+duals.2018.L3.x_fix_ridotto,campione_duali,central,2018,L3,perturbazione unilaterale di x_fix_ridotto,central.2018.L3
+duals.2018.L3.B_est,campione_duali,central,2018,L3,perturbazione unilaterale di B_est,central.2018.L3
+optima.2017.S1.min,ottimi_multipli,central,2017,L4,min di J nel settore 1 per J centrale,central.2017.L4
+optima.2017.S1.max,ottimi_multipli,central,2017,L4,max di J nel settore 1 per J centrale,central.2017.L4
+optima.2017.S2.min,ottimi_multipli,central,2017,L4,min di J nel settore 2 per J centrale,central.2017.L4
+optima.2017.S2.max,ottimi_multipli,central,2017,L4,max di J nel settore 2 per J centrale,central.2017.L4
+optima.2017.S3.min,ottimi_multipli,central,2017,L4,min di J nel settore 3 per J centrale,central.2017.L4
+optima.2017.S3.max,ottimi_multipli,central,2017,L4,max di J nel settore 3 per J centrale,central.2017.L4
+optima.2017.S4.min,ottimi_multipli,central,2017,L4,min di J nel settore 4 per J centrale,central.2017.L4
+optima.2017.S4.max,ottimi_multipli,central,2017,L4,max di J nel settore 4 per J centrale,central.2017.L4
+optima.2017.S5.min,ottimi_multipli,central,2017,L4,min di J nel settore 5 per J centrale,central.2017.L4
+optima.2017.S5.max,ottimi_multipli,central,2017,L4,max di J nel settore 5 per J centrale,central.2017.L4
+optima.2018.S1.min,ottimi_multipli,central,2018,L4,min di J nel settore 1 per J centrale,central.2018.L4
+optima.2018.S1.max,ottimi_multipli,central,2018,L4,max di J nel settore 1 per J centrale,central.2018.L4
+optima.2018.S2.min,ottimi_multipli,central,2018,L4,min di J nel settore 2 per J centrale,central.2018.L4
+optima.2018.S2.max,ottimi_multipli,central,2018,L4,max di J nel settore 2 per J centrale,central.2018.L4
+optima.2018.S3.min,ottimi_multipli,central,2018,L4,min di J nel settore 3 per J centrale,central.2018.L4
+optima.2018.S3.max,ottimi_multipli,central,2018,L4,max di J nel settore 3 per J centrale,central.2018.L4
+optima.2018.S4.min,ottimi_multipli,central,2018,L4,min di J nel settore 4 per J centrale,central.2018.L4
+optima.2018.S4.max,ottimi_multipli,central,2018,L4,max di J nel settore 4 per J centrale,central.2018.L4
+optima.2018.S5.min,ottimi_multipli,central,2018,L4,min di J nel settore 5 per J centrale,central.2018.L4
+optima.2018.S5.max,ottimi_multipli,central,2018,L4,max di J nel settore 5 per J centrale,central.2018.L4

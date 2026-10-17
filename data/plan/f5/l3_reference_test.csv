@@ -1,0 +1,7 @@
+case,s_star,ds_da,epsilon_L1,s0,class,expected,matches
+T1_ferma,7.54999999585948e-7,-8,9.437500000000001e-8,-4.1405204511188584e-16,non_informativo,non_informativo,true
+T3_catena_ferma,0.09191927272727278,-0.8080808080808081,1.0e-7,0.09191919191919197,informativo,informativo,true
+T5_margine_minimo,0.050000087499999776,-0.875,1.0e-7,0.049999999999999774,informativo,informativo,true
+T6_finestra_2,7.550000070466467e-7,-8,9.437500000000001e-8,7.0466466591933424e-15,non_informativo,non_informativo,true
+T6b_catena_finestra_2,0.0445508516746411,-0.8080808080808081,1.0e-7,0.04455077086656029,informativo,informativo,true
+T7_riattivazione,8.450000008350698e-8,-0.8888888888888888,9.50625e-8,8.350697980144154e-17,non_informativo,non_informativo,true

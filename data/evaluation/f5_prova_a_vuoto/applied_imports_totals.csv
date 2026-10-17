@@ -1,0 +1,6 @@
+configuration,origin,year,planned_total,observed_total_numeric_keys,keys_not_numeric,price_basis
+fittizia,2014,2015,2440089,2213398,8,prezzi dell'origine 2014 contro valori correnti 2015
+fittizia,2015,2016,2323095,2145877,8,prezzi dell'origine 2015 contro valori correnti 2016
+fittizia,2016,2017,2255670,2292982,8,prezzi dell'origine 2016 contro valori correnti 2017
+fittizia,2017,2018,2413420,2476174,8,prezzi dell'origine 2017 contro valori correnti 2018
+fittizia,2018,2019,2591325,2451788,9,prezzi dell'origine 2018 contro valori correnti 2019

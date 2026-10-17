@@ -36,7 +36,9 @@ f5(f) = read_csv_dicts(joinpath(OUT5, f))
     @test isempty(S32PP2.F6_REGISTER)
     # Il valutatore e fuori da src/ e nessun file del piano lo carica.
     @test isfile(joinpath(ROOT, "evaluator", "f6_evaluator.jl"))
-    @test !any(f -> occursin("f6_evaluator", read(joinpath(ROOT, "src", f), String)), filter(f -> endswith(f, ".jl"), readdir(joinpath(ROOT, "src"))))
+    srcfiles = [joinpath(d, f) for d in (joinpath(ROOT, "src"), joinpath(ROOT, "src", "pp1"), joinpath(ROOT, "src", "pp1_extracts")) for f in readdir(d) if endswith(f, ".jl")]
+    @test !any(f -> occursin(r"include\([^)]*f6_evaluator", read(f, String)), srcfiles)
+    @test !isdefined(S32PP2, :evaluate_f6)
     # Prova a vuoto del valutatore: con c = c_hat lo scarto dal consumo previsto e nullo.
     ev = read_csv_dicts(joinpath(ROOT, "data", "evaluation", "f5_prova_a_vuoto", "applied_consumption.csv"))
     @test !isempty(ev) && all(r -> abs(parse(Float64, r["gap_from_forecast"])) <= 1e-9, ev)
