@@ -1,0 +1,18 @@
+# Fase F4 del contratto S32-PP2 (par. 9): screening del 2015 all'origine 2014, solo diagnostico. Fissata prima del calcolo.
+# Produzione richiesta dalla previsione piena (lambda = 1) del 2015, origine 2014, ai prezzi del 2014, confrontata con
+# u_bar x C d'apertura (raccordo di dicembre 2014, L-03) sugli 11 settori con capacita; ore contro H del 2015 (persistenza,
+# par. 3) e importazioni contro B_est e s_bar* dell'origine 2014. Stesse due letture della F4 di S32-PP1.
+# Un superamento segnala che lambda = 1 e probabilmente insostenibile, non lo dimostra: gli esiti li classifica solo il LP
+# (par. 8). Nessuna ottimizzazione; nessun effetto su parametri, limiti o schede.
+
+year = 2015
+origin = 2014
+configuration = "central"          # istanza dell'origine 2014 della F3 (parametri della F2, previsione R0 della F1)
+
+# Domanda f = c_hat(2015, origine 2014; famiglie + pubblico) + f_exo(2014) + sum_j (m_j + pi_j d_j kappa_j) C_j:
+# tutta la capacita attiva (F = 0) con manutenzione piena e reintegro dell'ammortamento, come nei requisiti terminali T2.
+# Lettura a: struttura d'importazione dell'anno d'origine, x = L D (1 - s) f con L = (I - D B^d)^-1.
+# Lettura b: importazioni al tetto per quota s_bar* su ogni impiego, x = (I - D diag(1 - s_bar*) B)^-1 D diag(1 - s_bar*) f:
+# limite inferiore diagnostico della produzione compatibile con V1 e V8cap a lambda = 1, senza B_est, V7 ed espansione.
+capacity = "u_bar x C_dicembre_2014"
+# Ordine dei settori: quello della classificazione S32 (nessun settore privilegiato, fissato prima del calcolo).

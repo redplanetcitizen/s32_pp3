@@ -54,7 +54,8 @@ include("f3_toy_pp2.jl")
 include("f3_build.jl")
 include("f3_receipt.jl")
 include("f3_toy_eps.jl")
+include("f4_screening.jl")
 
-export build_f0, build_f1, build_f2, build_f3
+export build_f0, build_f1, build_f2, build_f3, build_f4
 
 end
