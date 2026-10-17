@@ -1,0 +1,36 @@
+# Nota di approvazione della fase F5 del contratto S32-PP2 (par. 9), dettata dal committente.
+
+contratto = "S32-PP2"
+fase = "F5"
+stato = "chiusa"
+committente = "Francesco Murano"
+data = "2026-10-17"
+ricevuta = "receipts/F5/ricevuta_F5.md"
+commit_approvato = "f6d3d2d"
+manifest_sha256 = "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90"
+code_fingerprint = "167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049"
+tag = "s32-pp2-F5"
+schede_approvate = ["P1"]
+
+testo = """
+Approvazione della F5 di S32-PP2 e autorizzazione della F6.
+Approvo la preregistrazione ricostruita (commit f6d3d2d) con le impronte:
+- manifest receipts/F5/manifest_F5.toml: ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90
+- impronta del codice: 167d0cb44fe3085195dfcea36aea4deade71ba00eb038dde8c2e8953b27d8049
+Approvate anche la scheda P1 (P = EHS, HSG, UTL, GOV) e la regola di L3 «non informativo» con s₀ e la convenzione di segno
+dichiarata.
+Scrivi receipts/F5/approvazione_F5.toml a nome del committente e crea il tag annotato s32-pp2-F5.
+Compila config/f6_autorizzazione.toml: approvata = true; committente = "Francesco Murano"; data = "2026-10-17"; nota =
+"Autorizzazione dettata dal committente dopo verifica delle impronte di manifest e codice; budget 206". Fai commit.
+Avvia la F6 secondo la preregistrazione, senza alcuna deviazione:
+- prima la prova ponte; se non riproduce λ 2018 = 1 e λ 2019 = 0,88377583 entro 10⁻⁶ e gli obiettivi L2 e L3 entro 10⁻⁶
+  relativo, la F6 si ferma e segnali;
+- poi le esecuzioni nell'ordine delle dipendenze, una ciascuna, nessun rilancio; catena con conversione Fisher della
+  capacità;
+- esiti solo con le regole preregistrate (Farkas verificato, fallimento numerico distinto, dipendenze);
+- nessun parametro, limite o file di codice cambia in base agli esiti; un difetto scoperto durante la F6 ferma la fase.
+Al termine esegui il valutatore e consegna la ricevuta F6 con: esito della prova ponte, esiti per esecuzione, λ (e λ_P,
+λ_R) e obiettivi per livello, s* e s₀ con la classificazione di L3, vincoli limitanti con S_i, settori con S < 0 sulla
+capacità complessiva, scarto e duale di V7, budget consumato.
+Poi chiudi l'autorizzazione (approvata = false, stato = "consumata", con data e commit dell'esecuzione), fai commit e
+fermati. Il rapporto finale si redige dopo il mio esame della ricevuta."""
