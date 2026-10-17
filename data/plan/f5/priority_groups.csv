@@ -1,0 +1,13 @@
+group,summary_code,bea_label
+EHS,61,Educational services
+EHS,621,Ambulatory health care services
+EHS,622,Hospitals
+EHS,623,Nursing and residential care facilities
+EHS,624,Social assistance
+GOV,GFE,Federal government enterprises
+GOV,GFGD,Federal general government (defense)
+GOV,GFGN,Federal general government (nondefense)
+GOV,GSLE,State and local government enterprises
+GOV,GSLG,State and local general government
+HSG,HS,Housing
+UTL,22,Utilities
