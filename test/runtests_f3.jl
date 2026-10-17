@@ -76,7 +76,13 @@ end
     @test all(r -> r["certified"] == "true" || r["case"] == "T8_inammissibile", lv)
     @test all(r -> r["matches_hand"] == "true", (r for r in lv if r["hand"] != ""))
     @test all(r -> r["matches_hand"] == "true", toy3("toy_plans.csv"))
-    @test all(r -> r["matches_hand"] == "true", toy3("toy_attribution.csv"))
+    # Attribuzione: S con il criterio preregistrato; classe contro l'attesa corretta con l'approvazione F3 (V6 di T1:
+    # riga_piccola invece di non_attivo, errore della soluzione a mano; l'attesa originale resta in toy_attribution.csv).
+    att = Dict(h["family"] => h for h in only(c for c in TOYC["case"] if c["id"] == "T1_ferma")["attribution"])
+    for r in toy3("toy_attribution.csv")
+        @test abs(parse(Float64, r["S"]) - att[r["family"]]["S"]) <= 1e-6 && r["class"] == att[r["family"]]["class"]
+        @test r["class_hand"] == get(att[r["family"]], "class_original", att[r["family"]]["class"])
+    end
     @test all(r -> r["conforms"] == "true", toy3("toy_perturbations.csv"))
     @test all(r -> r["matches_hand"] == "true", toy3("toy_multiple_optima.csv"))
     oc = Dict(r["case"] => r for r in toy3("toy_outcomes.csv"))
@@ -118,4 +124,13 @@ end
     # Il conduttore della catena sui dati reali si ferma al guardiano prima di chiamare il risolutore.
     cls = load_classification(joinpath(ROOT, "config", "s32_classification.toml"))
     @test_throws "refused" S32PP2.run_chain_real(S32PP2.PlanReader(ROOT), cls, F3C, "central")
+end
+
+@testset "Prova aggiuntiva: soluzioni a mano con la stessa epsilon (approvazione F3)" begin
+    rows = S32PP2.toy_eps_check(ROOT)
+    @test length(rows) == 89 && all(r -> r[8], rows)
+    f = joinpath(ROOT, "data", "toy", "f3_eps", "toy_hand_eps_check.csv")
+    @test all(r -> r["passes_1e-9"] == "true", read_csv_dicts(f)) && length(read_csv_dicts(f)) == 89
+    ap = joinpath(ROOT, "receipts", "F3", "approvazione_F3.toml")
+    isfile(ap) && @test sha256_file(f) == TOML.parsefile(ap)["prova_aggiuntiva"]["sha256_file"]
 end

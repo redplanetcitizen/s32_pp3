@@ -53,6 +53,7 @@ include("f3_instances.jl")
 include("f3_toy_pp2.jl")
 include("f3_build.jl")
 include("f3_receipt.jl")
+include("f3_toy_eps.jl")
 
 export build_f0, build_f1, build_f2, build_f3
 

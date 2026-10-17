@@ -42,7 +42,9 @@ L3 = 0.0
 L4 = 0.4536423841059603
 plan = { A = [4.5], F = [5.5], J = [0.0], Cn = [9.0], c = [3.775], hours = 4.5 }
 attribution = [{ family = "V7", S = 1.06875, class = "limitante" }, { family = "V3b", S = 0.05625, class = "limitante" },
-               { family = "V3a", S = -0.125, class = "limitante" }, { family = "V6", S = 0.0, class = "non_attivo" }]
+               { family = "V3a", S = -0.125, class = "limitante" },
+               { family = "V6", S = 0.0, class = "riga_piccola", class_original = "non_attivo",
+                 correction = "Attesa corretta con l'approvazione F3 del 17 ottobre 2026: non_attivo era un errore della soluzione a mano; con x_fix = 0 si ha G < 1 e la riga e piccola (par. 8). L'attesa originale resta registrata in data/toy/f3/toy_attribution.csv." }]
 
 # T2 - stessa economia in modalita pp1 (dismissione gratuita). x = c + 0,1 A, x <= A, x <= 4,5, 0,9 A >= 5 lambda = 1,25 c:
 # A = 25 c/18, ore c (1 + 2,5/18) = 4,5 -> c = 162/41, lambda = 40,5/41 = 0,9878048780; A = 225/41, S = 185/41,
