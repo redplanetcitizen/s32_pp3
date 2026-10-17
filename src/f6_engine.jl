@@ -382,8 +382,8 @@ function f6_tables(ctx)
                 push!(T["plan_imports"], Any[id, tau, tau + t, g, get(pl["m"][t], p, 0.0), pl["q"][t][p], pl["x"][t][p]])
             end
             hours = sum(inst.ell .* pl["x"][t])
-            push!(T["plan_aggregates"], Any[id, tau, tau + t, string(lastl), pl["lambda"], hours, inst.H[t], hours / inst.H[t],
-                                            sum(values(pl["m"][t]); init = 0.0), inst.Best, pl["s"]])
+            push!(T["plan_aggregates"], Any[id, tau, tau + t, string(lastl), pl["lambda"], pl["lambda_P"], pl["lambda_R"], hours, inst.H[t],
+                                            hours / inst.H[t], sum(values(pl["m"][t]); init = 0.0), inst.Best, pl["s"]])
         end
     end
     return T
@@ -400,8 +400,8 @@ const F6_HEADERS = Dict(
     "plan_consumption" => ["configuration", "origin", "year", "s32", "c_households", "chat_households", "c_government", "chat_government",
                            "gap_from_forecast_households", "gap_from_forecast_government"],
     "plan_imports" => ["configuration", "origin", "year", "s32", "imports_m", "commodity_output_q", "industry_output_x"],
-    "plan_aggregates" => ["configuration", "origin", "year", "level", "lambda", "hours_million", "H_million", "hours_over_H", "imports_total",
-                          "B_est", "s_star"])
+    "plan_aggregates" => ["configuration", "origin", "year", "level", "lambda", "lambda_P", "lambda_R", "hours_million", "H_million",
+                          "hours_over_H", "imports_total", "B_est", "s_star"])
 
 # ------------------------------------------------------------------------------------------------------------
 # The F6 run (only after authorization).

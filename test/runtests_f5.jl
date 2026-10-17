@@ -19,8 +19,16 @@ f5(f) = read_csv_dicts(joinpath(OUT5, f))
     @test count(r -> r["configuration"] == "priority", runs) == 25
     @test all(r -> r["equal"] == "true", f5("consistency_with_f3.csv"))
     dry = f5("dry_run_models.csv")
-    @test only(r for r in dry if startswith(r["run"], "priority"))["status"] == "non_valutabile_scheda_P1"
-    @test count(r -> r["status"] == "costruito", dry) == 3 + 4 * 6 + 3
+    # Scheda P1 approvata (17 ottobre 2026): priority costruita come le altre configurazioni.
+    @test all(r -> r["status"] == "costruito", dry) && count(r -> startswith(r["run"], "priority"), dry) == 5
+    @test count(r -> r["status"] == "costruito", dry) == 3 + 4 * 6 + 3 + 5
+    pg = f5("priority_groups.csv")
+    @test Set(r["group"] for r in pg) == Set(["EHS", "HSG", "UTL", "GOV"]) && length(pg) == 12
+    pi_ = f5("priority_instances.csv")
+    @test length(pi_) == 5 && all(r -> parse(Float64, r["max_relative_difference_P_plus_R_vs_F2"]) <= 1e-12 && r["levels_built"] == "5", pi_)
+    @test all(r -> r["V9_rows_lambda_P"] == "10", pi_)
+    pw = [r for r in f5("priority_weights.csv") if r["group"] == "P"]
+    @test length(pw) == 20 && all(r -> 0.48 <= parse(Float64, r["share_of_forecast_consumption"]) <= 0.50, pw)
     @test all(r -> r["matches"] == "true", f5("l3_reference_test.csv"))
     @test Set(r["case"] for r in f5("l3_reference_test.csv") if r["class"] == "non_informativo") == Set(["T1_ferma", "T6_finestra_2", "T7_riattivazione"])
     # Bozza di autorizzazione: non approvata, cita il manifest F5 e l'impronta del codice attuale.

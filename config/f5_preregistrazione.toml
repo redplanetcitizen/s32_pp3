@@ -148,9 +148,21 @@ priority = true
 pairs = "central"
 levels = 5
 requires_cards = ["P1"]
-note = "Scheda P1 aperta: senza decisione del committente la variante non e valutabile; 25 esecuzioni non eseguite e non riallocate"
+note = "Scheda P1 approvata il 17 ottobre 2026: P = EHS, HSG, UTL, GOV con tutte le componenti presenti; R = gli altri gruppi"
 
 # ------------------------------------------------------------------------------------------------------------
+# Variante priority (par. 5; scheda P1 approvata il 17 ottobre 2026, config/schede/P1_gruppi_prioritari.toml): insieme P dei
+# gruppi EHS, HSG, UTL, GOV con tutte le componenti presenti (famiglie per i quattro gruppi, pubblico per GOV); R = tutti gli
+# altri gruppi e componenti. Righe V9 con lambda_P per (gruppo, componente) in P e lambda_R per gli altri; V6 con
+# lambda_P x_cons_P + lambda_R x_cons_R, dove x_cons_P e x_cons_R sono la chiusura T1-T5 dell'origine applicata alle previsioni
+# R0 dell'anno terminale delle componenti in P e in R (somma uguale a x_cons della F2, controllata). Livelli L1a max lambda_P,
+# L1b max lambda_R con lambda_P >= lambda_P* - epsilon, poi L2-L4; riferimento della capacita lasciata
+# x_fix + lambda_P* x_cons_P + lambda_R* x_cons_R. Esito dalla soluzione L1a.
+[priority]
+card = "P1"
+groups_P = ["EHS", "HSG", "UTL", "GOV"]
+components_P = "tutte_le_presenti"
+
 # Ordine di esecuzione nella F6 (par. 7: la prova ponte prima di ogni altra esecuzione; se fallisce, la F6 si ferma).
 [order]
 groups = ["prova_ponte", "central", "w1", "w3", "phi025", "dF_half", "reactivation", "logic_pp1", "priority",
@@ -260,10 +272,14 @@ infeasible_requires_verified_farkas = true
 level = "L1"
 constraints = ["V3a", "V3b", "V6", "V7", "V8cap", "V8bal"]
 
-# Informativita di L3 (approvazione F4 del 17 ottobre 2026). L3 e "non informativo" se il margine minimo, depurato del
-# rilassamento epsilon dei livelli precedenti, e nullo: s0 = s* + sum_k y_k eps_k <= max(1e-9, 1e-7 |s*|), con y_k il
-# prezzo ombra della riga di ancoraggio k (keep_L1, keep_L2; keep_L1a, keep_L1b nella priority) nella soluzione L3 e eps_k
-# l'epsilon usata in quella riga. Allora un vincolo di margine e necessariamente attivo per raggiungere lambda* e la scelta
+# Informativita di L3 (approvazione F4; regola approvata con l'esame della F5 del 17 ottobre 2026). L3 e "non informativo"
+# se il margine minimo, depurato del rilassamento epsilon dei livelli precedenti, e nullo: s0 = s* + sum_k y_k eps_k <=
+# max(1e-9, 1e-7 |s*|), con eps_k l'epsilon della riga di ancoraggio k (keep_L1, keep_L2; keep_L1a, keep_L1b nella priority)
+# e y_k il suo prezzo ombra nella soluzione L3.
+# Convenzione di segno: y_k = derivata del valore ottimo di L3 (s*) rispetto al termine noto della riga di ancoraggio, cioe
+# rispetto a z_k - eps_k (funzione shadow di S32-PP1: -dual per un problema di massimo nella convenzione di JuMP). Togliere
+# eps_k alza il termine noto di eps_k, quindi al primo ordine s*(eps = 0) = s* + sum_k y_k eps_k = s0; per una riga di
+# ancoraggio attiva y_k <= 0 e s0 <= s*. Nel giocattolo T1: y = -8 (s* = (75,5 - 80 a)/10), eps = 9,4375e-8, s0 = 0. Allora un vincolo di margine e necessariamente attivo per raggiungere lambda* e la scelta
 # fra i piani equivalenti e di L4. Ogni esecuzione L3 riporta s*, s0, la classificazione e le righe che raggiungono il
 # minimo (margine normalizzato <= s* + max(1e-9, 1e-7 |s*|)). Lettura letterale "s* <= epsilon" non usata: con epsilon del
 # par. 5 calcolata su s* non classificherebbe i casi di riferimento (s* = 7,55e-7 contro 7,6e-14).

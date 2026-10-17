@@ -92,12 +92,30 @@ function assemble_window(reader::PlanReader, cls, f3cfg, id, tau; C = nothing, K
     end
     KA === nothing && (KA = copy(C)); KF === nothing && (KF = zeros(nJ))
     xfix = xfix_from_parts(xexo, Gk, C)
+    prio = Set{Tuple{String,String}}(); xcP = Float64[]; xcR = Float64[]
     if c["priority"]
-        error("$id $tau: the groups P of card P1 are not approved; configuration not evaluable (par. 10)")
+        # Variant priority (card P1, approved 17 October 2026): groups P with all their components; x_cons(T+1) split into the
+        # parts of P and R with the closure of origin tau (L, D, s of F2), checked against the x_cons of F2.
+        cards = Dict(k["id"] => k for k in load_gaps(joinpath(reader.repo, "config", "schede")))
+        (haskey(cards, "P1") && cards["P1"]["approvazione"]["approvata"] === true) ||
+            error("$id $tau: the groups P of card P1 are not approved; configuration not evaluable (par. 10)")
+        Pg = Set(cards["P1"]["gruppi_P"]); prio = Set((g, k) for g in Pg for k in comps)
+        Lm = zeros(n, n)
+        for r in rd("data/plan/f2/matrices_by_origin.csv"); r["matrix"] == "L" && (Lm[idx[r["row"]], idx[r["col"]]] = num(r["value"])); end
+        s_imp = [num(vec_[g]["import_share_s"]) for g in G]
+        cP = zeros(n); cR = zeros(n)
+        for r in fc
+            parse(Int, r["horizon"]) == W + 1 || continue
+            v = num(r["forecast_origin_prices"]); (r["s32"], r["component"]) in prio ? (cP[idx[r["s32"]]] += v) : (cR[idx[r["s32"]]] += v)
+        end
+        js = [idx[j] for j in jstar]
+        xcP = (Lm * D * ((1 .- s_imp) .* cP))[js]; xcR = (Lm * D * ((1 .- s_imp) .* cR))[js]
+        all(isapprox.(xcP .+ xcR, xcons; rtol = 1e-9)) || error("$id $tau: x_cons_P + x_cons_R differs from x_cons of F2")
     end
     for p in prov; p["origin"] = tau; p["latest_information_year"] = tau; end
     return WindowInstance(; kind = :real, label = "$(id)_$(tau)", origin = tau, W, products = G, jstar, components = comps, B, D, fexo, ell,
-                          ubar, d, dF, kappa, m, pi_, chat, H, sbar, Best, supply_ref, C, KA, KF, xfix, xcons, provenance = prov), o
+                          ubar, d, dF, kappa, m, pi_, chat, H, sbar, Best, supply_ref, C, KA, KF, xfix, xcons, xcons_P = xcP, xcons_R = xcR,
+                          priority = prio, provenance = prov), o
 end
 
 # ------------------------------------------------------------------------------------------------------------

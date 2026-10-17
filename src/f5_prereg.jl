@@ -60,7 +60,7 @@ function fictitious_f6_tables(repo, dir)
         for (s, v) in sort(collect(g); by = first); push!(cons, Any["fittizia", tau, t, s, v[1], v[1], v[2], v[2], 0.0, 0.0]); end
         hours = sum(num(r["labor_intensity_l"]) / 1000 * num(r["industry_output_x"]) for r in vecs if r["origin"] == string(tau))
         H = num(only(r["H_forecast_million_hours"] for r in Hr if r["origin"] == string(tau) && r["horizon"] == string(h)))
-        push!(agg, Any["fittizia", tau, t, "L4", 1.0, hours, H, hours / H, missing, missing, missing])
+        push!(agg, Any["fittizia", tau, t, "L4", 1.0, missing, missing, hours, H, hours / H, missing, missing, missing])
         for r in vecs; r["origin"] == string(tau) && push!(imp, Any["fittizia", tau, t, r["s32"], num(r["imports_m"]), num(r["commodity_output_q"]), num(r["industry_output_x"])]); end
         for r in caps; r["origin"] == string(tau) && push!(cap, Any["fittizia", tau, t, r["s32"], num(r["C_opening_tau_plus_1"]), 0.0, 0.0, num(r["C_opening_tau_plus_1"])]); end
     end
@@ -69,6 +69,49 @@ function fictitious_f6_tables(repo, dir)
     write_csv(joinpath(dir, "plan_imports.csv"), F6_HEADERS["plan_imports"], imp)
     write_csv(joinpath(dir, "plan_capacity.csv"), F6_HEADERS["plan_capacity"], cap)
     return dir
+end
+
+"""
+Variant priority (card P1): composition of the groups P by Summary product with the BEA labels, their weight in the forecast
+consumption by origin and horizon, and the real instance of every origin built at all five levels without solving (opening
+capacity after 2014: the structural placeholder of F3, never a plan input). Returns three tables.
+"""
+function priority_checks(repo, ctx, pr)
+    cls = ctx[:cls]; P = Set(ctx[:cards]["P1"]["gruppi_P"]); num(s) = parse(Float64, s)
+    cfg0 = TOML.parsefile(joinpath(repo, "config", "f0.toml"))
+    srcs = verify_sources(cfg0, TOML.parsefile(joinpath(repo, "config", "sources.toml")))
+    a = IOArchive("BEA_IO_MUI_ZIP", srcpath(srcs, "BEA_IO_MUI_ZIP"))
+    u = io_sheet(a, IO_SUMMARY["use"], string(first(pr["origins"]["years"])); purpose = "plan_f5_priority_labels")
+    comp = Vector{Vector{Any}}()
+    for g in sort(collect(P)), (c, x) in sort(collect(cls.summary_group); by = first)
+        x == g && push!(comp, Any[g, c, string(u.m[u.rowindex[c], 2])])
+    end
+    fc = read_csv_dicts(joinpath(repo, "data", "plan", "f1", "forecasts_R0.csv")); wts = Vector{Vector{Any}}()
+    for tau in pr["origins"]["years"], h in 1:4
+        rs = [r for r in fc if r["origin"] == string(tau) && r["horizon"] == string(h)]
+        tot = sum(num(r["forecast_origin_prices"]) for r in rs)
+        for g in sort(collect(P)), k in ("households", "government")
+            v = sum((num(r["forecast_origin_prices"]) for r in rs if r["s32"] == g && r["component"] == k); init = 0.0)
+            v > 0 && push!(wts, Any[tau, h, g, k, v, v / tot])
+        end
+        push!(wts, Any[tau, h, "P", "totale", sum((num(r["forecast_origin_prices"]) for r in rs if r["s32"] in P); init = 0.0),
+                       sum((num(r["forecast_origin_prices"]) for r in rs if r["s32"] in P); init = 0.0) / tot])
+    end
+    ph = read_csv_dicts(joinpath(repo, "data", "plan", "f3", "structural_placeholder_capacity.csv"))
+    jstar = [g for g in cls.groups if cls.capacity_active[g]]; chk = Vector{Vector{Any}}()
+    for tau in pr["origins"]["years"]
+        C = tau == first(pr["origins"]["years"]) ? nothing : [num(only(r["C_placeholder"] for r in ph if r["origin"] == string(tau) && r["s32"] == j)) for j in jstar]
+        inst, o = assemble_window(ctx[:reader], cls, pr, "priority", tau; C)
+        m, cons, v = build_window(inst, :L1a, o)
+        nP = count(lab -> (sp = split(lab, "|"); (sp[end - 1], sp[end]) in inst.priority), first.(cons["V9lo"]))
+        built = 0
+        for l in levels_of(o)
+            build_window(inst, l, o; anchors = Dict{Symbol,Float64}(:L1a => 0.9, :L1b => 0.8, :L2 => 50.0, :L3 => 0.01)); built += 1
+        end
+        push!(chk, Any[tau, sum(inst.xcons_P), sum(inst.xcons_R), maximum(abs.(inst.xcons_P .+ inst.xcons_R .- inst.xcons) ./ inst.xcons),
+                       nP, length(cons["V9lo"]) - nP, built, tau == first(pr["origins"]["years"]) ? "capacita_raccordo_2014" : "segnaposto_strutturale"])
+    end
+    return comp, wts, chk
 end
 
 """Plan side of F5: planned runs, consistency, dry runs without solve, reference test. Writes data/plan/f5."""
@@ -117,11 +160,17 @@ function build_f5_plan(; repo::AbstractString = REPO_ROOT)
         occursin("refused", sprint(showerror, e)) ? "rifiutata" : rethrow()
     end
     W("dry_run_models.csv", ["run", "variables", "constraints", "status"], dry)
+    pcomp, pw, pchk = priority_checks(repo, ctx, pr)
+    W("priority_groups.csv", ["group", "summary_code", "bea_label"], pcomp)
+    W("priority_weights.csv", ["origin", "horizon", "group", "component", "forecast_origin_prices", "share_of_forecast_consumption"], pw)
+    W("priority_instances.csv", ["origin", "x_cons_P_sum_Jstar", "x_cons_R_sum_Jstar", "max_relative_difference_P_plus_R_vs_F2",
+                                 "V9_rows_lambda_P", "V9_rows_lambda_R", "levels_built", "opening_capacity"], pchk)
     ref = l3_reference_test(repo)
     W("l3_reference_test.csv", ["case", "s_star", "ds_da", "epsilon_L1", "s0", "class", "expected", "matches"], ref)
     (length(F6_REGISTER), length(WINDOW_REGISTER), length(SOLVE_REGISTER)) == n0 || error("F5 called the optimizer")
     return Dict{String,Any}("started_utc" => string(started), "runs" => runs, "deps_ok" => deps_ok, "budget" => bud, "consistency" => cons,
-                            "dry" => dry, "guard" => guard, "ref" => ref, "bprov" => bprov, "ctx" => ctx)
+                            "dry" => dry, "guard" => guard, "ref" => ref, "bprov" => bprov, "ctx" => ctx,
+                            "pcomp" => pcomp, "pw" => pw, "pchk" => pchk)
 end
 
 """

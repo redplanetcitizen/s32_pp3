@@ -1,0 +1,34 @@
+id = "P1"
+titolo = "Gruppi prioritari della variante priority (par. 5, 7, 10)"
+tipo = "decisione_sociale"
+stato = "approvata"
+input_mancante = """
+Elenco dei gruppi S32 e delle componenti di consumo nell'insieme P della variante priority (lambda_P e lambda_R separati).
+Decisione del committente (par. 10 e 11): senza approvazione la variante non e valutabile."""
+evidenza = """
+Verifica richiesta con l'approvazione, prima di procedere (data/plan/f5/priority_groups.csv): i quattro gruppi corrispondono
+alla descrizione. EHS = 61 Educational services, 621 Ambulatory health care services, 622 Hospitals, 623 Nursing and
+residential care facilities, 624 Social assistance (istruzione e sanita); HSG = HS Housing (abitazione); UTL = 22 Utilities
+(servizi di rete: elettricita, gas, acqua); GOV = GFGD, GFGN Federal general government (defense, nondefense), GFE Federal
+government enterprises, GSLG State and local general government, GSLE State and local government enterprises (consumi
+pubblici; la componente famiglie di GOV sono gli acquisti delle famiglie di prodotti pubblici). Componenti presenti: famiglie
+per EHS, HSG, UTL e GOV; pubblico solo per GOV (serie L03). Peso di P nel consumo previsto (R0, prezzi dell'origine): fra
+48,2% e 50,0% a ogni origine 2014-2018 e orizzonte 1-4; GOV pubblico 15,9-17,2%, EHS 17,6-18,6%, HSG 11,9-12,5%,
+UTL 1,5-1,8%, GOV famiglie 0,5%."""
+istanze_bloccate = "Variante priority: 25 esecuzioni della F6 (5 origini x 5 livelli)"
+proxy_proposta = """
+P = {EHS, HSG, UTL, GOV} con tutte le componenti presenti (famiglie e pubblico); R = tutti gli altri gruppi e componenti.
+Nelle righe V9 dei gruppi P vale lambda_P, negli altri lambda_R; V6 usa lambda_P x_cons_P + lambda_R x_cons_R; L1a
+massimizza lambda_P, L1b lambda_R con lambda_P conservato, poi L2-L4."""
+fonte_proxy = "Decisione del committente; classificazione S32 approvata in F0 (config/s32_classification.toml); previsioni R0 della F1"
+sensibilita_preregistrata = "Nessuna"
+fase_di_risoluzione = "F5"
+gruppi_P = ["EHS", "HSG", "UTL", "GOV"]
+componenti_P = "tutte_le_presenti"
+
+[approvazione]
+richiesta = true
+approvata = true
+committente = "Francesco Murano"
+data = "2026-10-17"
+nota = "Decisione del committente Francesco Murano, 17 ottobre 2026 (esame della ricevuta F5, commit eead3a0): Scheda P1 APPROVATA. Gruppi prioritari P = EHS, HSG, UTL, GOV, con tutte le loro componenti presenti (famiglie e pubblico); tutti gli altri gruppi in R. Prima di procedere verifica e riporta la composizione per prodotto di questi quattro gruppi e il loro peso nel consumo previsto per origine. Se un gruppo non corrisponde alla descrizione (istruzione e sanita, abitazione, servizi di rete, consumi pubblici), fermati e segnala."

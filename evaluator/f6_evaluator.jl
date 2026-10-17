@@ -131,11 +131,14 @@ function evaluate_f6(repo, f6dir, outdir)
     hr = Vector{Vector{Any}}()
     for x in rd("plan_aggregates.csv")
         r = parse(Int, x["origin"]); t = parse(Int, x["year"]); t == r + 1 || continue
-        lam = x["lambda"] == "" ? missing : num(x["lambda"]); hp = num(x["hours_million"]); H = num(x["H_million"])
-        push!(hr, Any[x["configuration"], r, t, lam, ismissing(lam) ? missing : 1 - lam, hp, H, get(Hobs, t, missing), hp / H,
+        opt(k) = x[k] == "" ? missing : num(x[k])
+        lam = opt("lambda"); lP = opt("lambda_P"); lR = opt("lambda_R"); hp = num(x["hours_million"]); H = num(x["H_million"])
+        push!(hr, Any[x["configuration"], r, t, lam, ismissing(lam) ? missing : 1 - lam, lP, ismissing(lP) ? missing : 1 - lP, lR,
+                      ismissing(lR) ? missing : 1 - lR, hp, H, get(Hobs, t, missing), hp / H,
                       haskey(Hobs, t) ? hp / Hobs[t] : missing, haskey(Hobs, t) ? H - Hobs[t] : missing])
     end
-    W("applied_hours.csv", ["configuration", "origin", "year", "lambda", "unsupported_share", "hours_planned", "H_plan", "H_observed",
+    W("applied_hours.csv", ["configuration", "origin", "year", "lambda", "unsupported_share", "lambda_P", "unsupported_share_P", "lambda_R",
+                            "unsupported_share_R", "hours_planned", "H_plan", "H_observed",
                             "hours_over_H", "hours_over_H_observed", "H_plan_minus_observed"], hr)
 
     # 4. Imports: planned (origin prices) against observed published -F050 (current prices), by published key and in total.
@@ -183,7 +186,7 @@ function evaluate_f6(repo, f6dir, outdir)
         mine = [x for x in apt if x[1] == "central" && x[3] == t]
         hm = [x for x in hr if x[1] == "central" && x[3] == t]
         push!(pp, Any[t, num(o1["objective_L1"]), isempty(hm) ? missing : hm[1][4], c1, isempty(mine) ? missing : mine[1][5],
-                      num(hh["hours_planned_million"]), isempty(hm) ? missing : hm[1][6], "modelli e dati diversi: confronto descrittivo"])
+                      num(hh["hours_planned_million"]), isempty(hm) ? missing : hm[1][10], "modelli e dati diversi: confronto descrittivo"])
     end
     W("comparison_S32PP1_2018_2019.csv", ["year", "lambda_S32PP1", "lambda_S32PP2_central", "consumption_planned_S32PP1_2017_prices",
                                           "consumption_planned_S32PP2_central_2017_prices", "hours_S32PP1", "hours_S32PP2_central", "note"], pp)
