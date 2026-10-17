@@ -50,6 +50,8 @@ function build_f4(; repo::AbstractString = REPO_ROOT)
         Any["importazioni_lettura_a", sum(ma), "milioni di \$ 2014"], Any["B_est_origine_2014", inst.Best, "milioni di \$ 2014"],
         Any["importazioni_lettura_a_meno_B_est", sum(ma) - inst.Best, "milioni di \$ 2014"],
         Any["prodotti_lettura_a_sopra_sbar_star", length(over), join(over, ";")],
+        Any["rapporto_massimo_quota_a_su_sbar_star", maximum(sha[i] / sstar[i] for i in 1:n if sstar[i] > 0),
+            G[argmax([sstar[i] > 0 ? sha[i] / sstar[i] : 0.0 for i in 1:n])]],
         Any["importazioni_lettura_b", sum(mb), "milioni di \$ 2014"], Any["importazioni_lettura_b_meno_B_est", sum(mb) - inst.Best, "milioni di \$ 2014"],
         Any["produzione_totale_lettura_a", sum(xa), "milioni di \$ 2014"], Any["produzione_totale_lettura_b", sum(xb), "milioni di \$ 2014"],
         Any["produzione_totale_origine_2014", sum(xtau), "milioni di \$ 2014"],
@@ -133,7 +135,10 @@ function receipt_text_f4(f4cfg, R, head, dirty)
     p("- **Ore**: con la lettura a il piano pieno del 2015 richiede $(fmt_n(A["ore_richieste_lettura_a"])) milioni di ore contro H = $(fmt_n(A["H_2015_origine_2014"])) ",
       "(rapporto H / ore $(f3_(A["rapporto_H_su_ore_lettura_a"]; d = 4))); H del 2015 è la persistenza del 2014 (4 osservazioni, par. 3), il limite già segnalato nell'approvazione della F2 per V7 nelle prime finestre.")
     p("- **Importazioni**: la lettura a implica $(fmt_n(A["importazioni_lettura_a"])) milioni contro B^est = $(fmt_n(A["B_est_origine_2014"])) (differenza $(fmt_n(A["importazioni_lettura_a_meno_B_est"]))); ",
-      "prodotti con quota implicita sopra s̄*: $(A["prodotti_lettura_a_sopra_sbar_star"])$(isempty(R["over"]) ? "" : " ($(join(R["over"], ", ")))").")
+      "prodotti con quota implicita sopra s̄*: $(A["prodotti_lettura_a_sopra_sbar_star"])$(isempty(R["over"]) ? "" : " ($(join(R["over"], ", ")))"), ",
+      "con rapporto massimo quota / s̄* = $(f3_(A["rapporto_massimo_quota_a_su_sbar_star"]; d = 4)) ($(U["rapporto_massimo_quota_a_su_sbar_star"])). ",
+      "Con la previsione del 2015 la composizione della domanda cambia rispetto al 2014: dove s̄* coincide con la quota del 2014 basta un piccolo spostamento per superarlo; ",
+      "nel LP V8 limita queste importazioni e la produzione interna o λ devono compensare.")
     p("- Un superamento segnala che λ = 1 è probabilmente insostenibile per quel settore; non lo dimostra, perché il LP può importare entro i tetti, usare la capacità con un utilizzo fino a ū e scegliere J. ",
       "Un valore entro ū·C non garantisce λ = 1, perché ore e importazioni sono vincoli congiunti.")
     p()
