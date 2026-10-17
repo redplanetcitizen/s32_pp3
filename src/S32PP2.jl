@@ -55,6 +55,9 @@ include("f3_build.jl")
 include("f3_receipt.jl")
 include("f3_toy_eps.jl")
 include("f4_screening.jl")
+include("f6_engine.jl")
+include("f5_prereg.jl")
+include("f5_receipt.jl")
 
 export build_f0, build_f1, build_f2, build_f3, build_f4
 

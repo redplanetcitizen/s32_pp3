@@ -1,0 +1,310 @@
+# Preregistrazione della fase F5 del contratto S32-PP2 (par. 5, 6, 7, 8, 9, 10). Fissata prima di ogni ottimizzazione sui
+# dati reali. Nessun parametro, limite o file di codice cambia in base agli esiti, comprese le inammissibilita (par. 12).
+# Le impronte SHA-256 degli input, del codice e del valutatore sono in receipts/F5/impronte_F5.csv; l'impronta della
+# preregistrazione e quella di receipts/F5/manifest_F5.toml. L'elenco delle esecuzioni con le dipendenze e in
+# data/plan/f5/planned_runs.csv, generato da questo file con il codice preregistrato.
+# Le sezioni origins, scale, tolerances, solver e configuration hanno la stessa forma di config/f3.toml (approvato in F3)
+# e gli stessi valori; il motore della F6 legge solo questo file.
+
+[meta]
+contratto = "S32-PP2"
+fase = "F5"
+data = "2026-10-17"
+stato = "in_attesa_di_approvazione"
+anni_applicati = [2015, 2016, 2017, 2018, 2019]
+origini = [2014, 2015, 2016, 2017, 2018]
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+
+# Scala del LP (par. 2): miliardi di dollari ai prezzi dell'origine, miliardi di ore, righe V9 normalizzate.
+[scale]
+money_divisor = 1000.0
+normalize_v9 = true
+
+[tolerances]
+epsilon_absolute = 1e-9
+epsilon_relative = 1e-7
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+lambda_classification = 1e-6
+active_relative = 1e-7
+sensitivity_nonzero = 1e-6
+small_row_million = 1.0
+farkas = 1e-7
+
+# Risolutore (par. 8): HiGHS simplex, presolve spento, tolleranze 1e-9, seme 0, un thread, 60 secondi, un tentativo.
+[solver]
+time_limit_seconds = 60.0
+attempts = 1
+[solver.highs_options]
+solver = "simplex"
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+[real_data]
+# Il guardiano della F3 resta chiuso; la F6 usa il proprio guardiano, aperto solo da config/f6_autorizzazione.toml approvata.
+solve_authorized = false
+
+# ------------------------------------------------------------------------------------------------------------
+# Configurazioni (par. 7). Ogni variante, tranne logic_pp1, cambia una sola scelta rispetto alla centrale.
+[[configuration]]
+id = "central"
+group = "istanze"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "w1"
+group = "istanze"
+mode = "pp2"
+W = 1
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "w3"
+group = "istanze"
+mode = "pp2"
+W = 3
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "phi025"
+group = "istanze"
+mode = "pp2"
+W = 2
+phi = 0.25
+rho = 0.0
+priority = false
+pairs = "phi025"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "dF_half"
+group = "istanze"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "dF_half"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "reactivation"
+group = "istanze"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 1.0
+priority = false
+pairs = "reactivation"
+levels = 4
+requires_cards = []
+
+[[configuration]]
+id = "logic_pp1"
+group = "istanze"
+mode = "pp1"
+W = 1
+phi = 0.5
+rho = 0.0
+priority = false
+pairs = "central"
+levels = 3
+requires_cards = []
+
+[[configuration]]
+id = "priority"
+group = "istanze"
+mode = "pp2"
+W = 2
+phi = 0.5
+rho = 0.0
+priority = true
+pairs = "central"
+levels = 5
+requires_cards = ["P1"]
+note = "Scheda P1 aperta: senza decisione del committente la variante non e valutabile; 25 esecuzioni non eseguite e non riallocate"
+
+# ------------------------------------------------------------------------------------------------------------
+# Ordine di esecuzione nella F6 (par. 7: la prova ponte prima di ogni altra esecuzione; se fallisce, la F6 si ferma).
+[order]
+groups = ["prova_ponte", "central", "w1", "w3", "phi025", "dF_half", "reactivation", "logic_pp1", "priority",
+          "prova_di_scala", "campione_duali", "ottimi_multipli"]
+
+# Catena (par. 6): l'origine tau+1 parte da C(t+1) del primo anno del piano dell'origine tau della stessa configurazione,
+# soluzione dell'ultimo livello (L4; L3 in logic_pp1), convertita con i fattori Fisher della F2 (L-01); nella variante
+# reactivation passano K^A e K^F. Origine 2014: raccordo di dicembre 2014 (L-03). La capacita osservata dopo il 2014 non entra.
+[chain]
+solution_passed = "ultimo_livello"
+conversion = "fattori_Fisher_F2"
+first_origin_capacity = "raccordo_dicembre_2014"
+
+# ------------------------------------------------------------------------------------------------------------
+# Prova ponte (par. 7): nuovo codice in modalita S32-PP1 (dismissione gratuita, L3 sulle ore, W = 1, scala L14) con gli input
+# approvati di S32-PP1 al commit b1260fb, impronte uguali al suo manifest F5; anni 2018 (origine 2017) e 2019 (origine 2018,
+# capacita lasciata dal piano 2018 L3 della prova ponte). Superata se lambda coincide entro 1e-6 e gli obiettivi di L2 e L3
+# entro 1e-6 relativo. L3 e l'obiettivo in scala, cioe miliardi di ore (278,146 = 278.146 milioni di ore nella tavola delle
+# ore di S32-PP1); in config/f3.toml l'etichetta "million_hours" era errata, il valore no. Se non e superata la F6 si ferma: difetto del codice, da segnalare.
+[bridge]
+pp1_repository = "../s32_pp1"
+pp1_commit = "b1260fbdc0e1e231bfa866f7d2ced28aab36a29a"
+years = [2018, 2019]
+lambda_2018 = 1.0
+lambda_2019 = 0.88377583
+lambda_tolerance = 1e-6
+objectives_relative_tolerance = 1e-6
+L2_2018 = 28.0
+L3_2018_billion_hours = 278.14633114248466
+L2_2019 = 24.752830718001107
+L3_2019_billion_hours = 258.13252781371756
+
+# Prova di scala (par. 7): la centrale delle origini 2017 e 2018 nelle unita originali (milioni, righe V9 non normalizzate),
+# con la stessa capacita d'apertura della centrale di quell'origine. Superata se lambda coincide entro 1e-6 e gli obiettivi di
+# L2-L4 entro 1e-6 relativo (sono adimensionali); la differenza dei piani e diagnostica (oltre 1e-5 compatibile con ottimi
+# multipli, non un fallimento).
+[scale_test]
+configuration = "central"
+origins = [2017, 2018]
+money_divisor = 1.0
+normalize_v9 = false
+lambda_absolute = 1e-6
+objective_relative = 1e-6
+plan_relative = 1e-5
+
+# Campione dei duali (par. 8): configurazione centrale, origini 2017 e 2018, livelli L1 e L3; una perturbazione unilaterale
+# per volta, theta = 1e-3, con x_hat terminale fisso, riferimenti di L3-L4 fissi e i livelli precedenti ancorati ai loro
+# ottimi di base. Cambia solo il termine che contiene p_i. Parametri: C_j del settore con |S| maggiore fra le righe di
+# capacita complessiva V3a del primo anno (aumentato), x_hat^fix_j del settore con |S| maggiore fra le righe V6 (ridotto),
+# B_est (aumentato); S calcolata sullo stesso livello (somma sulle righe che contengono p_i); parita: codice in ordine
+# alfabetico. Conforme se |dz osservato - S theta| <= 1e-3 |S theta| + 1e-7 max(1, |z|), come in S32-PP1; altrimenti
+# diagnostica non conclusa, senza rilancio.
+[duals_sample]
+configuration = "central"
+origins = [2017, 2018]
+levels = ["L1", "L3"]
+parameters = ["C_apertura", "x_fix_ridotto", "B_est"]
+relative_step = 1e-3
+tie_break = "codice settoriale, ordine alfabetico"
+conformity_relative = 1e-3
+conformity_absolute = 1e-7
+
+# Ottimi multipli (par. 8): minimo e massimo di J del primo anno nei 5 settori con J centrale maggiore (soluzione L4 di base),
+# origini 2017 e 2018, con L1-L4 conservati entro epsilon. Segnalato se l'ampiezza supera l'1% di J centrale (1 milione se J
+# centrale e sotto 1 milione).
+[multiple_optima]
+configuration = "central"
+origins = [2017, 2018]
+sectors = 5
+tie_break = "codice settoriale, ordine alfabetico"
+flag_relative = 0.01
+flag_absolute_million = 1.0
+
+# ------------------------------------------------------------------------------------------------------------
+# Budget (par. 9): 206 ottimizzazioni, un tentativo ciascuna, 60 secondi. Tutti i tentativi consumano il budget, anche timeout
+# ed errori; le esecuzioni saltate o bloccate non si riallocano; oltre il budget serve un emendamento approvato.
+[budget]
+total = 206
+bridge = 6                # 2 origini x 3 livelli
+pp2_configurations = 120  # central, w1, w3, phi025, dF_half, reactivation: 6 x 5 origini x 4 livelli
+logic_pp1 = 15            # 5 origini x 3 livelli
+priority = 25             # 5 origini x 5 livelli (bloccate senza la scheda P1)
+scale_test = 8            # 2 origini x 4 livelli
+duals_sample = 12         # 3 parametri x 2 livelli x 2 origini
+multiple_optima = 20      # 5 settori x minimo e massimo x 2 origini
+
+# Dipendenze (par. 8): ogni livello dipende dal precedente della stessa origine; L1 di un'origine dopo il 2014 dipende
+# dall'ultimo livello dell'origine precedente della stessa configurazione; la prova di scala dipende da L4 della centrale
+# della stessa origine (stessa istanza e stessa capacita d'apertura, livelli da confrontare); il campione dei duali da L3
+# della centrale della stessa origine; gli ottimi multipli da L4. Un'esecuzione che non termina certificata rende
+# non valutabili per dipendenza tutte quelle a valle, senza ripartire dalla capacita osservata e senza riallocare il budget.
+[dependencies]
+dependent_status = "non_valutabile_per_dipendenza"
+blocked_status = "non_valutabile_scheda_non_approvata"
+reallocate = false
+restart_from_observed_capacity = false
+
+# Esiti (par. 8), dalla soluzione L1 (L1a nella variante priority), tolleranza su lambda 1e-6.
+[outcomes]
+classes = ["previsione_sostenuta", "sostegno_parziale", "sostegno_nullo", "inammissibile", "fallimento_numerico",
+           "non_valutabile", "non_valutabile_per_dipendenza"]
+infeasible_requires_verified_farkas = true
+
+# Attribuzione (par. 8) sulla soluzione L1: S_i = prezzo ombra x d(termine noto)/d(theta_i) nella riga canonica, unita
+# originali; attivo se scarto <= 1e-7 G_i; limitante se attivo e |S_i| > 1e-6; righe con G_i < 1 milione a parte.
+[attribution]
+level = "L1"
+constraints = ["V3a", "V3b", "V6", "V7", "V8cap", "V8bal"]
+
+# Informativita di L3 (approvazione F4 del 17 ottobre 2026). L3 e "non informativo" se il margine minimo, depurato del
+# rilassamento epsilon dei livelli precedenti, e nullo: s0 = s* + sum_k y_k eps_k <= max(1e-9, 1e-7 |s*|), con y_k il
+# prezzo ombra della riga di ancoraggio k (keep_L1, keep_L2; keep_L1a, keep_L1b nella priority) nella soluzione L3 e eps_k
+# l'epsilon usata in quella riga. Allora un vincolo di margine e necessariamente attivo per raggiungere lambda* e la scelta
+# fra i piani equivalenti e di L4. Ogni esecuzione L3 riporta s*, s0, la classificazione e le righe che raggiungono il
+# minimo (margine normalizzato <= s* + max(1e-9, 1e-7 |s*|)). Lettura letterale "s* <= epsilon" non usata: con epsilon del
+# par. 5 calcolata su s* non classificherebbe i casi di riferimento (s* = 7,55e-7 contro 7,6e-14).
+# Prova di riferimento sul giocattolo (senza risoluzioni, derivate a mano di s* rispetto agli ancoraggi): T1, T6, T7 non
+# informativi (s0 = 0); T3, T5, T6b informativi (s0 = 0,0919; 0,05; 0,0446).
+[l3_informativeness]
+rule = "s* depurato degli epsilon di ancoraggio con i prezzi ombra delle righe keep, confrontato con max(1e-9, 1e-7 |s*|)"
+labels = ["informativo", "non_informativo"]
+min_rows_tolerance = "max(1e-9, 1e-7 |s*|)"
+
+# Righe da riportare in F6 (approvazione F3): per ogni origine e configurazione, i settori con S < 0 sulla capacita
+# complessiva V3a (capacita ferma che costa manutenzione con ore sature), con attenzione alle origini 2014-2015.
+[report_negative_capacity_S]
+family = "V3a"
+threshold = -1e-6
+
+# Obblighi di rapporto per ogni soluzione e livello (par. 8): lambda, obiettivi L1-L4, s*, ore usate / H; per settore A, F,
+# J, C, margini e duali di V3 e V6; importazioni, tetti, margini e duali di V8; scarto e duale di V7.
+[reporting]
+families = ["V3a", "V3b", "V6", "V7", "V8cap", "V8bal", "L3_importazioni_totale", "L3_importazioni_prodotto",
+            "L3_capacita_anno", "L3_capacita_lasciata", "keep_L1", "keep_L2", "keep_L3"]
+
+# ------------------------------------------------------------------------------------------------------------
+# Valutatore (par. 8): codice evaluator/f6_evaluator.jl, fuori da src/ e mai caricato dal codice del piano; legge le tavole
+# della F6 e l'area osservata data/observed/f0 (2015-2019). Solo descrittivo. Impronta compresa nell'impronta del codice
+# citata da f6_autorizzazione.toml.
+[evaluator]
+code = "evaluator/f6_evaluator.jl"
+observed_area = "data/observed/f0"
+observed_years = [2015, 2016, 2017, 2018, 2019]
+price_year = 2017
+deflator_variant = "central"
+configurations = ["central", "w1", "w3", "phi025", "dF_half", "reactivation", "logic_pp1", "priority"]
+pp1_comparison_years = [2018, 2019]
+pp1_files = ["data/derived/f6/outcomes.csv", "data/derived/f6/consumption_plan_L3.csv", "data/derived/f6/hours_plan_L3.csv"]
+# Tavole: errore della previsione per origine e orizzonte (ai prezzi 2017, deflatori centrali della F1, quote dell'ultimo
+# benchmark <= origine); per gli anni applicati consumo pianificato contro osservato, diviso in errore della previsione
+# (c_hat - osservato) e scarto dal consumo previsto (gap_from_forecast = c_hat - pianificato); ore pianificate contro
+# osservate e contro H; importazioni pianificate contro osservate, totale e per prodotto (prezzi dell'origine contro valori
+# correnti, dichiarato); capacita del piano contro il raccordo osservato dello stesso anno (confronto fra proxy, prezzi
+# dell'origine contro prezzi correnti, dichiarato); 2018 e 2019 contro gli esiti approvati di S32-PP1, modello e dati diversi.
+
+[prohibition]
+no_parameter_change_after_results = true
