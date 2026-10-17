@@ -106,7 +106,6 @@ end
     @test Set(basename(o["path"]) for o in m["toy_outputs"]) == Set(readdir(TOY3))
 end
 
-end
 
 @testset "Variante priority e conduttore della catena (senza risoluzione)" begin
     cm = TOYC["common"]; case = only(c for c in TOYC["case"] if c["id"] == "T1_ferma")
@@ -133,4 +132,6 @@ end
     @test all(r -> r["passes_1e-9"] == "true", read_csv_dicts(f)) && length(read_csv_dicts(f)) == 89
     ap = joinpath(ROOT, "receipts", "F3", "approvazione_F3.toml")
     isfile(ap) && @test sha256_file(f) == TOML.parsefile(ap)["prova_aggiuntiva"]["sha256_file"]
+end
+
 end

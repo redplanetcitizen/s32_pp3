@@ -11,6 +11,10 @@ const CFG = TOML.parsefile(joinpath(ROOT, "config", "f0.toml"))
 const PLAN = joinpath(ROOT, CFG["areas"]["plan"])
 const OBS = joinpath(ROOT, CFG["areas"]["observed"])
 
+# Tutte le fasi dentro un solo testset esterno: un fallimento in una fase non impedisce le fasi successive; il riepilogo
+# finale riporta i conteggi per fase (Pass, Fail, Error) e la suite fallisce se una qualsiasi prova fallisce.
+@testset "S32-PP2" begin
+
 @testset "S32-PP2 F0" begin
 
 @testset "Contratto e fonti" begin
@@ -135,3 +139,5 @@ include("runtests_f1.jl")
 include("runtests_f2.jl")
 include("runtests_f3.jl")
 include("runtests_f4.jl")
+
+end

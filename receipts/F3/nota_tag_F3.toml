@@ -1,0 +1,14 @@
+# Nota sullo spostamento del tag annotato s32-pp2-F3 (richiesta con l'approvazione della chiusura F3, 17 ottobre 2026).
+
+tag = "s32-pp2-F3"
+creato_su = "343afd3"            # commit della nota di approvazione, che conteneva config/f3_toy.toml del commit 260c4dc
+oggetto_tag_iniziale = "0f9b1dc6ba360b9f10c2ddf2f0bca826a859992e"
+spostato_su = "29fa13f"          # commit 29fa13f69164876ed0a5975e540be6cf8b6b7122
+data = "2026-10-17"
+motivo = """
+Nel commit 260c4dc la tabella in linea dell'attesa di V6 (config/f3_toy.toml) era scritta su due righe: TOML non ammette
+l'a capo dentro una tabella in linea e il file non era leggibile, quindi le prove non partivano. La correzione di forma
+(commit 0a952f6) riporta la tabella su una riga con valori invariati; il commit 29fa13f aggiorna la nota di approvazione.
+Il tag e stato ricreato su 29fa13f con git tag -f. Il tag era solo locale: il repository non ha remoti, nessuna copia
+pubblicata e stata modificata."""
+valori_cambiati = false
