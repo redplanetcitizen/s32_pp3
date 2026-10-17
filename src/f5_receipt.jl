@@ -6,7 +6,9 @@ function receipt_text_f5(repo, R, ev, head, dirty, msha, cfp, ninputs, ncode)
     p("# Ricevuta della fase F5 — preregistrazione (contratto S32-PP2)")
     p()
     p("Preregistrazione delle 206 ottimizzazioni della F6, con configurazioni, dipendenze, tolleranze, impronte di input, codice e valutatore, ",
-      "e bozza dell'autorizzazione F6 (non approvata). **Stato: consegnata, in attesa di approvazione. Nessuna ottimizzazione.**  ")
+      "e bozza dell'autorizzazione F6 (non approvata). **Versione ricostruita dopo l'esame del 17 ottobre 2026** (commit della consegna precedente eead3a0, ",
+      "manifest a6cb0709…c0ee): regola di L3 approvata con la convenzione di segno, scheda P1 approvata, istanza reale di `priority` scritta e provata senza risoluzioni. ",
+      "**Stato: consegnata, in attesa di approvazione. Nessuna ottimizzazione.**  ")
     p("Costruita il $(R["finished_utc"][1:19]) UTC · commit `$(head[1:min(end, 12)])`", isempty(dirty) ? "" : " · codice non committato al momento della build", ".  ")
     p("Impronta della preregistrazione (manifest F5): `$(msha)`. Impronta del codice ($(ncode) file, prove escluse): `$(cfp)`.")
     p()
@@ -39,7 +41,7 @@ function receipt_text_f5(repo, R, ev, head, dirty, msha, cfp, ninputs, ncode)
     for (g, n) in sort(collect(R["budget"]); by = first); p("| $g | $n | $(get(contr, g, "—")) |"); end
     p("| **Totale** | **$(length(R["runs"]))** | **$(bu["total"])** |")
     p()
-    p("Le 25 esecuzioni di `priority` sono preregistrate ma bloccate finché la scheda P1 è aperta: non si eseguono e non si riallocano. Un tentativo per esecuzione, 60 secondi; ",
+    p("Le 25 esecuzioni di `priority` sono sbloccate dalla scheda P1 approvata; il budget resta 206. Un tentativo per esecuzione, 60 secondi; ",
       "timeout ed errori consumano il budget. Dipendenze: livello precedente della stessa origine; L1 dall'ultimo livello dell'origine precedente; prova di scala da L4 della centrale della ",
       "stessa origine; campione dei duali da L3 e ottimi multipli da L4 della centrale.")
     p()
@@ -59,13 +61,13 @@ function receipt_text_f5(repo, R, ev, head, dirty, msha, cfp, ninputs, ncode)
     p("- **Ottimi multipli**: minimo e massimo di J del primo anno nei 5 settori con J centrale maggiore, L1–L4 conservati entro ε; segnalati oltre l'1% (1 milione sotto 1 milione).")
     p("- **Esiti, attribuzione, rapporti**: come nella F3 e nel par. 8; per ogni origine e configurazione, la tavola dei settori con S < 0 sulla capacità complessiva V3a (nota di approvazione della F3).")
     p()
-    p("## 5. Informatività di L3 (nota di approvazione della F4)")
+    p("## 5. Informatività di L3 (approvata con l'esame della F5)")
     p()
-    p("Regola preregistrata: s0 = s* + Σ_k y_k ε_k, con y_k il prezzo ombra della riga di ancoraggio k (keep_L1, keep_L2) nella soluzione L3 e ε_k l'epsilon di quella riga. ",
+    p("Regola: s0 = s* + Σ_k y_k ε_k, con ε_k l'epsilon della riga di ancoraggio k (keep_L1, keep_L2; keep_L1a, keep_L1b in `priority`) e y_k il suo prezzo ombra nella soluzione L3. ",
       "L3 è **non informativo** se s0 ≤ max(10⁻⁹, 10⁻⁷|s*|): un vincolo di margine è necessariamente attivo per raggiungere λ* e la scelta fra i piani equivalenti è di L4. ",
-      "Ogni esecuzione L3 riporta s*, s0, la classificazione e le righe che raggiungono il minimo. **Da confermare**: è la mia traduzione operativa di «s* ≤ ε». ",
-      "Letta alla lettera, con l'ε del par. 5 calcolata su s* (10⁻⁷|s*|), la regola non classificherebbe i casi di riferimento (s* = 7,55·10⁻⁷ contro 7,6·10⁻¹⁴); ",
-      "s0 toglie a s* proprio il rilassamento degli ancoraggi.")
+      "**Convenzione di segno** (dichiarata nella preregistrazione): y_k è la derivata di s* rispetto al termine noto della riga di ancoraggio, z_k − ε_k (funzione `shadow` di S32-PP1, ",
+      "−dual per un problema di massimo nella convenzione di JuMP); togliere ε_k alza il termine noto di ε_k, quindi al primo ordine s*(ε = 0) = s* + Σ_k y_k ε_k = s0, con y_k ≤ 0 ",
+      "per una riga attiva e s0 ≤ s*. Ogni esecuzione L3 riporta s*, s0, la classificazione e le righe che raggiungono il minimo.")
     p()
     p("| Caso | s* registrato | ds*/da a mano | ε di L1 | s0 | Classe | Attesa | Coincide |")
     p("|---|---|---|---|---|---|---|---|")
@@ -75,7 +77,34 @@ function receipt_text_f5(repo, R, ev, head, dirty, msha, cfp, ninputs, ncode)
     p()
     p("Prova senza risoluzioni: s* dal registro del giocattolo, la derivata dalle forme chiuse della prova aggiuntiva della F3; nella F6 la derivata viene dai prezzi ombra.")
     p()
-    p("## 6. Prove a vuoto, senza ottimizzazioni")
+    p("## 6. Variante priority (scheda P1 approvata)")
+    p()
+    p("P = EHS, HSG, UTL, GOV con tutte le componenti presenti; R = gli altri gruppi. Verifica chiesta prima di procedere: i quattro gruppi corrispondono alla descrizione.")
+    p()
+    p("| Gruppo | Codici Summary (denominazione BEA) |")
+    p("|---|---|")
+    for g in unique(r[1] for r in R["pcomp"])
+        p("| $g | ", join(["$(r[2]) $(r[3])" for r in R["pcomp"] if r[1] == g], "; "), " |")
+    end
+    p()
+    p("Componenti presenti: famiglie per i quattro gruppi, pubblico solo per GOV (serie L03); la componente famiglie di GOV sono acquisti delle famiglie di prodotti pubblici. ",
+      "Peso di P nel consumo previsto (R0, prezzi dell'origine):")
+    p()
+    p("| Origine | h = 1 | h = 2 | h = 3 | h = 4 |")
+    p("|---|---|---|---|---|")
+    for tau in unique(r[1] for r in R["pw"])
+        p("| $tau | ", join([replace(string(round(100 * only(r[6] for r in R["pw"] if r[1] == tau && r[2] == h && r[3] == "P"); digits = 1)), "." => ",") * "%" for h in 1:4], " | "), " |")
+    end
+    p()
+    p("Istanza reale (`src/f3_instances.jl`): righe V9 con λ_P per le componenti in P e λ_R per le altre; V6 con λ_P x̂^cons_P + λ_R x̂^cons_R, ",
+      "dove x̂^cons_P e x̂^cons_R vengono dalla chiusura T1–T5 dell'origine (L, D, s della F2) applicata alle previsioni R0 dell'anno terminale; livelli L1a, L1b, L2–L4. ",
+      "Prove senza risoluzioni a ogni origine (dal 2015 con il segnaposto strutturale della F3):")
+    p()
+    p("| Origine | Σ x̂^cons_P (J*) | Σ x̂^cons_R (J*) | max scarto P + R contro F2 | righe V9 con λ_P | con λ_R | livelli costruiti |")
+    p("|---|---|---|---|---|---|---|")
+    for r in R["pchk"]; p("| $(r[1]) | $(fmt_n(r[2])) | $(fmt_n(r[3])) | $(round(r[4]; sigdigits = 2)) | $(r[5]) | $(r[6]) | $(r[7]) |"); end
+    p()
+    p("## 7. Prove a vuoto, senza ottimizzazioni")
     p()
     built = count(r -> r[4] == "costruito", R["dry"])
     p("- Modelli costruiti senza risolvere: $(built) (prova ponte 2018 L1–L3 e ogni configurazione all'origine 2014, tutti i livelli); ",
@@ -85,17 +114,16 @@ function receipt_text_f5(repo, R, ev, head, dirty, msha, cfp, ninputs, ncode)
       join(["`$(f)`" for f in ev["outputs"]], ", "), " in `$(ev["outdir_rel"])`. ",
       isempty(ev["missing_units"]) ? "Nessun dato osservato mancante." : "Dati osservati mancanti (non convertiti in zero): $(join(["$(u) $(y)" for (u, y) in ev["missing_units"]], ", ")).")
     p()
-    p("## 7. Impronte")
+    p("## 8. Impronte")
     p()
     p("$(ninputs) file di input (configurazioni, schede, manifest F0–F4, tavole F1–F2 lette dal motore, area osservata letta dal valutatore), $(ncode) file di codice, ",
       "$(length(R["bprov"])) input di S32-PP1 per la prova ponte e $(length(ev["pp1_fingerprints"])) tavole di S32-PP1 per il confronto del valutatore: ",
       "`receipts/F5/impronte_F5.csv` e `manifest_F5.toml`. Le prove (test/) non entrano nell'impronta del codice: si possono estendere nella F6 senza invalidare l'autorizzazione.")
     p()
-    p("## 8. Punti da decidere o da notare")
+    p("## 9. Punti da notare")
     p()
-    p("- **Regola di informatività di L3**: confermare la traduzione operativa del par. 5.")
-    p("- **Scheda P1 aperta**: `priority` resta non valutabile. Il modello a priorità esiste (F3), ma l'assemblaggio dell'istanza reale con λ_P e λ_R (x̂^cons separato per i gruppi P ",
-      "e R) non è scritto: se P1 venisse approvata servirebbe un emendamento con nuove impronte prima della F6.")
+    p("- **Codice approvato modificato in questa revisione**, su richiesta: `src/f3_instances.jl` (assemblaggio di `priority`, prima un errore esplicito), `src/f6_engine.jl` ",
+      "(λ_P e λ_R nella tavola degli aggregati), `evaluator/f6_evaluator.jl` (quote non sostenute di P e R). Le uscite della F3 non cambiano.")
     p("- **Prova di scala**: «unità originali» preregistrate come milioni con righe V9 non normalizzate, come la prova di robustezza di S32-PP1.")
     p("- **Valutatore**: consumo ai prezzi 2017 con i deflatori centrali della F1 (piano convertito con il deflatore implicito della previsione dello stesso gruppo); importazioni e ",
       "capacità confrontate alle proprie basi di prezzo (origine contro anno corrente), dichiarato.")
