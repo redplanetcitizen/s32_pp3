@@ -119,12 +119,29 @@ Il **fabbisogno terminale** di OTR calcolato dalla centrale (x̂^fix + λ* x̂^c
 239.438 + 72.830 = 312.267 (ai prezzi 2017 circa 317.210), con V6 attivo a L1; all'origine 2016 per il 2019 210.661 + 75.337 =
 285.998 (circa 289.103 ai prezzi 2017), con V6 non attivo (scarto 46.050 a L1, 4.635 a L4).
 
+Confronto descrittivo: il fabbisogno terminale per il 2018 visto all'origine 2015 (circa 317.210 ai prezzi 2017) è vicino alla
+produzione richiesta per il 2018 all'origine 2017 (321.020), con composizione diversa: la parte dal consumo è 72.830 (x̂^cons
+dell'origine 2015, prezzi 2015) contro 91.365 (origine 2017). Il calo del fabbisogno stimato è specifico dell'origine 2016.
+
 **Lettura.** La carenza nasce da **entrambe** le cause, in sequenza:
 
 1. **Fabbisogno stimato in calo all'origine 2016.** Con le tavole e i livelli del 2016 la produzione di OTR richiesta per il 2017–2018
    è l'87% di ū C: c'è capacità in eccesso. Il piano dell'origine 2016 ferma 36.182 di capacità e non investe in OTR nel primo anno;
-   la capacità lasciata scende a 354.825. È un sotto-investimento rispetto a quello che servirà dopo, ma coerente con l'informazione
-   dell'origine 2016: nessun vincolo chiedeva di più (V6 di OTR non attivo).
+   la capacità lasciata scende a 354.825. È un sotto-investimento rispetto a quello che servirà dopo, coerente con l'informazione
+   dell'origine 2016 (nessun vincolo di L1 chiedeva di più: V6 di OTR non attivo), ma prodotto dal pareggio dei margini di L3–L4:
+   - alle origini con L3 informativo **tutte** le righe della capacità dell'anno sono al margine minimo (22 su 22 nella centrale,
+     `L3_righe_al_minimo.csv`). La riga di OTR vale (ū A − x)/(ū C) = s*, con C la capacità d'apertura, quindi x/(ū A) = 1 − s* C/A
+     (aritmetica sulla soluzione dell'ultimo livello): 2014 0,964397 = 1 − s* (A = C); 2015 0,981269 = 1 − 0,0183161 × 1,02265;
+     2016 0,982119 = 1 − 0,0162048 × 1,10342. La forma 1 − s* vale solo dove A = C (2014);
+   - anche la riga della capacità lasciata di OTR è al minimo: scarto di V6 a L3 / (x̂^fix + λ* x̂^cons) = 10.660/299.418 = 0,0356
+     (2014), 5.720/312.267 = 0,0183 (2015), 4.635/285.998 = 0,0162 (2016), uguali a s* (aritmetica);
+   - all'origine 2016 lo scarto di V6 di OTR passa da 44.982 a L2 a 4.635 a L3 (`reports.csv`; da 44.987 a 10.660 nel 2014): la
+     capacità terminale di OTR si riduce nel passaggio a L3, non a L1–L2. Il margine dell'anno è misurato su A, quindi si soddisfa
+     anche fermando capacità; la capacità ferma riduce la manutenzione (φ < 1) e libera risorse per gli altri margini.
+   Il fermo di 36.182 e J = 0 riflettono quindi anche il pareggio dei margini di L3–L4, non solo l'informazione dell'origine.
+   Limite della lettura: il risparmio di manutenzione del fermo è piccolo (Σ m × (1 − φ) × F = 32 milioni, aritmetica), e le tavole
+   non dicono quali righe di margine (importazioni o capacità di altri settori) abbiano usato le risorse liberate dal fermo e dal
+   mancato investimento: servirebbe una scomposizione dei prezzi ombra delle righe di L3, non calcolata.
 2. **Fabbisogno stimato in salita all'origine 2017.** Per lo stesso anno 2018 la produzione richiesta passa da 287.838 (origine 2016)
    a 321.020 (origine 2017), +11,5% ai prezzi 2017 (aritmetica): la parte da f^exo cresce di circa 14.300, quella dal consumo previsto
    di circa 16.500, quella da manutenzione e reintegro di circa 2.400. A ū C d'apertura la richiesta è il 106%: V3b di OTR si satura e
@@ -216,7 +233,7 @@ Capacità in più che riduce λ: con la capacità satura altrove, ogni unità di
 | `w1` | 2017 | MIN −3,2·10⁻⁵; CHE −2,8·10⁻⁵; FAB −1,8·10⁻⁵; MET −1,1·10⁻⁵; MOT −1,1·10⁻⁵; ELT −1,7·10⁻⁶ |
 | `w1` | 2018 | CHE −2,7·10⁻⁴; MIN −2,5·10⁻⁴; MET −1,5·10⁻⁴; ELT −2,2·10⁻⁵ |
 
-Gli ordini di grandezza vanno da 10⁻⁶ a 10⁻³, quattro o cinque ordini sotto S di OTR (circa 2,8). Alle origini 2014–2015 (H costante)
+Gli ordini di grandezza vanno da 10⁻⁶ a 10⁻³, quattro o cinque ordini sotto S di OTR (circa 2,8). Alle origini 2014–2015
 nessun settore ha S < 0: λ = 1 e nessun vincolo di capacità è limitante. Con φ = 0,25 i valori si dimezzano, come atteso se il costo è
 la manutenzione della capacità ferma.
 
@@ -263,8 +280,9 @@ numeriche escluse): centrale 2.353.215 contro 2.213.398 (2015), 2.280.545 contro
 
 **Capacità** (capacità lasciata dal primo anno contro il raccordo osservato di dicembre dello stesso anno, somma sugli 11 settori,
 basi di prezzo diverse): 1,014 (2015), 0,951 (2016), 0,885 (2017), 0,819 (2018), 0,813 (2019). Nel 2018–2019 il piano tiene in tutti
-i settori una capacità fra il 76% (NMM, MET) e l'89% (MAC) del raccordo osservato: l'economia osservata ha accumulato capacità che il
-piano, con i suoi vincoli e senza un livello che premi l'investimento, non ha costruito.
+i settori una capacità fra il 76% (NMM, MET) e l'89% (MAC) del raccordo osservato. Il rapporto scende da 1,014 a 0,813 dal 2015 al
+2019; le tavole non separano l'effetto delle regole del piano da quello della domanda osservata diversa dalla prevista e di f^exo
+congelato nella finestra.
 
 ---
 
@@ -284,8 +302,8 @@ dell'anno d'origine. Le λ dei due contratti non sono confrontabili come effetto
 
 ## Limiti
 
-1. **Prova di scala non superata** (fallimento numerico preregistrato) e residui non salvati: difetto di progetto del codice di
-   rapporto; la robustezza alla scala non è dimostrata.
+1. **Prova di scala non superata** (fallimento numerico preregistrato) e residui non salvati: difetto di progetto del codice
+   preregistrato (scrittura della certificazione); la robustezza alla scala non è dimostrata.
 2. **H costante alle origini 2014–2015** (persistenza con 4 e 5 osservazioni): nessun effetto osservabile, perché V7 non è limitante.
 3. **Coefficienti B^d negativi** (scheda L-04, origini 2016 e 2018): limite dichiarato; la diagnostica della F2 dà un effetto sulla
    produzione richiesta di MAC sotto lo 0,1%.
@@ -313,6 +331,8 @@ dell'anno d'origine. Le λ dei due contratti non sono confrontabili come effetto
 7. Nella variante a priorità, l'esito va classificato separatamente per P e per R?
 8. Il confronto fra piano e capacità osservata richiede un indice di prezzo della capacità per riportare piano e raccordo alla stessa
    base?
+9. Il margine della capacità dell'anno va misurato su C invece che su A, perché su A il terzo livello può soddisfarlo fermando
+   capacità?
 
 ---
 
