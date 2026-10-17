@@ -10,6 +10,7 @@ manifest_sha256 = "1e0d0f8441f75971f42c5cbf6255a98c1551d69cd4236671a9dd4d6b3be36
 commit_approvato = "1701cac"
 commit_ricevuta = "64483ba"
 commit_prova_aggiuntiva = "260c4dc"
+commit_correzione_forma_toml = "0a952f6"   # tabella in linea di V6 su una riga, valori invariati
 tag = "s32-pp2-F3"
 risoluzioni_giocattolo_usate = 36
 risoluzioni_giocattolo_non_usate_non_riallocate = 4
@@ -53,3 +54,7 @@ caso = "T1_ferma"
 attesa_originale = "non_attivo"
 attesa_corretta = "riga_piccola"
 motivo = "Errore della soluzione a mano: x_fix = 0 da G < 1, riga piccola per il par. 8. L'attesa originale resta in data/toy/f3/toy_attribution.csv e nel commit 61c8837 di config/f3_toy.toml."
+
+[prove_dopo_la_correzione]
+F0_F1_F2 = "tutte superate"
+F3 = "192 superate, 2 non superate: le due prove con il criterio preregistrato di 1e-6 (livelli e piani del giocattolo), registrate come fallite; attribuzione con l'attesa corretta e prova aggiuntiva superate"
