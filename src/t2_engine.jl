@@ -175,7 +175,8 @@ end
 Condition a: instances 2017 and 2018 in billions. Right-hand sides of the rows V3a, V6, V8cap, V8bal, V9lo, V9hi against
 data/plan/f6/reports.csv (central, L1), relative difference <= 1e-9 (|a - b| <= 1e-9 |b|). Coefficients: reports.csv has no
 coefficients; the activity of the same rows at the certified L4 solution of PP2 (plan tables of the F6) is computed with the
-coefficients of the rebuilt model and compared with the activity of reports.csv (central, L4), |a - b| <= 1e-9 max(1, |b|).
+coefficients of the rebuilt model and compared with the activity of reports.csv (central, L4), |a - b| <= 1e-9 sum_j |a_ij x_j|
+(criterion corrected by the committente after the stop at commit 0f33b3b; it was 1e-9 max(1, |b|)).
 """
 function identity_check_t2(repo, p)
     fams = ("V3a", "V6", "V8cap", "V8bal", "V9lo", "V9hi"); conf = p["instances"]["configuration"]
@@ -214,15 +215,17 @@ function identity_check_t2(repo, p)
             ob = constraint_object(ref); b = set_rhs(ob.set) * unit
             haskey(r1, (fam, lab)) && haskey(r4, (fam, lab)) || error("row $fam $lab missing in reports.csv")
             b1 = num(r1[(fam, lab)]["rhs"]); ok_b = abs(b - b1) <= 1e-9 * abs(b1)
-            a = value(z -> pt[z], ob.func) * unit; a4 = num(r4[(fam, lab)]["activity"]); ok_a = abs(a - a4) <= 1e-9 * max(1.0, abs(a4))
-            push!(out, Any[tau, fam, lab, b, b1, b - b1, ok_b, a, a4, a - a4, ok_a])
+            a = value(z -> pt[z], ob.func) * unit; a4 = num(r4[(fam, lab)]["activity"])
+            terms = sum((abs(c * pt[z]) for (z, c) in ob.func.terms); init = 0.0) * unit
+            ok_a = abs(a - a4) <= 1e-9 * terms
+            push!(out, Any[tau, fam, lab, b, b1, b - b1, ok_b, a, a4, a - a4, terms, terms > 0 ? abs(a - a4) / terms : missing, ok_a])
         end
         n1 = count(k -> k[1] in fams, keys(r1)); n1 == sum(length(cons[f]) for f in fams) || error("rows of reports.csv ($n1) differ from the model")
     end
     return out
 end
 const IDENTITY_HEADER = ["origin", "family", "label", "rhs_model", "rhs_reports_L1", "rhs_difference", "rhs_ok",
-                         "activity_model_at_PP2_L4", "activity_reports_L4", "activity_difference", "coefficients_ok"]
+                         "activity_model_at_PP2_L4", "activity_reports_L4", "activity_difference", "row_terms_abs_sum", "relative_to_row_terms", "coefficients_ok"]
 
 # ------------------------------------------------------------------------------------------------------------
 # Guarded solve and persistent register.
@@ -477,7 +480,7 @@ function run_t2(; repo::AbstractString = REPO_ROOT)
     out = Dict{String,Any}("commit" => head, "started_utc" => string(now(UTC)), "stopped" => "")
     verify_t2_inputs(repo, p)
     idr = identity_check_t2(repo, p); write_csv(joinpath(dir, "controllo_identita.csv"), IDENTITY_HEADER, idr)
-    if !all(r -> r[7] && r[11], idr)
+    if !all(r -> r[7] && r[13], idr)
         out["stopped"] = "controllo_identita"; return finish_t2!(ctx, out, dir)
     end
     for tau in p["instances"]["origins"], u in keys(p["units"]); ctx[:inst][(tau, u)] = t2_instance(repo, p, tau, u); end
@@ -489,7 +492,7 @@ function run_t2(; repo::AbstractString = REPO_ROOT)
                  joinpath(repo, "receipts", "T2", "rimedio_migliore.toml"), "w")
         end
         run_t2_one!(ctx, x)
-        if x["id"] == last(r["id"] for r in p["run"] if r["block"] == "diagnosi")
+        if x["id"] == last([r["id"] for r in p["run"] if r["block"] == "diagnosi"])
             rep = diagnosis_reproduced(ctx); write_csv(joinpath(dir, "riproduzione_diagnosi.csv"), REPRO_HEADER, rep)
             if !all(r -> r[end], rep)
                 out["stopped"] = "diagnosi_non_riprodotta"; return finish_t2!(ctx, out, dir)
