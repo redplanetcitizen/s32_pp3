@@ -63,6 +63,8 @@ include("t1_toy.jl")
 include("t1_receipt.jl")
 include("t2_ranking.jl")
 include("t2_toy.jl")
+include("t2_certify_point.jl")
+include("t2_engine.jl")
 
 export build_f0, build_f1, build_f2, build_f3, build_f4
 
