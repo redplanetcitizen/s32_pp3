@@ -1,0 +1,4 @@
+remedy,accepted,runs_passed,worst_ratio,preregistered_order,rank
+R3,true,4,0.06865683466195094,3,1
+R2,false,3,0.005277162173540726,2,2
+R1,false,0,12.764727820302468,1,3

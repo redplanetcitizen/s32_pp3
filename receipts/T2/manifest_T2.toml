@@ -1,0 +1,60 @@
+budget = 18
+code_commit = "33161a46af0debda9fab889a4b6f4f7264c2ad03"
+code_fingerprint = "ee809a81244fdee3a044d64dab45a864c869e1d855be469be4df1a058dff03e4"
+contract = "S32-PP3-T"
+git_head_at_build = "9428ae8df5139b3c279ddb4bf91a6aff95da3b74"
+git_uncommitted_code_changes_at_build = []
+phase = "T2"
+preregistration_sha256 = "3deee42bdcbcb7305eb1597ed7838465d0a56030020df1735478c6291bac783c"
+run_commit = "3189b42445a0efa79accf522e69573a6697d6ad6"
+solves = 18
+status = "delivered_pending_approval"
+
+[[outputs]]
+path = "data/plan/t2/certificazioni.csv"
+sha256 = "b4d666de33d1a2e6e42a1586241b5e6aa1c399e5b85f8cc4d889cea6088afbad"
+[[outputs]]
+path = "data/plan/t2/controllo_identita.csv"
+sha256 = "3d006390178677a4d4c68d621a6f33f572368fb87f5560ba758da58329bcedb1"
+[[outputs]]
+path = "data/plan/t2/esecuzione.toml"
+sha256 = "1ef2339ad0844bcbd1230eff96891510f323e40a9c4e6994dba68dcd97f31312"
+[[outputs]]
+path = "data/plan/t2/esecuzioni.csv"
+sha256 = "a75468f11deee75df287486647d0a317a36ace72135b204f6f3ab398fd30ad59"
+[[outputs]]
+path = "data/plan/t2/fattori.csv"
+sha256 = "b719b4e0be9b1805b6545a1ab2ca7e11dbcadd5283f6f2f4d9ad2949a0ceb4cb"
+[[outputs]]
+path = "data/plan/t2/indeterminazione.csv"
+sha256 = "78218c5f2dfff0fa20c42fb746cdabfd4885d5b28101717a5ee1509665c2f318"
+[[outputs]]
+path = "data/plan/t2/prime10.csv"
+sha256 = "1c535821e219b15f4e839401f0a363f7e0d7904f6fb5494074d73cf352aecb5f"
+[[outputs]]
+path = "data/plan/t2/rimedio_migliore.csv"
+sha256 = "3fa9af569f4394bd5e9a11024021a800791e113b4b9d699afae4b1e9eaa219e6"
+[[outputs]]
+path = "data/plan/t2/riproduzione_diagnosi.csv"
+sha256 = "a20d773b3054ff73a9c99688746207acf7c2591a16d871deffb38db97e6f0673"
+[[outputs]]
+path = "data/plan/t2/run_commit.txt"
+sha256 = "e9dd1015eef9bb8ce22109021a44ecdc9097ff72331fb7d7dbd7c6a10f033901"
+[[outputs]]
+path = "data/plan/t2/voci_matrice.csv"
+sha256 = "76de5c8aedb7f7081abfa0438d550af276aeee9d1202201382671db9989d8b0c"
+[[outputs]]
+path = "data/plan/t2/voci_sotto_small_matrix_value.csv"
+sha256 = "9cddd68b423e41bdef8fc0f5c888b908a8c8a481611a141819b413b672e25f18"
+[[outputs]]
+path = "receipts/T2/registro_esecuzioni_T2.csv"
+sha256 = "75f4d71400911778d598935b8eb2a5967f3183a1ffe3e32d13535b044c45ead8"
+[[outputs]]
+path = "receipts/T2/rimedio_migliore.toml"
+sha256 = "f39e878b64e124f6d2242eaf21e086add13edfd8cc85a2652c218531bb4d2e4c"
+[[outputs]]
+path = "config/t2_preregistrazione.toml"
+sha256 = "3deee42bdcbcb7305eb1597ed7838465d0a56030020df1735478c6291bac783c"
+[[outputs]]
+path = "config/t2_autorizzazione.toml"
+sha256 = "d57d45080fa73139e2476244d0c4eb43a01bd431f5cd41612c49036b8e83e3ba"

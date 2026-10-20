@@ -45,5 +45,43 @@ using S32PP2: JuMP
     # controllo d'identita: si applica a tutte le righe richieste delle due istanze (201 righe per origine)
     rows = S32PP2.identity_check_t2(ROOT, p)
     @test length(rows) == 2 * (22 + 11 + 54 + 2 + 56 + 56)
-    @test S32PP2.t2_authorization(ROOT) === nothing || isfile(joinpath(ROOT, "receipts", "T2", "registro_esecuzioni_T2.csv"))
+    # Dopo l'esecuzione il codice della ricevuta cambia l'impronta: il guardiano rifiuta una nuova esecuzione. L'impronta
+    # autorizzata si controlla sui file di codice del commit dell'esecuzione, con la stessa regola di code_files_f5.
+    reg = joinpath(ROOT, "receipts", "T2", "registro_esecuzioni_T2.csv")
+    if isfile(reg)
+        rc = strip(read(joinpath(ROOT, "data", "plan", "t2", "run_commit.txt"), String))
+        files = split(readchomp(`git -C $ROOT ls-tree -r --name-only $rc`), '
+')
+        dirs = ("src", "src/pp1", "src/pp1_extracts", "src/vendor/s15", "scripts", "evaluator")
+        cf = sort([f for f in files if f in ("Project.toml", "Manifest.toml") || (endswith(f, ".jl") && dirname(f) in dirs)])
+        fp = bytes2hex(S32PP2.sha256(join(["$(f) $(bytes2hex(S32PP2.sha256(read(`git -C $ROOT show $(rc):$(f)`))))" for f in cf], "
+")))
+        @test fp == TOML.parsefile(joinpath(ROOT, "config", "t2_autorizzazione.toml"))["code_fingerprint"]
+        @test_throws ErrorException S32PP2.run_t2(; repo = ROOT)
+    else
+        @test S32PP2.t2_authorization(ROOT) === nothing
+    end
+end
+
+# Uscite della T2 (dopo l'esecuzione): budget, ordine, controllo d'identita superato prima della prima ottimizzazione,
+# verifica incrociata di certify_core, rimedio migliore dal criterio, impronte del manifest.
+@testset "S32-PP3-T T2 uscite" begin
+    p = S32PP2.t2_prereg(ROOT); d = joinpath(ROOT, "data", "plan", "t2")
+    reg = read_csv_dicts(joinpath(ROOT, "receipts", "T2", "registro_esecuzioni_T2.csv"))
+    @test length(reg) == p["budget"]["total"] == 18 && [r["run_id"] for r in reg] == [x["id"] for x in p["run"]]
+    @test all(r -> r["termination"] != "IN_CORSO" && !startswith(r["termination"], "ERRORE"), reg)
+    I = read_csv_dicts(joinpath(d, "controllo_identita.csv"))
+    @test length(I) == 402 && all(r -> r["rhs_ok"] == "true" && r["coefficients_ok"] == "true", I)
+    E = read_csv_dicts(joinpath(d, "esecuzioni.csv"))
+    @test length(E) == 18 && all(r -> r["certify_core_equals_certify_full"] == (r["remedy"] == "R1" ? "" : "true"), E)
+    @test all(r -> r["reproduced"] == "true", read_csv_dicts(joinpath(d, "riproduzione_diagnosi.csv")))
+    best = TOML.parsefile(joinpath(ROOT, "receipts", "T2", "rimedio_migliore.toml"))["rimedio_migliore"]
+    @test best == first(read_csv_dicts(joinpath(d, "rimedio_migliore.csv")))["remedy"] && all(r -> r["remedy"] == best, filter(r -> r["block"] == "scala_estrema", E))
+    C = read_csv_dicts(joinpath(d, "certificazioni.csv"))
+    @test length(C) == 20 && count(r -> endswith(r["run_id"], "#denaro"), C) == 2
+    m = TOML.parsefile(joinpath(ROOT, "receipts", "T2", "manifest_T2.toml"))
+    @test m["solves"] == 18 && m["preregistration_sha256"] == S32PP2.T2_PREREG_SHA256 && all(x -> sha256_file(joinpath(ROOT, x["path"])) == x["sha256"], m["outputs"])
+    a = TOML.parsefile(joinpath(ROOT, "config", "t2_autorizzazione.toml"))
+    @test a["condizione_a"]["applicazione_confermata"] === true && haskey(a, "condizione_b")
+    @test occursin("Condizione b", read(joinpath(ROOT, "receipts", "T2", "ricevuta_T2.md"), String))
 end

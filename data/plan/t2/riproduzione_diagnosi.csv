@@ -1,0 +1,5 @@
+run_id,units,status,certified,lambda,lambda_pp2,expected,reproduced
+T2.D.2017.miliardi.L1,miliardi,OPTIMAL,true,0.9011745201252067,0.9011745201252067,certificata_e_lambda_entro_tolleranza,true
+T2.D.2017.milioni.L1,milioni,OPTIMAL,false,0.9011455228224392,0.9011745201252067,OPTIMAL_e_non_certificata,true
+T2.D.2018.miliardi.L1,miliardi,OPTIMAL,true,0.8112318970552048,0.8112318970552048,certificata_e_lambda_entro_tolleranza,true
+T2.D.2018.milioni.L1,milioni,OPTIMAL,false,0.8112318970547907,0.8112318970552048,OPTIMAL_e_non_certificata,true
