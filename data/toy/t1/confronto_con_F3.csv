@@ -1,0 +1,17 @@
+run_id,status,certified,objective,status_F3,certified_F3,objective_F3,difference,same_outcome_as_F3,certify_full_equals_certify_PP1
+T1_ferma_L1,OPTIMAL,true,0.9437500000000001,OPTIMAL,true,0.9437500000000001,0,true,true
+T1_ferma_L2,OPTIMAL,true,0.9437500000000001,OPTIMAL,true,0.9437500000000001,0,true,true
+T1_ferma_L3,OPTIMAL,true,7.54999999585948e-7,OPTIMAL,true,7.54999999585948e-7,0,true,true
+T1_ferma_L4,OPTIMAL,true,0.45364281160596,OPTIMAL,true,0.45364281160596,0,true,true
+T2_dismissione_L1,OPTIMAL,true,0.9878048780487805,OPTIMAL,true,0.9878048780487805,0,true,true
+T2_dismissione_L2,OPTIMAL,true,0.9878048917682927,OPTIMAL,true,0.9878048917682927,0,true,true
+T2_dismissione_L3,OPTIMAL,true,4.4999996048780435,OPTIMAL,true,4.4999996048780435,0,true,true
+T5_margine_minimo_L1,OPTIMAL,true,1,OPTIMAL,true,1,0,true,true
+T5_margine_minimo_L2,OPTIMAL,true,1,OPTIMAL,true,1,0,true,true
+T5_margine_minimo_L3,OPTIMAL,true,0.050000087499999776,OPTIMAL,true,0.050000087499999776,0,true,true
+T5_margine_minimo_L4,OPTIMAL,true,0.14000006400000714,OPTIMAL,true,0.14000006400000714,0,true,true
+T7_riattivazione_L1,OPTIMAL,true,0.9506249999999999,OPTIMAL,true,0.9506249999999999,0,true,true
+T7_riattivazione_L2,OPTIMAL,true,0.9506249999999999,OPTIMAL,true,0.9506249999999999,0,true,true
+T7_riattivazione_L3,OPTIMAL,true,8.450000008350698e-8,OPTIMAL,true,8.450000008350698e-8,0,true,true
+T7_riattivazione_L4,OPTIMAL,true,0.3520710986139055,OPTIMAL,true,0.3520710986139055,0,true,true
+T8_inammissibile_L1,INFEASIBLE,false,-4.1,INFEASIBLE,false,,,true,true
