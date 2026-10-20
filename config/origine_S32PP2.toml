@@ -1,0 +1,315 @@
+# Origine del repository s32_pp3 (contratto S32-PP3-T, 20 ottobre 2026): copia di s32_pp2 al tag s32-pp2-F6.
+origine_repository = "motore_piano/s32_pp2"
+origine_tag = "s32-pp2-F6"
+origine_commit = "9505ebf5203abb7bb99edc121351edf7df53fb65"
+contratto = "contract/S32_PP3_T_Contratto.md"
+contratto_sha256 = "329c16d75b0d8f20f922ff4d94f74b118a040187b2906f85313b70468448bfe0"
+
+[[file]]
+path = "Manifest.toml"
+sha256 = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+
+[[file]]
+path = "Project.toml"
+sha256 = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+
+[[file]]
+path = "config/f0.toml"
+sha256 = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
+
+[[file]]
+path = "config/f1.toml"
+sha256 = "c6f07abaa47c6c6515f1d76226a2be45ccbd480cf8d940c86f49178fb5405f39"
+
+[[file]]
+path = "config/f2.toml"
+sha256 = "c5650abe48169c3b74ce786d793e52705794399d88450e7b7f502b7dfc8b4a0c"
+
+[[file]]
+path = "config/f3.toml"
+sha256 = "f425bd9eae1b5e06d7bb3afe850b31752cf7f65dc18770ddc498984094c4761c"
+
+[[file]]
+path = "config/f3_toy.toml"
+sha256 = "355820a4885293ee20dfcc1a4df74562d99ab02917823d29597dc47511fedf36"
+
+[[file]]
+path = "config/f4.toml"
+sha256 = "274031a4e18e48d12cf61001123f9079695897303070588c849a1e4137ded41b"
+
+[[file]]
+path = "config/f5_preregistrazione.toml"
+sha256 = "be3b84d95455c04385d148431e7e41902931a63e5b3d43e4f4bbd450833d8c45"
+
+[[file]]
+path = "config/f6_autorizzazione.toml"
+sha256 = "b747a4cf34d7aa1baec66f1eeea3ccee24ed6e05fc0788e7f60ae497af1131e2"
+
+[[file]]
+path = "config/g17_capacity.toml"
+sha256 = "e918a5a1acfc65151417a0b3ce8d02ccceb746b61c4b12e1959f58278c8707f1"
+
+[[file]]
+path = "config/provenienza_S32PP1.toml"
+sha256 = "5c568b9f2dfcebe084a71c4f6aed7d6d2d5ba7941ca4b4953050bf01ca612efb"
+
+[[file]]
+path = "config/s32_classification.toml"
+sha256 = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+
+[[file]]
+path = "config/schede/L-01_aggregazione_indici_prezzo.toml"
+sha256 = "bdc29faf21b1023c30bbef34e24790f350830ad7f795416be9c5a7aa6a5a7476"
+
+[[file]]
+path = "config/schede/L-02_release_dei_dati.toml"
+sha256 = "dd5a7306fdb3494dada8a5442475a2e8b1a3da45df92380ad93b509d74daa63a"
+
+[[file]]
+path = "config/schede/L-03_produzione_per_la_capacita_2014.toml"
+sha256 = "f24cbfcb7b0647fa92a9bb5a306de5039899e077fa7a377e320aabf7fc3876af"
+
+[[file]]
+path = "config/schede/L-04_coefficienti_domestici_negativi.toml"
+sha256 = "620d98bf92837f66be36fa255f49f37845904163b6420a75d92386761b2b3119"
+
+[[file]]
+path = "config/schede/P1_gruppi_prioritari.toml"
+sha256 = "a27190550ee6b545dba4ca85e31f001ae6b877484c8bf37a1662ac7a35dca38b"
+
+[[file]]
+path = "config/schede/P2-c_importazioni_nascoste.toml"
+sha256 = "8406e810f36f2b0e38beeacafa6a39ed3712fbfa21bebc9b32e81e68c64d8240"
+
+[[file]]
+path = "config/schede/P2_dati_mancanti.toml"
+sha256 = "dcc962e1a4a4af5f50ce8851bd9445b39c197511b7dc63a34b5c06e93226ea5f"
+
+[[file]]
+path = "config/sources.toml"
+sha256 = "cb9ae3341876b87e366b17751f9de9f222206cd1b44db5ea355f15b6492be1e5"
+
+[[file]]
+path = "evaluator/f6_evaluator.jl"
+sha256 = "dc959c419dfeb6f9b1a618589319469f0f0cf8bf46190d27850d60314067f724"
+
+[[file]]
+path = "scripts/build_f0.jl"
+sha256 = "e6c2becd2c5c389cd5179520eacec86dde1f6a79f4418b37fec3addf6a584899"
+
+[[file]]
+path = "scripts/build_f1.jl"
+sha256 = "01803a4748fef8d6657d0a37baa8472913914c0e8e3f8e030efa1f4749131af8"
+
+[[file]]
+path = "scripts/build_f2.jl"
+sha256 = "ec3dd6fea780944170798b29336a34e4627d6eff3bbc7a661d751fec05a1c66f"
+
+[[file]]
+path = "scripts/build_f3.jl"
+sha256 = "301e4a8d867582708f3ca3ef68b56784c838aed90678ba7483b61149bd7968bc"
+
+[[file]]
+path = "scripts/build_f4.jl"
+sha256 = "4f699246cd6c6b2fff917de8087c51cec996b4fc995a3d2298f1e7783819d1e4"
+
+[[file]]
+path = "scripts/build_f5.jl"
+sha256 = "55d8a6dbfb128f77ae902b9af65669e26137e58131e80c6f647405face262112"
+
+[[file]]
+path = "scripts/check_toy_eps_f3.jl"
+sha256 = "6317cd041b21b1053b94d9392b84477483ffd42c9e1fe9982a3827f7b08fd8d3"
+
+[[file]]
+path = "scripts/evidence_p2c.jl"
+sha256 = "9b49fb7d417ba70d0a0f18fc2bf2d813e0dc654ea9f94e0929682c7f780c7ff0"
+
+[[file]]
+path = "scripts/run_toy_f3.jl"
+sha256 = "c4864580ace41c40a4474663f5268861606a4811e8ae952aa25cdd3c8aac11d6"
+
+[[file]]
+path = "src/S32PP2.jl"
+sha256 = "3a68e02a52da2ee885a2157e22c7278dd0df44d2d43f06b912796fd1e2962368"
+
+[[file]]
+path = "src/f0_build.jl"
+sha256 = "12bb531e86cb204e39bbba7e6281c0daa03381a3a07051615e615b57e60afa13"
+
+[[file]]
+path = "src/f0_receipt.jl"
+sha256 = "7fb4ae00c5730be3a84876979c40b3e8cc3a077a4316a87b9d763e7a273bea7e"
+
+[[file]]
+path = "src/f0_series.jl"
+sha256 = "4ddafb8ef0ad10ad3dcaccc13fe94b2cc6be5ed9b3cfe6b3ac91129da2faf788"
+
+[[file]]
+path = "src/f0_tables.jl"
+sha256 = "42d402f82349e3c5aa74d58d15c296c8596cdef75d3bb9d9f3916c87ed9a4ff5"
+
+[[file]]
+path = "src/f1_build.jl"
+sha256 = "6c8cc99c71361854dd4cb5751803fede101d7e4bb8183af0b29257669c618cb4"
+
+[[file]]
+path = "src/f1_receipt.jl"
+sha256 = "93e4df1e5d1245a649c2f7c75e01341f597b1c44315991c6bf7401bda80b5e2d"
+
+[[file]]
+path = "src/f2_build.jl"
+sha256 = "fbd2881336165be4f986b5d3bbe4ce2aa75b89da7b9cca3b9768551e5dc9521f"
+
+[[file]]
+path = "src/f2_origin.jl"
+sha256 = "98c078162ac16093688877f55bf9aac14652577147cd25a17c4332f56ae421b3"
+
+[[file]]
+path = "src/f2_receipt.jl"
+sha256 = "ecc7acb2fd23e3d308ee030dabe1eee8a38aeb8f13a10c34ade208805b71a4e7"
+
+[[file]]
+path = "src/f2_tables.jl"
+sha256 = "98afb1b85315fe54e3a491523e2ab9a530d92f53a937f9ee2bd3bde3567d4ca0"
+
+[[file]]
+path = "src/f3_build.jl"
+sha256 = "cddbaea4489e0da1fa30feb5e9c1feed60aec9bae30f729c7a98bede96a5355f"
+
+[[file]]
+path = "src/f3_instances.jl"
+sha256 = "b576c3d809c96e9982e9663a6bcc120221baf1aa5af5a9a759ab6185dc4415b3"
+
+[[file]]
+path = "src/f3_receipt.jl"
+sha256 = "4baf5603152617367d5584808ffdcb4d9ce3f698a8995872b800a9b080094c34"
+
+[[file]]
+path = "src/f3_toy_eps.jl"
+sha256 = "f11ce8181ece6411dd77ac9992bcb085bca8f71a132bfa3467a1b51d915369a4"
+
+[[file]]
+path = "src/f3_toy_pp2.jl"
+sha256 = "708433f7b972f9590d7ffaf32b7590218cf2591e71eb527d06fc3c3111689ffe"
+
+[[file]]
+path = "src/f3_window.jl"
+sha256 = "93a5c8c883ed003d7589b04b69afe7184fc15e130e84dfb3bef7c3a92d5c9964"
+
+[[file]]
+path = "src/f4_screening.jl"
+sha256 = "7fb51df8495ac36e51f62de836289b4845dce29accb6d6cfc857761f5092865d"
+
+[[file]]
+path = "src/f5_prereg.jl"
+sha256 = "911d73cb3b9f4a4a90193345d553219f6b92101081286f8ced4b664dbb429d45"
+
+[[file]]
+path = "src/f5_receipt.jl"
+sha256 = "19819648205f1fac71bb92b90fd463909601c06c7509cc00b1b0e9caa21add50"
+
+[[file]]
+path = "src/f6_engine.jl"
+sha256 = "79ac81f834b82dd34d7ab2d839e6310e53b09371646174eb1bb07c7dae543a3d"
+
+[[file]]
+path = "src/pp1/availability.jl"
+sha256 = "e64c3f330d379d5f5fd0f1ded5e025cdda1ff865a672c07dd57cb7f34e4610e5"
+
+[[file]]
+path = "src/pp1/bea_io.jl"
+sha256 = "29ba498719a0a64b1b589f78c7233ee2ce28aed03f416cee8865150f7417e2cb"
+
+[[file]]
+path = "src/pp1/classification.jl"
+sha256 = "b74d598406700dd0c8cf8b23fdf39fdbd722ea027610aa28d0338ac0ea1485f5"
+
+[[file]]
+path = "src/pp1/csvio.jl"
+sha256 = "f158bca2634ce3f0a3025d72688045bcbc3efaae4000503757d1b9944a4be96e"
+
+[[file]]
+path = "src/pp1/f1_data.jl"
+sha256 = "0ca350326043455a5a1ec245e3b57220264ff0afbd0d2b85a37b355ceaf9eabc"
+
+[[file]]
+path = "src/pp1/f1_forecast.jl"
+sha256 = "6dbe97d87a7d91abdccf80b205a5223177b1cf1f78ae8dcb57ac1143754a4544"
+
+[[file]]
+path = "src/pp1/f1_rules.jl"
+sha256 = "3ae2f47ccdef3e782154dedae2c365ceba596207e02aa0094b564c299df0e122"
+
+[[file]]
+path = "src/pp1/f1_selector.jl"
+sha256 = "0d9cd40645601d3254a1b966ea557040d7f2aa40a384afdf763effae01437df8"
+
+[[file]]
+path = "src/pp1/f2_capacity.jl"
+sha256 = "9c6003e9d032bb646f1d3e5b7dac25d36342b3ee26fb2a29bc281d874bf9b318"
+
+[[file]]
+path = "src/pp1/f2_io.jl"
+sha256 = "97e0b5abb9c94600e93688a497abd44eebd5adf26c9758aac71b671c0bd06c15"
+
+[[file]]
+path = "src/pp1/f2_params.jl"
+sha256 = "1f733e32efd9106f9d8368c3e698898b3a800bf2315f5c4c30b08125372be487"
+
+[[file]]
+path = "src/pp1/f3_lp.jl"
+sha256 = "e2c9ca308b308bfa83cb8a632fac0344506175697b281611ad2aea5a95b7117e"
+
+[[file]]
+path = "src/pp1/f3_toy.jl"
+sha256 = "bb372634e5bd39d70efeeec34a0034ed2ed28739c20a41cfbfda8ff6d07f6b2e"
+
+[[file]]
+path = "src/pp1/gaps.jl"
+sha256 = "e5d939819fc1b03188c293ce1e57a22a1a829279e1d0419c759ebeb1c291932b"
+
+[[file]]
+path = "src/pp1/receipt.jl"
+sha256 = "eef3539493772763ac7742e35597e773f7ee81b9fb4834a7744227fbbaadec09"
+
+[[file]]
+path = "src/pp1/sources.jl"
+sha256 = "40551c2093e7129e283f3a54a6d973cf29a9b8a36754523973daed1a4b2d3307"
+
+[[file]]
+path = "src/pp1_extracts/f6_certify.jl"
+sha256 = "056725f09fdb876563fd52cb0e2421f7455ad6e9de1a84af3f789fa0542ef8a1"
+
+[[file]]
+path = "src/pp1_extracts/pref5_scaled_instance.jl"
+sha256 = "ae5086b19492f39fd7efc300001e6e9619ee3a2f5518476e0afe58ac8309acb3"
+
+[[file]]
+path = "src/vendor/s15/DemandForecast.jl"
+sha256 = "3caed255a143e66c85205f020a8c88719dd72b72dce2e433a25ca1cad20809be"
+
+[[file]]
+path = "test/runtests.jl"
+sha256 = "9462dd20f945f34afdf159b152615cf5ca21708783be89bc805301590f5f893f"
+
+[[file]]
+path = "test/runtests_f1.jl"
+sha256 = "e0e3db50042fd53134409f37cb8a60036a1ff08963673a04fcd59b47977f9573"
+
+[[file]]
+path = "test/runtests_f2.jl"
+sha256 = "b267b3b40d66634c7bb58e2559e3a5fa78cad135f6992522f93b3fc71aeabbb1"
+
+[[file]]
+path = "test/runtests_f3.jl"
+sha256 = "04fcc77b03f96c611c3f60c7c74c5b20d4d88b5089b30f1c262f80a506b5a417"
+
+[[file]]
+path = "test/runtests_f4.jl"
+sha256 = "23e2bd158898f346aa2fc56ec44bb0f2545992d89d32f250c32565f70a742e1d"
+
+[[file]]
+path = "test/runtests_f5.jl"
+sha256 = "bde7f27a6fe2a5c93102b625816c8c98ff58ccdcbca632ed3b1b21af744d4935"
+
