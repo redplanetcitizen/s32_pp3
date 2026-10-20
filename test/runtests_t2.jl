@@ -64,5 +64,8 @@ end
     @test all(parse(Float64, lv["central.$(t).L1"]["objective"]) == ins["pp2_lambda"][string(t)] for t in ins["origins"])
     @test p["tolerances"] == Dict(k => 1e-7 for k in ("primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled"))
     @test p["solver"]["highs_options"] == TOML.parsefile(joinpath(ROOT, "config", "f5_preregistrazione.toml"))["solver"]["highs_options"]
-    @test !isfile(joinpath(ROOT, "config", "t2_autorizzazione.toml")) && !isdir(joinpath(ROOT, "data", "plan", "t2"))
+    # Autorizzazione (scritta dopo l'approvazione del committente): cita la preregistrazione; nessuna ottimizzazione senza registro.
+    au = joinpath(ROOT, "config", "t2_autorizzazione.toml")
+    @test !isfile(au) || TOML.parsefile(au)["preregistration_sha256"] == sha256_file(joinpath(ROOT, "config", "t2_preregistrazione.toml"))
+    @test isfile(joinpath(ROOT, "receipts", "T2", "registro_esecuzioni_T2.csv")) || !isfile(joinpath(ROOT, "data", "plan", "t2", "esecuzioni.csv"))
 end

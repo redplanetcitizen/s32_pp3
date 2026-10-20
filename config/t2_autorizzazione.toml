@@ -1,0 +1,28 @@
+# Autorizzazione della fase T2 (contratto S32-PP3-T). Le righe del committente sono riportate alla lettera; non modificano
+# config/t2_preregistrazione.toml. Il guardiano del motore (src/t2_engine.jl, t2_authorization) apre le ottimizzazioni solo se
+# approvata = true, l'impronta della preregistrazione e quella del codice coincidono e l'applicazione della condizione a e
+# confermata dal committente (condizione_a.applicazione_confermata = true, da scrivere solo con una sua riga).
+
+approvata = true
+riga_di_approvazione = "Preregistrazione T2 approvata: config/t2_preregistrazione.toml, commit 923b85d, SHA-256 3deee42bdcbcb7305eb1597ed7838465d0a56030020df1735478c6291bac783c. [...] Approvato per l'esecuzione."
+data = "2026-10-20"
+preregistration_sha256 = "3deee42bdcbcb7305eb1597ed7838465d0a56030020df1735478c6291bac783c"
+preregistration_commit = "923b85d"
+code_commit = "0f33b3b02e5680c6b44a4380b36461fac902b1d9"
+code_fingerprint = "e4b9f5e78c81aa56dcf03bd613e75e8bb8ebc62cef513b0f00735a2b823a4266"   # code_fingerprint_f5 sui file di codice
+
+[condizione_a]
+testo = "prima della prima ottimizzazione, controllo d'identità senza risolvere: per le istanze 2017 e 2018 in miliardi, termini noti e coefficienti delle righe V3a, V6, V8cap, V8bal e V9 devono coincidere con data/plan/f6/reports.csv (run central, L1) entro 1e-9 relativo; se non coincidono ti fermi e riporti le differenze, senza consumare esecuzioni"
+# Applicazione nel codice (identity_check_t2), da confermare dal committente:
+# - termini noti: rhs del modello ricostruito contro la colonna rhs di reports.csv (central, L1), |a - b| <= 1e-9 |b|;
+# - coefficienti: reports.csv non contiene coefficienti, solo attivita, termine noto, scarto e prezzo ombra. Si confronta
+#   l'attivita delle stesse righe calcolata con i coefficienti del modello ricostruito nella soluzione L4 certificata di PP2
+#   (tavole plan_capacity, plan_consumption, plan_imports, plan_aggregates della F6) con l'attivita di reports.csv
+#   (central, L4), |a - b| <= 1e-9 max(1, |b|). Le righe sono le stesse a L1 e a L4.
+applicazione_termini_noti = "rhs contro reports.csv central L1, |a-b| <= 1e-9 |b|"
+applicazione_coefficienti = "attivita nella soluzione L4 di PP2 contro reports.csv central L4, |a-b| <= 1e-9 max(1,|b|)"
+applicazione_confermata = false
+esito = "non_superato"     # 402 termini noti coincidono; 23 righe V8cap su 402 fuori soglia nel controllo dei coefficienti
+
+[condizione_b]
+testo = "nella ricevuta dichiari che R2 cambia due opzioni insieme, quindi un suo esito non è attribuibile a una sola delle due."
