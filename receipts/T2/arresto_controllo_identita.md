@@ -58,7 +58,7 @@ I termini noti coincidono in tutte le 402 righe, con differenza esattamente 0. I
 
 ## Lettura, senza conseguenze sulla regola
 
-Le differenze vanno da 1,3·10⁻⁹ a 4,95·10⁻⁷ milioni di dollari. Rispetto alla grandezza dei termini della riga (m + q, dell'ordine di 10⁴–10⁶ milioni) sono al più 1,9·10⁻¹² relativo. `reports.csv` riporta l'attività di riga restituita da HiGHS, che per una riga attiva è 0, mentre il valore ricalcolato somma i valori di colonna archiviati (moltiplicati per 1000 nella scrittura delle tavole). La differenza massima del 2017 (4,95·10⁻⁷, riga 1|PLR) è uguale al residuo primale della soluzione L4 di PP2 (4,95·10⁻¹⁰ in miliardi, `levels.csv`). L'andamento è quello di arrotondamenti, non di un coefficiente diverso; ma con `reports.csv` da solo non si può dimostrare, e la condizione dice di fermarsi.
+Le differenze vanno da 1,3·10⁻⁹ a 4,95·10⁻⁷ milioni di dollari. Rispetto alla grandezza dei termini della riga (m + q, fra 1,4·10⁵ e 2,4·10⁶ milioni) sono al più 1,9·10⁻¹² relativo. `reports.csv` riporta l'attività di riga restituita da HiGHS, che per una riga attiva è 0, mentre il valore ricalcolato somma i valori di colonna archiviati (moltiplicati per 1000 nella scrittura delle tavole). La differenza massima del 2017 (4,95·10⁻⁷, riga 1|PLR) è uguale al residuo primale della soluzione L4 di PP2 (4,95·10⁻¹⁰ in miliardi, `levels.csv`). L'andamento è quello di arrotondamenti, non di un coefficiente diverso; ma con `reports.csv` da solo non si può dimostrare, e la condizione dice di fermarsi.
 
 Le differenze riga per riga sono in `data/plan/t2/controllo_identita.csv`.
 
