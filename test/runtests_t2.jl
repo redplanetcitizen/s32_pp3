@@ -39,3 +39,30 @@ const T2C = TOML.parsefile(joinpath(ROOT, "config", "t2_giocattolo.toml"))
     @test Set(S32PP2.column_family(S32PP2.JuMP.name(z)) for z in S32PP2.JuMP.all_variables(m)) ⊆ Set(["lam", "lamP", "lamR", "smin", "x", "q", "c", "A", "F", "S", "J",
                                                                                  "Cn", "M", "m", "Dm", "R", "KAn", "KFn"])
 end
+
+# Preregistrazione della T2 (nessuna risoluzione): 18 esecuzioni nell'ordine dei blocchi, al piu tre rimedi, fattori fissi
+# della scala estrema dalla regola dichiarata, input di PP2 con le impronte registrate, nessuna autorizzazione presente.
+@testset "S32-PP3-T T2 preregistrazione" begin
+    p = TOML.parsefile(joinpath(ROOT, "config", "t2_preregistrazione.toml"))
+    R = p["run"]; b = p["budget"]
+    @test length(R) == b["total"] == 18 && allunique(r["id"] for r in R)
+    @test [count(r -> r["block"] == k, R) for k in ("diagnosi", "rimedi", "scala_estrema")] == [b["diagnosis"], b["remedies"], b["extreme_scale"]] == [4, 12, 2]
+    @test [r["block"] for r in R] == vcat(fill("diagnosi", 4), fill("rimedi", 12), fill("scala_estrema", 2))
+    @test length(p["remedy"]) <= 3 && Set(r["remedy"] for r in R if r["block"] == "rimedi") == Set(x["id"] for x in p["remedy"])
+    @test all(x -> haskey(x, "motivazione") && haskey(x, "highs_options"), p["remedy"])
+    for x in p["remedy"], o in ("miliardi", "milioni"), t in p["instances"]["origins"]
+        @test count(r -> r["remedy"] == x["id"] && r["units"] == o && r["origin"] == t, R) == 1
+    end
+    cls = load_classification(joinpath(ROOT, "config", "s32_classification.toml")); e = p["extreme_scale"]["exponents"]
+    @test length(e) == length(cls.groups) == 32 && all(((k - 1) % 7) - 3 == e[g] for (k, g) in enumerate(cls.groups))
+    @test extrema(values(e)) == (-3, 3)
+    ins = p["instances"]
+    @test sha256_file(joinpath(ROOT, ins["pp2_config"])) == ins["pp2_config_sha256"]
+    @test sha256_file(joinpath(ROOT, ins["pp2_inputs_manifest"])) == ins["pp2_inputs_manifest_sha256"]
+    @test sha256_file(joinpath(ROOT, ins["opening_capacity"]["source"])) == ins["opening_capacity"]["source_sha256"]
+    lv = Dict(r["run_id"] => r for r in read_csv_dicts(joinpath(ROOT, ins["pp2_lambda"]["source"])))
+    @test all(parse(Float64, lv["central.$(t).L1"]["objective"]) == ins["pp2_lambda"][string(t)] for t in ins["origins"])
+    @test p["tolerances"] == Dict(k => 1e-7 for k in ("primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled"))
+    @test p["solver"]["highs_options"] == TOML.parsefile(joinpath(ROOT, "config", "f5_preregistrazione.toml"))["solver"]["highs_options"]
+    @test !isfile(joinpath(ROOT, "config", "t2_autorizzazione.toml")) && !isdir(joinpath(ROOT, "data", "plan", "t2"))
+end

@@ -1,0 +1,351 @@
+# Preregistrazione della fase T2 del contratto S32-PP3-T (par. 4): diagnosi della prova di scala di S32-PP2 e rimedi.
+# Fissata il 20 ottobre 2026, prima di qualunque ottimizzazione su dati reali della T2. La sua impronta SHA-256 si comunica
+# al committente; nessuna ottimizzazione finche il committente non approva questa preregistrazione con una riga scritta.
+# Nessun parametro, tolleranza o rimedio si sceglie o si cambia guardando i risultati; un difetto scoperto durante la fase
+# la ferma. Un rimedio non preregistrato qui non si prova.
+#
+# Dopo l'approvazione: il codice d'esecuzione si scrive applicando solo quanto e definito qui, si committa e se ne registra
+# l'impronta prima della prima ottimizzazione; il guardiano si apre solo con config/t2_autorizzazione.toml, che riporta
+# l'impronta di questo file e la riga di approvazione del committente. Se scrivendo il codice una definizione risulta
+# ambigua o inapplicabile, la fase si ferma e si chiede al committente: la definizione non si completa da soli.
+
+[meta]
+contratto = "S32-PP3-T"
+fase = "T2"
+data = "2026-10-20"
+stato = "in_attesa_di_approvazione"
+
+# ------------------------------------------------------------------------------------------------------------
+# Istanze (par. 4): configurazione centrale di S32-PP2, origini 2017 e 2018, livello L1, input di PP2 invariati.
+[instances]
+configuration = "central"           # mode pp2, W = 2, phi = 0.5, rho = 0, priority = false (config/f5_preregistrazione.toml)
+origins = [2017, 2018]
+level = "L1"                         # obiettivo: max lambda; nessun ancoraggio
+pp2_config = "config/f5_preregistrazione.toml"
+pp2_config_sha256 = "be3b84d95455c04385d148431e7e41902931a63e5b3d43e4f4bbd450833d8c45"
+pp2_inputs_manifest = "receipts/F5/manifest_F5.toml"     # input di F1 e F2 verificati con verify_preregistered_inputs, come nella F6
+pp2_inputs_manifest_sha256 = "ac39eae4f28ec671a0f08662fec418e29bd1bb822a137e0aa85e12626e663b90"
+
+# Capacita d'apertura: quella della catena centrale della F6, ricostruita senza risolvere dalle tavole della F6 con la
+# regola di next_opening (src/f3_window.jl): C(tau) = C_next della centrale, origine tau-1, anno tau, soluzione L4
+# (data/plan/f6/plan_capacity.csv, valori scritti a precisione piena) per i fattori Fisher di tau
+# (data/plan/f2/capacity_price_factors_by_origin.csv); la centrale non ha riattivazione, quindi K^A = C e K^F = 0.
+# E la stessa istanza usata nella F6 sia dalla catena sia dalla prova di scala (run_scale_f6! riusa l'istanza della catena).
+[instances.opening_capacity]
+source = "data/plan/f6/plan_capacity.csv"
+source_sha256 = "110160c419a01ba227492e5e26708b7da896188afe1532c182a4a4f3ca2d6ea4"   # uguale a receipts/F6/impronte_F6.csv
+column = "C_next"
+rule = "C_next(central, tau-1, anno tau) x fisher(tau); KA = C; KF = 0"
+
+# Valori certificati di PP2 per il confronto di lambda (data/plan/f6/levels.csv, run central.<tau>.L1).
+[instances.pp2_lambda]
+source = "data/plan/f6/levels.csv"
+source_sha256 = "3194bc1c39a27f5ea5cf5984104a8d81481176ce5c6742dcf05604b731f0fb61"
+2017 = 0.9011745201252067
+2018 = 0.8112318970552048
+
+# ------------------------------------------------------------------------------------------------------------
+# Unita (par. 4, {miliardi, milioni}): le due scale di S32-PP2. "milioni" e la prova di scala della F6 (unita originali,
+# righe V9 non normalizzate); "miliardi" e la scala con cui la catena centrale e stata certificata.
+[units.miliardi]
+money_divisor = 1000.0
+normalize_v9 = true
+pp2_reference = "central.<tau>.L1 della F6 (certificata)"
+
+[units.milioni]
+money_divisor = 1.0
+normalize_v9 = false
+pp2_reference = "scale.<tau>.L1 della F6 (OPTIMAL, non certificata)"
+
+# ------------------------------------------------------------------------------------------------------------
+# Risolutore e soglie: quelli di S32-PP2, invariati per ogni esecuzione salvo le opzioni che il rimedio dichiara.
+# HiGHS 1.15.1 (Manifest.toml); le opzioni non elencate restano ai valori predefiniti di quella versione.
+[solver]
+version = "HiGHS 1.15.1"
+time_limit_seconds = 60.0
+attempts = 1                          # un tentativo, nessun rilancio; errori e limiti di tempo consumano il budget
+[solver.highs_options]
+solver = "simplex"
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+[tolerances]                          # soglie di certificazione di S32-PP2, invariate
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+
+# Certificazione: certify_full (T1) sul modello come e scritto nelle unita dell'esecuzione, cioe prima di qualunque
+# trasformazione introdotta da un rimedio; la tavola persistente della T1 e l'elenco delle prime 10 righe e colonne
+# (T2, punto 1) si scrivono per ogni esecuzione, qualunque sia l'esito.
+[certification]
+table = "data/plan/t2/certificazioni.csv"
+ranking = "data/plan/t2/prime10.csv"
+top = 10
+
+# ------------------------------------------------------------------------------------------------------------
+# Rimedi (al piu tre, par. 4). Ognuno cambia una sola cosa rispetto all'esecuzione senza rimedi.
+
+[[remedy]]
+id = "R1"
+name = "equilibratura geometrica di righe e colonne"
+kind = "trasformazione_del_modello"
+motivazione = "Riduce l'escursione dei coefficienti fra righe e colonne prima del risolutore, senza cambiare le opzioni di HiGHS."
+highs_options = {}                    # opzioni di S32-PP2 invariate (compresa la scala interna predefinita di HiGHS)
+# Definizione:
+# - matrice: i coefficienti a_ij di tutte le righe del modello con funzione affine (non i limiti delle variabili, che sono
+#   righe di una sola variabile e seguono la colonna); l'obiettivo non entra nel calcolo dei fattori;
+# - fattori iniziali r_i = 1, c_j = 1; ogni passata: prima per ogni riga i con coefficienti non nulli
+#   r_i <- r_i / sqrt(max_j |r_i a_ij c_j| * min_j |r_i a_ij c_j|), poi per ogni colonna j con coefficienti non nulli
+#   c_j <- c_j / sqrt(max_i |r_i a_ij c_j| * min_i |r_i a_ij c_j|), con i massimi e minimi sui soli coefficienti non nulli;
+# - righe o colonne senza coefficienti non nulli: fattore 1;
+# - fattori finali arrotondati alla potenza di 2 piu vicina: f <- 2^round(log2 f);
+# - modello trasformato: riga i moltiplicata per r_i (coefficienti e termine noto); variabile x_j = c_j x~_j, quindi
+#   coefficienti a_ij c_j, coefficiente d'obiettivo c_j obj_j, limiti l_j / c_j e u_j / c_j;
+# - ritorno: x_j = c_j x~_j; duale di riga y_i = r_i y~_i; duale del limite della variabile j: y = y~ / c_j;
+# - certificazione: formule di certify_full sul modello non trasformato, con il punto primale e duale ritrasformato.
+passes = 10                           # numero fisso di passate: la media geometrica alternata converge in poche passate
+round_to_power_of_two = true          # cosi la trasformazione e il ritorno non aggiungono errori di arrotondamento
+
+[[remedy]]
+id = "R2"
+name = "opzioni di scala e di presolve di HiGHS"
+kind = "opzioni_HiGHS"
+motivazione = "Il presolve toglie righe e colonne singole, prima fonte di righe mal scalate, e la scala forzata non si salta come la predefinita."
+highs_options = { presolve = "on", simplex_scale_strategy = 3 }
+# simplex_scale_strategy in HiGHS 1.15.1: 0 nessuna, 1 a scelta, 2 equilibratura (predefinita, che HiGHS puo omettere se
+# giudica la matrice gia ben scalata), 3 equilibratura forzata, 4 valore massimo. Le altre opzioni restano quelle di PP2.
+# Certificazione sul modello come scritto, con la soluzione restituita da HiGHS dopo il postsolve.
+
+[[remedy]]
+id = "R3"
+name = "punto interno con crossover"
+kind = "opzioni_HiGHS"
+motivazione = "Il punto interno e meno sensibile della sequenza di basi del simplesso alla scala; il crossover restituisce una soluzione di base da certificare."
+highs_options = { solver = "ipx", run_crossover = "on", ipm_optimality_tolerance = 1e-8 }
+# ipx e il punto interno di HiGHS 1.15.1 con crossover ("ipm" lascia a HiGHS la scelta fra ipx e hipo, quindi non si usa);
+# ipm_optimality_tolerance al valore predefinito, dichiarato; presolve spento e le altre opzioni come in PP2.
+
+# ------------------------------------------------------------------------------------------------------------
+# Prova a scala estrema (par. 4): righe e colonne riscalate con fattori fissi fra 1e-3 e 1e3, come simulazione di unita
+# fisiche. Ogni gruppo S32 k (ordine di config/s32_classification.toml) riceve l'unita u_k = 10^e_k con
+# e_k = ((k - 1) mod 7) - 3, cioe -3, -2, ..., 3 ripetuti nell'ordine della classificazione: copre tutto l'intervallo e non
+# dipende dai dati. La quantita di un bene del gruppo k si misura in unita che valgono u_k (milioni o miliardi, secondo
+# l'esecuzione): colonna moltiplicata per u_k (x_denaro = u_k x_fisico) e righe di bilancio dello stesso bene divise per u_k.
+[extreme_scale]
+origin = 2018                          # l'ultima origine di PP2, la piu vicina all'uso in PP3
+units = ["miliardi", "milioni"]
+remedy = "rimedio_migliore"            # designato dal criterio sotto, prima della prima esecuzione di questo blocco
+# esponenti e_k: tavola [extreme_scale.exponents] alla fine di questa sezione
+# Fattori di colonna (x_modello = u x_fisico): x[t][i] u_i; q[t][p], c[t][p,k], m[t][p] u_p; M[t][(p,j)] u_p (bene p);
+# A, F, J, Cn (e Dm, R, KAn, KFn se presenti) [t][j] u_j (capacita misurata nel prodotto del settore j); lam, lamP, lamR,
+# smin 1. Fattori di riga: V1 (t,p) 1/u_p; V2 (t,i) 1/u_i; V3a, V3b, V5 (e V3r_*, V5F, V5C) (t,j) 1/u_j; V4 (t,p,j) 1/u_p;
+# V6 (j) 1/u_j; V8cap (t,p) 1/u_p; V9lo, V9hi (t,p,k) 1/u_p; V7, V8bal 1. I limiti seguono la colonna.
+# Il modello in unita fisiche e il modello "come scritto" di queste due esecuzioni: la certificazione con le soglie di
+# PP2 si fa su di esso; i residui si riportano anche riportati al modello in denaro della stessa unita. Il rimedio si
+# applica al modello in unita fisiche (per R1 l'equilibratura si calcola su di esso).
+
+[extreme_scale.exponents]
+AGR = -3
+MIN = -2
+UTL = -1
+BMR = 0
+CONR = 1
+MET = 2
+FAB = 3
+MAC = -3
+ELC = -2
+ELT = -1
+MOT = 0
+OTR = 1
+NMM = 2
+CHE = 3
+PLR = -3
+MANR = -2
+WHL = -1
+RET = 0
+TRN = 1
+INF = 2
+FIRR = 3
+HSG = -3
+ITS = -2
+ENG = -1
+PBSR = 0
+EHS = 1
+AER = 2
+AVM = 3
+EPM = -3
+IMM = -2
+OTHR = -1
+GOV = 0
+
+# Criterio per designare il rimedio migliore, applicato dal codice ai risultati del blocco dei rimedi, scritto nel registro
+# prima della prima esecuzione della scala estrema, senza scelte a mano. In ordine, fino al primo che distingue:
+# 1. rimedio accettato (criterio di accettazione sotto) prima di non accettato;
+# 2. numero maggiore di esecuzioni (origine x unita, 4 per rimedio) certificate con lambda entro la tolleranza;
+# 3. minore rapporto peggiore: massimo, sulle 4 esecuzioni e sui 4 residui (primale, duale, gap, complementarita), di
+#    residuo scalato / soglia; un'esecuzione senza un residuo (stato non OPTIMAL o punto mancante) vale +infinito;
+# 4. ordine R1, R2, R3.
+# Il blocco della scala estrema si esegue anche se nessun rimedio e accettato, con il rimedio designato da questo criterio.
+[best_remedy]
+order = ["accettato", "esecuzioni_superate", "rapporto_peggiore_minore", "ordine_R1_R2_R3"]
+
+# ------------------------------------------------------------------------------------------------------------
+# Esecuzioni (par. 4): 18, nell'ordine qui sotto, un tentativo ciascuna, 60 secondi. Identificativo T2.<blocco>.<origine>.<unita>.L1.
+[budget]
+total = 18
+diagnosis = 4
+remedies = 12
+extreme_scale = 2
+
+[[run]]
+id = "T2.D.2017.miliardi.L1"
+block = "diagnosi"
+origin = 2017
+units = "miliardi"
+remedy = "nessuno"
+[[run]]
+id = "T2.D.2017.milioni.L1"
+block = "diagnosi"
+origin = 2017
+units = "milioni"
+remedy = "nessuno"
+[[run]]
+id = "T2.D.2018.miliardi.L1"
+block = "diagnosi"
+origin = 2018
+units = "miliardi"
+remedy = "nessuno"
+[[run]]
+id = "T2.D.2018.milioni.L1"
+block = "diagnosi"
+origin = 2018
+units = "milioni"
+remedy = "nessuno"
+
+[[run]]
+id = "T2.R1.2017.miliardi.L1"
+block = "rimedi"
+origin = 2017
+units = "miliardi"
+remedy = "R1"
+[[run]]
+id = "T2.R1.2017.milioni.L1"
+block = "rimedi"
+origin = 2017
+units = "milioni"
+remedy = "R1"
+[[run]]
+id = "T2.R1.2018.miliardi.L1"
+block = "rimedi"
+origin = 2018
+units = "miliardi"
+remedy = "R1"
+[[run]]
+id = "T2.R1.2018.milioni.L1"
+block = "rimedi"
+origin = 2018
+units = "milioni"
+remedy = "R1"
+
+[[run]]
+id = "T2.R2.2017.miliardi.L1"
+block = "rimedi"
+origin = 2017
+units = "miliardi"
+remedy = "R2"
+[[run]]
+id = "T2.R2.2017.milioni.L1"
+block = "rimedi"
+origin = 2017
+units = "milioni"
+remedy = "R2"
+[[run]]
+id = "T2.R2.2018.miliardi.L1"
+block = "rimedi"
+origin = 2018
+units = "miliardi"
+remedy = "R2"
+[[run]]
+id = "T2.R2.2018.milioni.L1"
+block = "rimedi"
+origin = 2018
+units = "milioni"
+remedy = "R2"
+
+[[run]]
+id = "T2.R3.2017.miliardi.L1"
+block = "rimedi"
+origin = 2017
+units = "miliardi"
+remedy = "R3"
+[[run]]
+id = "T2.R3.2017.milioni.L1"
+block = "rimedi"
+origin = 2017
+units = "milioni"
+remedy = "R3"
+[[run]]
+id = "T2.R3.2018.miliardi.L1"
+block = "rimedi"
+origin = 2018
+units = "miliardi"
+remedy = "R3"
+[[run]]
+id = "T2.R3.2018.milioni.L1"
+block = "rimedi"
+origin = 2018
+units = "milioni"
+remedy = "R3"
+
+[[run]]
+id = "T2.E.2018.miliardi.L1"
+block = "scala_estrema"
+origin = 2018
+units = "miliardi"
+remedy = "rimedio_migliore"
+[[run]]
+id = "T2.E.2018.milioni.L1"
+block = "scala_estrema"
+origin = 2018
+units = "milioni"
+remedy = "rimedio_migliore"
+
+# ------------------------------------------------------------------------------------------------------------
+# Criteri di accettazione (par. 4).
+[acceptance]
+# Un'esecuzione e superata se e certificata con le soglie di PP2 (sezione tolerances) e |lambda - lambda_PP2| <= 1e-6 |lambda_PP2|.
+lambda_relative = 1e-6
+# Un rimedio e accettato se le sue 4 esecuzioni (2 origini x {miliardi, milioni}) sono superate: per ogni origine
+# entrambe le unita sono certificate e lambda coincide con il valore certificato di PP2 entro 1e-6 relativo.
+remedy_rule = "tutte_le_4_esecuzioni_superate"
+# La scala estrema e superata se le sue 2 esecuzioni sono superate (stesso criterio, origine 2018).
+extreme_rule = "entrambe_le_esecuzioni_superate"
+
+# Controllo della diagnosi, prima del blocco dei rimedi: le 4 esecuzioni senza rimedi devono riprodurre gli esiti della F6.
+# In miliardi: certificata e lambda entro 1e-6 relativo dal valore di PP2. In milioni: OPTIMAL e non certificata, come
+# scale.<tau>.L1 nella F6. Se un esito non si riproduce, l'istanza o il codice differiscono da PP2: la fase si ferma dopo
+# la diagnosi (4 esecuzioni consumate), si scrive la ricevuta e si chiede al committente.
+[acceptance.diagnosis_reproduction]
+miliardi = "certificata_e_lambda_entro_tolleranza"
+milioni = "OPTIMAL_e_non_certificata"
+on_failure = "fermare_dopo_la_diagnosi"
+
+# Che cosa ha fatto fallire la prova in PP2 (dalle esecuzioni in milioni senza rimedi): quali dei 4 criteri superano la
+# soglia, con le prime 10 righe per residuo primale e le prime 10 colonne per residuo duale, per famiglia.
+[diagnosis_report]
+criteria = ["primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled"]
+
+# Misura dell'indeterminazione, pubblicata senza soglia: per ogni esecuzione che termina con un punto primale, differenze
+# rispetto all'esecuzione T2.D.<tau>.miliardi.L1 della stessa origine (che riproduce la centrale certificata di PP2) del primo
+# anno del piano: J e F per settore con capacita, importazioni m per prodotto, in milioni di dollari ai prezzi dell'origine,
+# assolute e relative a max(1, |riferimento|); piu la differenza di lambda. Le esecuzioni non certificate sono marcate.
+[indeterminacy]
+reference = "T2.D.<tau>.miliardi.L1"
+year = 1
+quantities = ["J", "F", "m"]
+units = "milioni_di_dollari_ai_prezzi_dell_origine"
+threshold = "nessuna"
