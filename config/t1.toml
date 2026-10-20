@@ -1,0 +1,65 @@
+# Fase T1 del contratto S32-PP3-T (par. 3): certificazione completa e prove sull'economia giocattolo della F3 di S32-PP2.
+# Fissata prima di ogni risoluzione (20 ottobre 2026). Nessuna ottimizzazione su dati reali; al piu 20 sul giocattolo.
+# Soglie, risolutore e casi sono quelli della F3 di S32-PP2 (config/f3.toml, config/f3_toy.toml), invariati.
+
+[real_data]
+solve_authorized = false
+
+[toy_budget]
+max_solves = 20
+register = "receipts/T1/registro_risoluzioni_giocattolo_T1.csv"
+time_limit_seconds = 60.0
+
+[certification]
+table = "data/toy/t1/certificazioni.csv"
+
+# Risolutore e soglie di S32-PP2 (par. 8 del contratto S32-PP2), uguali a config/f3.toml.
+[solver]
+time_limit_seconds = 60.0
+[solver.highs_options]
+solver = "simplex"
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+[tolerances]
+epsilon_absolute = 1e-9
+epsilon_relative = 1e-7
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+lambda_classification = 1e-6
+active_relative = 1e-7
+sensitivity_nonzero = 1e-6
+small_row_million = 1.0
+farkas = 1e-7
+
+# Casi del giocattolo della F3 (stessi dati e soluzioni registrate in data/toy/f3/toy_levels.csv), tutti i livelli.
+# Atteso: con le soglie di S32-PP2 stesso stato, stessa decisione di certificazione e stesso obiettivo della F3 entro
+# 1e-9 x max(1, |z|); certify_full uguale a certify di S32-PP1 su ogni modello (stessi valori scalati e stessa decisione).
+[[run]]
+case = "T1_ferma"
+[[run]]
+case = "T2_dismissione"
+[[run]]
+case = "T5_margine_minimo"
+[[run]]
+case = "T7_riattivazione"
+[[run]]
+case = "T8_inammissibile"
+
+# Prova dello scrittore su un esito non certificato e non inammissibile: T5 a L1 con limite di iterazioni del simplesso 0.
+# Atteso: stato ITERATION_LIMIT, non certificato, riga scritta nella tavola. Non e un esito del giocattolo.
+[[writer_test]]
+id = "T5_L1_limite_iterazioni_0"
+case = "T5_margine_minimo"
+level = "L1"
+options = { simplex_iteration_limit = 0 }
+expected_status = "ITERATION_LIMIT"
+
+[budget]
+planned_solves = 17     # T1 4, T2 3, T5 4, T7 4, T8 1, prova dello scrittore 1
+objective_match_relative = 1e-9

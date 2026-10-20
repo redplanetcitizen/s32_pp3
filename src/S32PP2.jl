@@ -58,6 +58,9 @@ include("f4_screening.jl")
 include("f6_engine.jl")
 include("f5_prereg.jl")
 include("f5_receipt.jl")
+include("t1_certification.jl")
+include("t1_toy.jl")
+include("t1_receipt.jl")
 
 export build_f0, build_f1, build_f2, build_f3, build_f4
 
