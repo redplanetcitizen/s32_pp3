@@ -7,7 +7,7 @@ function write_receipt_t1(; repo::AbstractString = REPO_ROOT)
     outs = [(joinpath(relpath(tdir, repo), f), sha256_file(joinpath(tdir, f))) for f in sort(readdir(tdir))]
     reg = cfg["toy_budget"]["register"]
     code = ["src/t1_certification.jl", "src/t1_toy.jl", "src/t1_receipt.jl", "src/S32PP2.jl", "scripts/run_toy_t1.jl", "scripts/build_t1.jl",
-            "config/t1.toml", "test/runtests_t1.jl", "test/runtests.jl"]
+            "config/t1.toml", "test/runtests_t1.jl", "test/runtests.jl", "test/runtests_f5.jl"]
     inputs = ["contract/S32_PP3_T_Contratto.md", "config/origine_S32PP2.toml", "config/f3_toy.toml", "data/toy/f3/toy_levels.csv", reg]
     cert = read_csv_dicts(joinpath(repo, cfg["certification"]["table"]))
     cmp = read_csv_dicts(joinpath(tdir, "confronto_con_F3.csv")); wr = read_csv_dicts(joinpath(tdir, "prova_scrittore.csv"))
@@ -76,13 +76,20 @@ function write_receipt_t1(; repo::AbstractString = REPO_ROOT)
     p("| complementarità | $(round(mx("complementarity_scaled"); sigdigits = 3)) | $(round(mx("complementarity_original"); sigdigits = 3)) |")
     p("| gap relativo | $(round(mx("relative_gap"); sigdigits = 3)) | — |")
     p()
-    p("Ogni riga riporta anche la riga e la colonna del residuo massimo (per esempio `", ok[1]["run_id"], "`: riga `", ok[1]["primal_row_max"], "`, colonna `",
-      ok[1]["dual_column_max"], "`), le regole di scala (`", ok[1]["row_scale_rule"], "`) e le opzioni (`", ok[1]["solver_options"], "`).")
+    nz = [r for r in cert if r["primal_row_max"] != ""]
+    p("Ogni riga riporta la riga e la colonna del residuo massimo, le regole di scala (`", ok[1]["row_scale_rule"], "`) e le opzioni (`", ok[1]["solver_options"], "`). ",
+      "Il nome resta vuoto solo quando il residuo massimo è esattamente zero, cioè nessuna riga ha un residuo positivo: è il caso del residuo primale in tutte ",
+      "le $(length(ok)) esecuzioni certificate del giocattolo; la colonna del residuo duale massimo è indicata dove il residuo è positivo (per esempio `",
+      first(r for r in ok if r["dual_column_max"] != "")["run_id"], "`: colonna `", first(r for r in ok if r["dual_column_max"] != "")["dual_column_max"], "`). ",
+      "Negli esiti non certificati i nomi sono presenti: ", join(["`$(r["run_id"])` riga `$(r["primal_row_max"])`" for r in nz], ", "), ".")
+    p()
+    p("**Prove ereditate da S32-PP2**: la prova della F5 sull'impronta del codice citata dall'autorizzazione F6 ora si controlla sui file del commit d'origine ",
+      "9505ebf, perché in s32_pp3 il codice è esteso; le 2 prove della F3 registrate come fallite con l'approvazione della F3 restano fallite.")
     p()
     p("## 4. File")
     p()
     p("- Codice nuovo: `src/t1_certification.jl`, `src/t1_toy.jl`, `src/t1_receipt.jl`, `scripts/run_toy_t1.jl`, `scripts/build_t1.jl`, `config/t1.toml`, ",
-      "`test/runtests_t1.jl`; modificati: `src/S32PP2.jl` (inclusioni), `test/runtests.jl` (fase T1). Il resto del codice è quello di S32-PP2.")
+      "`test/runtests_t1.jl`; modificati: `src/S32PP2.jl` (inclusioni), `test/runtests.jl` (fase T1), `test/runtests_f5.jl` (impronta sul commit d'origine). Il resto del codice è quello di S32-PP2.")
     p("- Uscite: ", join(["`$(replace(f, "\\" => "/"))`" for (f, _) in outs], ", "), "; registro `$(reg)`.")
     p("- `receipts/T1/`: `manifest_T1.toml`, `impronte_T1.csv`, questa ricevuta.")
     p()

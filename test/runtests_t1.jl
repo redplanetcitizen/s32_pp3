@@ -14,7 +14,10 @@ t1(f) = read_csv_dicts(joinpath(ROOT, dirname(T1C["certification"]["table"]), f)
     @test all(r -> all(k -> haskey(r, k), S32PP2.CERT_HEADER), cert)
     for r in cert
         if r["certified"] == "true"
-            @test r["status"] == "OPTIMAL" && r["primal_row_max"] != "" && r["dual_residual_original"] != "" && r["solver_options"] != ""
+            @test r["status"] == "OPTIMAL" && r["dual_residual_original"] != "" && r["solver_options"] != ""
+            # Il nome della riga o della colonna e vuoto solo quando il residuo massimo e esattamente zero (nessuna riga ha residuo positivo).
+            @test (r["primal_row_max"] != "") == (parse(Float64, r["primal_residual_scaled"]) > 0)
+            @test r["dual_column_max"] != "" || r["dual_sign_row_max"] != "" || parse(Float64, r["dual_residual_scaled"]) == 0
             @test parse(Float64, r["primal_residual_scaled"]) <= 1e-7 && parse(Float64, r["dual_residual_scaled"]) <= 1e-7
         end
     end

@@ -35,7 +35,15 @@ f5(f) = read_csv_dicts(joinpath(OUT5, f))
     a = TOML.parsefile(joinpath(ROOT, "config", "f6_autorizzazione.toml"))
     @test a["approvata"] === false && a["budget"] == 206
     @test a["preregistration_manifest_sha256"] == sha256_file(joinpath(ROOT, "receipts", "F5", "manifest_F5.toml"))
-    @test a["code_fingerprint"] == S32PP2.code_fingerprint_f5(ROOT)
+    # In s32_pp3 (contratto S32-PP3-T) il codice estende quello di S32-PP2: l'impronta citata dall'autorizzazione della F6 si
+    # controlla sui file di codice del commit d'origine 9505ebf, con la stessa regola di code_files_f5.
+    orig = split(readchomp(`git -C $ROOT ls-tree -r --name-only 9505ebf`), '
+')
+    dirs = ("src", "src/pp1", "src/pp1_extracts", "src/vendor/s15", "scripts", "evaluator")
+    ofiles = sort([f for f in orig if f in ("Project.toml", "Manifest.toml") || (endswith(f, ".jl") && dirname(f) in dirs)])
+    ofp = bytes2hex(S32PP2.sha256(join(["$(f) $(bytes2hex(S32PP2.sha256(read(`git -C $ROOT show 9505ebf:$(f)`))))" for f in ofiles], "
+")))
+    @test a["code_fingerprint"] == ofp
     @test S32PP2.f6_authorization(ROOT) === nothing
     m = TOML.parsefile(joinpath(ROOT, "receipts", "F5", "manifest_F5.toml"))
     @test m["phase"] == "F5" && m["lp_solves"] == 0 && m["planned_runs"] == 206 && m["code_fingerprint"] == a["code_fingerprint"]
