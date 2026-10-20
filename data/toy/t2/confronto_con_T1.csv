@@ -1,0 +1,4 @@
+run_id,status,certified,same_certification_as_T1
+T5_margine_minimo_L1,OPTIMAL,true,true
+T8_inammissibile_L1,INFEASIBLE,false,true
+T5_L1_limite_iterazioni_0,ITERATION_LIMIT,false,true

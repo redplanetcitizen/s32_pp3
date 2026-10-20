@@ -1,0 +1,6 @@
+run_id,kind,rank,name,family,value_scaled,value_original,positive_count
+T8_inammissibile_L1,riga_primale,1,limite:lam,limite,4.1,4.1,2
+T8_inammissibile_L1,riga_primale,2,"limite:c1[1,1]",limite,4.1,4.1,2
+T8_inammissibile_L1,colonna_duale,1,lam,lam,1,1,2
+T8_inammissibile_L1,colonna_duale,2,M1_1_1,M,1.1102230246251565e-16,1.1102230246251565e-16,2
+T5_L1_limite_iterazioni_0,riga_primale,1,V3a|g,V3a,1,6,1
