@@ -8,8 +8,10 @@ riga_di_approvazione = "Preregistrazione T2 approvata: config/t2_preregistrazion
 data = "2026-10-20"
 preregistration_sha256 = "3deee42bdcbcb7305eb1597ed7838465d0a56030020df1735478c6291bac783c"
 preregistration_commit = "923b85d"
-code_commit = "0f33b3b02e5680c6b44a4380b36461fac902b1d9"
-code_fingerprint = "e4b9f5e78c81aa56dcf03bd613e75e8bb8ebc62cef513b0f00735a2b823a4266"   # code_fingerprint_f5 sui file di codice
+code_commit = "33161a46af0debda9fab889a4b6f4f7264c2ad03"
+code_fingerprint = "ee809a81244fdee3a044d64dab45a864c869e1d855be469be4df1a058dff03e4"   # code_fingerprint_f5 sui file di codice
+code_commit_precedente = "0f33b3b02e5680c6b44a4380b36461fac902b1d9"   # arresto al controllo d'identita
+code_fingerprint_precedente = "e4b9f5e78c81aa56dcf03bd613e75e8bb8ebc62cef513b0f00735a2b823a4266"
 
 [condizione_a]
 testo = "prima della prima ottimizzazione, controllo d'identità senza risolvere: per le istanze 2017 e 2018 in miliardi, termini noti e coefficienti delle righe V3a, V6, V8cap, V8bal e V9 devono coincidere con data/plan/f6/reports.csv (run central, L1) entro 1e-9 relativo; se non coincidono ti fermi e riporti le differenze, senza consumare esecuzioni"
@@ -20,9 +22,11 @@ testo = "prima della prima ottimizzazione, controllo d'identità senza risolvere
 #   (tavole plan_capacity, plan_consumption, plan_imports, plan_aggregates della F6) con l'attivita di reports.csv
 #   (central, L4), |a - b| <= 1e-9 max(1, |b|). Le righe sono le stesse a L1 e a L4.
 applicazione_termini_noti = "rhs contro reports.csv central L1, |a-b| <= 1e-9 |b|"
-applicazione_coefficienti = "attivita nella soluzione L4 di PP2 contro reports.csv central L4, |a-b| <= 1e-9 max(1,|b|)"
-applicazione_confermata = false
-esito = "non_superato"     # 402 termini noti coincidono; 23 righe V8cap su 402 fuori soglia nel controllo dei coefficienti
+applicazione_coefficienti = "attivita nella soluzione L4 certificata di PP2 contro reports.csv central L4, |a-b| <= 1e-9 sum_j |a_ij x_j|"
+applicazione_coefficienti_originale = "attivita nella soluzione L4 di PP2 contro reports.csv central L4, |a-b| <= 1e-9 max(1,|b|)"
+esito_originale = "non_superato"     # 402 termini noti coincidono; 23 righe V8cap su 402 fuori soglia (commit 0f33b3b, receipts/T2/arresto_controllo_identita.md)
+applicazione_confermata = true
+riga_di_conferma = "1. Confermo l'applicazione della condizione a) ai coefficienti tramite l'attività delle righe nella soluzione L4 certificata di PP2: la mia condizione presupponeva coefficienti in reports.csv, che non ci sono. 2. Criterio corretto per l'attività: |differenza| ≤ 1e-9 × Σ_j |a_ij · x_j| (somma dei valori assoluti dei termini della riga nella soluzione di PP2), non 1e-9 × max(1, |attività|). Su righe attive con attività 0 il criterio assoluto misura solo l'arrotondamento. Per i termini noti resta |a − b| ≤ 1e-9 |b|. [...] Approvato per l'esecuzione."
 
 [condizione_b]
 testo = "nella ricevuta dichiari che R2 cambia due opzioni insieme, quindi un suo esito non è attribuibile a una sola delle due."
