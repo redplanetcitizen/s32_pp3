@@ -141,5 +141,6 @@ include("runtests_f3.jl")
 include("runtests_f4.jl")
 include("runtests_f5.jl")
 include("runtests_t1.jl")
+include("runtests_t2.jl")
 
 end

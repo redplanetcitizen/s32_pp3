@@ -1,0 +1,67 @@
+# Fase T2 del contratto S32-PP3-T, punto 1: prova sul giocattolo dell'elenco delle prime 10 righe e colonne per residuo.
+# Fissata prima di ogni risoluzione (20 ottobre 2026). Nessuna ottimizzazione su dati reali; al piu 3 sul giocattolo,
+# cioe il budget residuo della T1 (20 - 17 risoluzioni registrate in receipts/T1/registro_risoluzioni_giocattolo_T1.csv).
+# Risolutore, soglie e casi sono quelli della T1, invariati; le tre esecuzioni ripetono tre esecuzioni della T1 con gli
+# stessi identificativi, cosi la certificazione si confronta con la riga della T1.
+
+[real_data]
+solve_authorized = false
+
+[toy_budget]
+max_solves = 3
+register = "receipts/T2/registro_risoluzioni_giocattolo_T2.csv"
+t1_register = "receipts/T1/registro_risoluzioni_giocattolo_T1.csv"
+t1_table = "data/toy/t1/certificazioni.csv"
+contract_max_with_t1 = 20
+time_limit_seconds = 60.0
+
+[certification]
+table = "data/toy/t2/certificazioni.csv"
+ranking = "data/toy/t2/prime10.csv"
+top = 10
+
+# Risolutore e soglie di S32-PP2 (par. 8 del contratto S32-PP2), uguali a config/f3.toml.
+[solver]
+time_limit_seconds = 60.0
+[solver.highs_options]
+solver = "simplex"
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+[tolerances]
+epsilon_absolute = 1e-9
+epsilon_relative = 1e-7
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+lambda_classification = 1e-6
+active_relative = 1e-7
+sensitivity_nonzero = 1e-6
+small_row_million = 1.0
+farkas = 1e-7
+
+# Tre esiti diversi: certificato (T5 a L1), inammissibile (T8 a L1), limite di iterazioni (T5 a L1, limite 0).
+[[run]]
+id = "T5_margine_minimo_L1"
+case = "T5_margine_minimo"
+level = "L1"
+options = {}
+
+[[run]]
+id = "T8_inammissibile_L1"
+case = "T8_inammissibile"
+level = "L1"
+options = {}
+
+[[run]]
+id = "T5_L1_limite_iterazioni_0"
+case = "T5_margine_minimo"
+level = "L1"
+options = { simplex_iteration_limit = 0 }
+
+[budget]
+planned_solves = 3
