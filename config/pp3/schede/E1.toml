@@ -1,0 +1,221 @@
+id = "E1"
+titolo = "Concordanza EIA-S32 del pilota (par. 7)"
+tipo = "concordanza"
+fonte = "data/pp3/f2/concordanza_E1_proposta.csv (F2, commit a8c5718)"
+fase = "F2"
+
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "AGR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "MIN"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "BMR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "CONR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "MET"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "FAB"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "MAC"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "ELC"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "ELT"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "MOT"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "OTR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "NMM"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "CHE"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "PLR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "MANR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "WHL"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "RET"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "TRN"
+eia_sector = "TRANSPORTATION"
+basis = "trasporti (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "INF"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "FIRR"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "HSG"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "ITS"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "ENG"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "PBSR"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "EHS"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "AER"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "AVM"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "EPM"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "IMM"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "OTHR"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, gruppo dei servizi (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "GOV"
+eia_sector = "COMMERCIAL"
+basis = "commerciale, GOV (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "ELE"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "gruppo_utilizzatore"
+item = "UTR"
+eia_sector = "INDUSTRIAL"
+basis = "industriale (par. 7)"
+[[voce]]
+kind = "domanda_finale"
+item = "F010 (consumo delle famiglie, c-cappello)"
+eia_sector = "RESIDENTIAL"
+basis = "residenziale (par. 7)"
+[[voce]]
+kind = "domanda_finale"
+item = "F06C (consumo pubblico)"
+eia_sector = "COMMERCIAL"
+basis = "proposta: come GOV, gruppo commerciale"
+[[voce]]
+kind = "domanda_finale"
+item = "F07C (consumo pubblico)"
+eia_sector = "COMMERCIAL"
+basis = "proposta: come GOV, gruppo commerciale"
+[[voce]]
+kind = "domanda_finale"
+item = "F10C (consumo pubblico)"
+eia_sector = "COMMERCIAL"
+basis = "proposta: come GOV, gruppo commerciale"
+[[voce]]
+kind = "domanda_finale"
+item = "F030"
+eia_sector = "TOTAL (p_bar)"
+basis = "par. 7: scorte, esportazioni e importazioni con p_bar"
+[[voce]]
+kind = "domanda_finale"
+item = "F040"
+eia_sector = "TOTAL (p_bar)"
+basis = "par. 7: scorte, esportazioni e importazioni con p_bar"
+[[voce]]
+kind = "domanda_finale"
+item = "F050"
+eia_sector = "TOTAL (p_bar)"
+basis = "par. 7: scorte, esportazioni e importazioni con p_bar"
+[[voce]]
+kind = "domanda_finale"
+item = "altre colonne di investimento (F02E, F02S, F02R, F02N, F06-F10 S, E, N)"
+eia_sector = "TOTAL (p_bar)"
+basis = "proposta: come la produzione, con p_bar"
+[[voce]]
+kind = "produzione"
+item = "produzione di ELE"
+eia_sector = "TOTAL (p_bar)"
+basis = "par. 7"
+
+[approvazione]
+approvata = true
+data = "2026-10-21"
+riga = "La scheda E1 è approvata come proposta nella ricevuta, comprese le due righe aggiunte: consumo pubblico (F06C, F07C, F10C) al prezzo commerciale, come GOV; altre colonne d'investimento convertite con p̄."

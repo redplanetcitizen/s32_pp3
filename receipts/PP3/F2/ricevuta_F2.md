@@ -1,6 +1,6 @@
 # Ricevuta della fase F2 — parametri per origine (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Costruita dal commit `771ce541027e`; pacchetti F0 e F1 verificati contro i loro manifest; input di S32-PP2 uguali al repository chiuso (`9505ebf`). Gli 11 settori J\* tengono i parametri della F2 di S32-PP2 (contratto, par. 3: «come PP2»), riusati e verificati; questa fase calcola quelli dei 21 gruppi di J°, il terminale esteso e il pilota.
+**Stato: approvata dal committente il 21/10/2026 (sezione 9); tag `s32-pp3-F2`.** Nessuna ottimizzazione. Costruita dal commit `771ce541027e`; pacchetti F0 e F1 verificati contro i loro manifest; input di S32-PP2 uguali al repository chiuso (`9505ebf`). Gli 11 settori J\* tengono i parametri della F2 di S32-PP2 (contratto, par. 3: «come PP2»), riusati e verificati; questa fase calcola quelli dei 21 gruppi di J°, il terminale esteso e il pilota.
 
 ## 1. Decisioni del committente (21/10/2026)
 
@@ -198,4 +198,14 @@ Una violazione di dominio apre la scheda P3 per quel parametro e non ferma la fa
 
 Per ogni file di parametri: regola, fonti con impronta e impronta del file in `receipts/PP3/F2/provenienza_F2.csv`; manifest `manifest_F2.toml`, impronte `impronte_F2.csv`. Parametri di J\* riusati dalla F2 di PP2: `kappa_d_pairs_by_origin.csv`, `investment_pi_by_origin.csv`, `maintenance_m_by_origin.csv`, `capacity_price_factors_by_origin.csv`, `import_caps_by_origin.csv`, `s32_vectors_by_origin.csv`, `matrices_by_origin.csv`.
 
-In attesa di approvazione del committente, compresa la scheda E1. Nessun tag; la F3 richiede una nuova riga di approvazione.
+
+## 9. Approvazione (21/10/2026)
+
+La ricevuta F2 (commit `a8c5718`, manifest `fa637d59…ce2a`) è approvata dal committente; testo alla lettera in `receipts/PP3/F2/approvazione_F2.toml`.
+
+- **Scheda E1** approvata come proposta, comprese le due righe aggiunte: «consumo pubblico (F06C, F07C, F10C) al prezzo commerciale, come GOV; altre colonne d'investimento convertite con p̄». Registrata in `config/pp3/schede/E1.toml`.
+- **Scostamento dichiarato** approvato: «l'uso delle colonne 2211xx della matrice import Detail 2017, lette dalla stessa tavola d'archivio fuori dal taglio della F0».
+
+Dati e manifest invariati.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F2`. La F3 richiede una nuova riga di approvazione.

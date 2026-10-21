@@ -1,0 +1,17 @@
+# Approvazione della fase F2 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F2"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_approvato = "a8c5718"
+manifest_sha256 = "fa637d59febf66e6a689624ab1261c263b76a6ccd525899b40744a360314ce2a"
+testo = """
+Approvazione della F2 di S32-PP3
+
+- La ricevuta F2 (commit a8c5718, manifest fa637d59…ce2a) è approvata. Crea il tag annotato s32-pp3-F2.
+- La scheda E1 è approvata come proposta nella ricevuta, comprese le due righe aggiunte: consumo pubblico (F06C, F07C, F10C) al prezzo commerciale, come GOV; altre colonne d'investimento convertite con p̄.
+- È approvato come scostamento dichiarato l'uso delle colonne 2211xx della matrice import Detail 2017, lette dalla stessa tavola d'archivio fuori dal taglio della F0.
+- Registra l'approvazione con questo testo alla lettera.
+
+Poi ti fermi: la F3 richiede una nuova riga di approvazione.
+"""
+riga_di_approvazione = "Approvo la ricevuta F2, la scheda E1 e lo scostamento dichiarato"
