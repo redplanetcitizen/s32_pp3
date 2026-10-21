@@ -1,0 +1,54 @@
+# Fase F2 del contratto S32-PP3 (par. 3, 4.1, 6, 7, 9; nota interpretativa n. 1, par. 3): parametri per origine.
+# Fissata il 21/10/2026 prima di ogni calcolo, dopo le tre letture decise dal committente (Fisher dei gruppi figli, orizzonte
+# di f^exo nel terminale, divisione di UTL nel pilota). Nessuna ottimizzazione; nessuna scelta guardando i valori.
+# Gli 11 settori J* tengono i parametri della F2 di S32-PP2 (contratto par. 3, "come PP2"), riusati e verificati.
+
+[meta]
+contratto = "S32-PP3"
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+fase = "F2"
+
+[paths]
+out = "data/pp3/f2"
+receipt = "receipts/PP3/F2"
+f0_manifest = "receipts/PP3/F0/manifest_F0.toml"
+f1_manifest = "receipts/PP3/F1/manifest_F1.toml"
+
+[years]
+origins = [2014, 2015, 2016, 2017, 2018]
+opening_year = 2014                 # capacita d'apertura di fine 2014 (dicembre), come in PP2 (L-03)
+g17_first = 1997                    # u_bar = massimo delle medie annue 1997-tau
+windows = [1, 2]                    # W = 2 e variante W = 1; terminale sull'anno tau + W + 1
+pilot_origins = [2017, 2018]
+
+[variants]
+names = ["prudente", "ampia"]       # u = 1; u = B50001 media annua / 100 (C2 e C3)
+utilization_series = "B50001"
+utl_series = "G2211A2"
+
+[groups]
+utl = "UTL"
+exogenous_investment = ["GOV", "HSG"]   # J = 0; pi non stimato; G_k = 0 nel terminale (investimento esogeno, nel f^exo)
+
+[domain]
+pi_sum_tolerance = 1e-9
+
+# Pilota (par. 7): divisione di UTL con la Detail 2017 (decisione del committente, punto 3).
+[pilot]
+detail_year = 2017
+summary_code = "22"
+ele_codes = ["221100"]
+utr_codes = ["221200", "221300"]
+ele_naics = ["2211"]
+utr_naics = ["2212", "2213"]
+eia_sectors = ["RESIDENTIAL", "COMMERCIAL", "INDUSTRIAL", "TRANSPORTATION", "TOTAL"]
+
+[pp2]
+repository = "../s32_pp2"
+commit = "9505ebf5203abb7bb99edc121351edf7df53fb65"
+files = ["data/plan/f2/s32_vectors_by_origin.csv", "data/plan/f2/matrices_by_origin.csv", "data/plan/f2/terminal_parts_by_origin.csv",
+         "data/plan/f2/kappa_d_pairs_by_origin.csv", "data/plan/f2/capacity_and_capital_by_origin.csv", "data/plan/f2/investment_pi_by_origin.csv",
+         "data/plan/f2/maintenance_m_by_origin.csv", "data/plan/f2/capacity_price_factors_by_origin.csv", "data/plan/f2/import_caps_by_origin.csv",
+         "data/plan/f2/labor_intensity_by_origin.csv", "data/plan/f0/go_price_index_summary.csv", "data/plan/f0/published_totals.csv",
+         "data/plan/f1/forecasts_R0.csv", "config/f2.toml", "config/s32_classification.toml"]
