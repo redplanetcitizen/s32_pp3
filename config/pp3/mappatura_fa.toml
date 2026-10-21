@@ -1,0 +1,46 @@
+# Righe delle tavole BEA Fixed Assets per gruppo S32 (verifica preliminare S32-PP3), fissate prima del calcolo dalle
+# denominazioni delle righe e dai codici Summary della classificazione S32 approvata in F0 di S32-PP2.
+# Tavole per industria (sezione 3): 3.1 stock netto a costo corrente, 3.2 indici di quantita a catena, 3.4 ammortamento,
+# 3.7 investimento; varianti E (attrezzature), S (strutture), I (prodotti della proprieta intellettuale, solo diagnostica).
+# Il rapporto di capacita usa solo il rapporto Kq(fine tau)/Kq(fine tau-1): gruppi figli di uno stesso codice (BMR e CONR dal 23;
+# AVM, EPM, IMM, OTHR dall'81) prendono la riga del padre. Gli 11 settori con capacita usano le righe della F2 di S32-PP2.
+
+[industria]
+AGR = [2]
+MIN = [5]
+UTL = [9]
+BMR = [13]
+CONR = [13]
+MET = [18]
+FAB = [19]
+MAC = [20]
+ELC = [21]
+ELT = [22]
+MOT = [23]
+OTR = [24]
+NMM = [17]
+CHE = [38]
+PLR = [39]
+MANR = [16, 25, 26, 30, 33, 34, 35, 36, 37]   # 321, 337, 339, 311FT, 313TT, 315AL, 322, 323, 324
+WHL = [40]
+RET = [43]
+TRN = [48]
+INF = [57]
+FIRR = [62, 75]          # 521CI, 523, 524, 525, 532RL; la riga 74 Real estate (ORE) include il capitale residenziale: scheda PP3-01
+ITS = [78]
+ENG = [79]
+PBSR = [77, 79, 80, 82, 83]
+EHS = [84, 85]
+AER = [91, 92, 94, 95]
+AVM = [96]
+EPM = [96]
+IMM = [96]
+OTHR = [96]
+
+# Gruppi con capitale fuori dalla sezione 3.
+[residenziale]           # HSG: tavole 5.1 e 5.2, riga 2 (residenziale privato: abitazioni occupate dai proprietari e in affitto)
+HSG = [2]
+
+[pubblico]               # GOV: tavole 7.1 e 7.2, righe 2 (attrezzature) e 3 (strutture); 18 (IPP) solo nella diagnostica E+S+N
+GOV_ES = [2, 3]
+GOV_N = [18]

@@ -1,0 +1,9 @@
+id = "L-PP3-F0-ORE"
+titolo = "Ore di BMR e CONR negli anni 1997-2006"
+tipo = "lacuna_nuova"
+evidenza = "La regola L11 della F2 di S32-PP2 divide le ore NAICS 23 fra BMR e CONR con la quota dei redditi da lavoro dipendente della Use Detail dell'ultimo benchmark non successivo all'anno. L'archivio contiene i benchmark Detail 2007, 2012 e 2017; per gli anni 1997-2006 nessun benchmark e disponibile."
+scelta_applicata = "Per il 1997-2006 BMR e CONR restano vuoti (stato non_separabile_senza_benchmark_Detail) e si registra il totale NAICS 23 nella chiave SPLIT_23. Nessun valore e stimato."
+da_decidere = "Tenere la lacuna (le origini 2014-2018 usano gli anni dal 2012 in poi) oppure archiviare i benchmark Detail 1997 e 2002."
+fase = "F0"
+[approvazione]
+approvata = false

@@ -1,0 +1,9 @@
+id = "L-PP3-F0-HSG"
+titolo = "Fixed Assets di HSG senza separazione fra E e S"
+tipo = "lacuna_nuova"
+evidenza = "Il capitale di HSG viene dalle tavole 5.1, 5.2, 5.4 e 5.7 (residenziale privato, riga 2), che non separano attrezzature e strutture e non contengono prodotti della proprieta intellettuale."
+scelta_applicata = "Si registra solo E+S. Le righe E e S di HSG restano vuote con stato non_separato_nella_fonte, N ed E+S+N con stato non_pertinente. Nessun valore e stimato."
+da_decidere = "Accettare il limite: il contratto usa E+S come aggregato di riferimento."
+fase = "F0"
+[approvazione]
+approvata = false

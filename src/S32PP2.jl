@@ -66,6 +66,8 @@ include("t2_toy.jl")
 include("t2_certify_point.jl")
 include("t2_engine.jl")
 include("t2_receipt.jl")
+include("pp3_f0.jl")
+include("pp3_f0_receipt.jl")
 
 export build_f0, build_f1, build_f2, build_f3, build_f4
 

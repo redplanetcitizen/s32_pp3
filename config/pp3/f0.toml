@@ -1,0 +1,78 @@
+# Fase F0 del contratto S32-PP3 (par. 9): pacchetto dati esteso, rinviato dalla fase T3 di S32-PP3-T. Nessuna ottimizzazione;
+# nessun parametro, regola di previsione o capacita si calcola in questa fase (sono F1 e F2). Dati pubblicati fino all'anno
+# d'origine, annata come la scheda L-02 di S32-PP2. Un dato mancante non diventa zero: apre una scheda (P2, E1 o L-nn).
+
+[meta]
+contratto = "S32-PP3"
+contract_file = "contract/S32_PP3_Contratto.md"
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+fase = "F0"
+data = "2026-10-21"
+
+[paths]
+archive_root = "C:/Users/franc/Documents/dati_economici"
+out = "data/pp3/f0"
+receipt = "receipts/PP3/F0"
+cards = "config/pp3/schede"
+
+[years]
+first = 1997
+last = 2018                   # ultima origine: nessun dato del 2019 o successivo entra nel pacchetto del piano
+origins = [2014, 2015, 2016, 2017, 2018]
+fisher_base = 2013            # base degli indici di quantita di gruppo, come la verifica preliminare (controllo 2013-2018)
+eia_first = 2010
+
+# Fixed Assets (BEA, release 2026-09-23): sezione 3 per industria (E, S, I = N), sezione 5 residenziale, sezione 7 pubblico.
+# Misure: 1 stock netto a costo corrente, 2 indice di quantita a catena, 4 ammortamento, 7 investimento (5.x e 7.x: 1, 2, 4/3, 7/5).
+[fixed_assets]
+release = "bea/2026-09-23"
+mapping = "config/pp3/mappatura_fa.toml"
+mapping_origin = "../s32_pp3_preliminari/config/mappatura_fa.toml"
+mapping_origin_commit = "71d43f6"
+mapping_sha256 = "07c3ee689d9e3c58da0157a139b453ce283c35c4fb2622dfcf95578872b9f9e9"
+preliminary_table = "../s32_pp3_preliminari/data/passo1/fixed_assets_per_gruppo.csv"
+industry = { stock = "FAAt301", quantity = "FAAt302", depreciation = "FAAt304", investment = "FAAt307" }
+residential = { stock = "FAAt501", quantity = "FAAt502", depreciation = "FAAt504", investment = "FAAt507" }
+government = { stock = "FAAt701", quantity = "FAAt702", depreciation = "FAAt703", investment = "FAAt705" }
+government_lines = { E = 2, S = 3, N = 18 }
+
+# G.17 (Federal Reserve, release 2026-09-18): capacita e utilizzo mensili; produzione = capacita x utilizzo / 100, come la F2.
+[g17]
+capacity = "fed_g17/2026-09-18/FRB-g17-industrial-capacity.txt"
+utilization = "fed_g17/2026-09-18/FRB-g17-capacity-utilization.txt"
+series = ["G2211A2", "B50001"]
+
+# Componenti di f^exo: le colonne esogene della F2 di PP2 (config/f2.toml, sezione exogenous). F06, F07, F10 sono le colonne
+# S, E, N dell'investimento pubblico; F06C, F07C, F10C sono consumo pubblico (componente di c, non di f^exo).
+[fexo]
+columns = ["F030", "F040", "F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N", "F02R", "F02N"]
+register = "data/plan/f2/f_exo_register_by_origin.csv"
+
+# Tavole Detail 2017 per la divisione di UTL (pilota, par. 7).
+[detail]
+year = 2017
+codes = ["221100", "221200", "221300"]
+
+[eia]
+release = "eia/2026-10-21"
+file = "HS861 2010-.xlsx"
+sheet = "Total Electric Industry"
+state = "US"
+sectors = ["RESIDENTIAL", "COMMERCIAL", "INDUSTRIAL", "TRANSPORTATION", "TOTAL"]
+
+[hours]
+pilot_naics = ["2211", "2212", "2213"]
+
+# Input di S32-PP2 riusati: stessi byte nel repository s32_pp2 al commit di chiusura e qui; le tavole sono anche confrontate
+# con la ricostruzione dalla fonte d'archivio.
+[pp2]
+repository = "../s32_pp2"
+commit = "9505ebf5203abb7bb99edc121351edf7df53fb65"
+files = ["data/plan/f0/use_s32.csv", "data/plan/f0/make_s32.csv", "data/plan/f0/import_s32.csv", "data/plan/f0/published_totals.csv",
+         "data/plan/f0/line_checks.csv", "data/plan/f2/f_exo_register_by_origin.csv", "data/plan/f2/labor_intensity_by_origin.csv",
+         "data/plan/f2/import_share_history.csv", "config/f0.toml", "config/f2.toml", "config/sources.toml", "config/s32_classification.toml",
+         "config/schede/P2_dati_mancanti.toml", "config/schede/L-02_release_dei_dati.toml"]
+
+[documents]
+dir = "../documenti_progetto"
+files = ["19_rapporto_S32_PP2.md", "21_proposta_PP3_verifica_preliminare.md", "22_contratto_tecnico_S32_PP3_T.md"]
