@@ -1,0 +1,17 @@
+id = "L-PP3-F1-DEFL"
+titolo = "Indice di prezzo di f^exo per SPLIT_23 e ITS"
+tipo = "lacuna_nuova"
+evidenza = "Per i prodotti SPLIT_23 (costruzioni) e ITS il ponte PCE non ha pesi in nessun anno 1997-2018: l'indice di prezzo di c-cappello (regola L08) non esiste, e i valori di f^exo di questi prodotti non si portano ai prezzi di tau."
+testo_del_committente = """
+Per i prodotti senza indice di prezzo di ĉ (SPLIT_23 e ITS) si usa l'indice di prezzo a catena della produzione lorda per industria della BEA: lo stesso archivio e la stessa annata da cui la F2 di PP2 ricava capacity_price_factors_by_origin.csv.
+- SPLIT_23: indice del codice Summary 23. La divisione fra BMR e CONR segue la regola della F2 di PP2, con lo stesso indice per i due gruppi.
+- ITS: indice dei codici Summary che compongono il gruppo, aggregato a S32 con il metodo di Fisher dei fattori di prezzo di PP2.
+- Tutti gli altri prodotti mantengono l'indice di ĉ, come scritto nel contratto.
+"""
+scelta_applicata = "Indice GDP by Industry, tavola 18 (data/plan/f0/go_price_index_summary.csv di S32-PP2): codice 23 per SPLIT_23, BMR e CONR; codice 5415 per ITS (unico codice del gruppo: il Fisher coincide con l'indice). Se l'indice manca in un anno 1997-2018 la fase si ferma."
+limite_dichiarato = "f^exo usa indici di consumo per alcuni prodotti e indici della produzione lorda per SPLIT_23 e ITS."
+fase = "F1"
+[approvazione]
+approvata = true
+data = "2026-10-21"
+riga = "Apri la scheda L-PP3-F1-DEFL con questo testo, già approvata. Limite dichiarato: f^exo usa indici di consumo per alcuni prodotti e indici della produzione lorda per SPLIT_23 e ITS."
