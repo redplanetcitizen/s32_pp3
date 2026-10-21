@@ -1,0 +1,17 @@
+# Decisione del committente sulla ripetizione della prova dell'esecutore della F6 sul giocattolo, riportata alla lettera (21/10/2026).
+data = "2026-10-21"
+prima_esecuzione = "consumata: 13-23 risoluzioni (stima 15), nessun esito utilizzabile; commit 987d310"
+scostamento_dichiarato = "le risoluzioni del giocattolo superano il tetto di 40 della F3 (9 + fino a 23 + fino a 31); solo giocattolo, nessun dato reale"
+testo = """
+Prova dell'esecutore della F6 sul giocattolo — ripetizione
+
+- La prima esecuzione si è interrotta per un difetto del codice di prova, con il registro temporaneo perso. Registrala come esecuzione consumata, con 13–23 risoluzioni (stima 15) e nessun esito utilizzabile.
+- Correggi solo il codice di prova in test/ e fai commit prima di eseguire. src/ e la preregistrazione restano invariati.
+- Il registro della prova, il contatore delle risoluzioni e gli esiti si scrivono in una cartella del repository (receipts/PP3/F5/prova_giocattolo/), non in una cartella temporanea, e si aggiornano dopo ogni risoluzione.
+- Riesegui la prova intera una sola volta, con gli stessi casi e le stesse soluzioni a mano già committate, con al massimo 31 risoluzioni.
+- Scostamento dichiarato: le risoluzioni del giocattolo superano il tetto di 40 della F3 (9 + fino a 23 + fino a 31). Riguardano solo il giocattolo e nessun dato reale.
+- Se si ferma di nuovo, per qualunque causa, non rieseguire: riporta e attendi.
+
+Consegna: ricevuta della prova come richiesto in precedenza. Poi ti fermi.
+"""
+riga_di_approvazione = "Approvo la ripetizione della prova dell’esecutore sul giocattolo"
