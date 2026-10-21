@@ -1,6 +1,6 @@
 # Ricevuta della fase F5 — preregistrazione e autorizzazione della F6 (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna risoluzione. Costruita dal commit `dc4d461495a5`.
+**Stato: approvata dal committente il 21/10/2026 (sezione «Approvazione»); tag `s32-pp3-F5`. L'autorizzazione della F6 resta `approvata = false`.** Nessuna risoluzione. Costruita dal commit `dc4d461495a5`.
 
 **Impronta della preregistrazione** (`config/pp3/f6_preregistrazione.toml`, sigillata): `64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7`.
 
@@ -145,7 +145,7 @@ All'avvio l'esecutore verifica, dopo l'autorizzazione, ogni impronta contro il r
 - `data/pp3/f5/`: `budget.csv`, `controlli.csv`, `esecuzioni_preregistrate.csv`, `impronte_preregistrate.csv`.
 - `receipts/PP3/F5/`: `manifest_F5.toml`, `impronte_F5.csv`, questa ricevuta.
 
-In attesa di approvazione del committente. Nessun tag; la F6 parte solo con l'autorizzazione approvata.
+Consegnata in attesa di approvazione; approvazione in fondo. La F6 parte solo con l'autorizzazione approvata.
 
 ## Nota sulle esecuzioni della build
 
@@ -156,3 +156,14 @@ La build della F5 è partita quattro volte; nessuna ha eseguito risoluzioni. Dop
 - `dc4d461`: build consegnata, impronta della preregistrazione `64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7`.
 
 Esito di `Pkg.test()` su questa build: superate tutte le prove tranne le 2 ereditate della F3 di S32-PP2 (`test/runtests_f3.jl`, righe 77 e 78); S32-PP3 F5 17 su 17.
+
+## Approvazione (21/10/2026)
+
+La ricevuta F5 (codice `dc4d461`, uscite `c6eeb1b`, preregistrazione `64f5757d…74c7`) è approvata dal committente; testo alla lettera in `receipts/PP3/F5/approvazione_F5.toml`.
+
+- **Approvate:** la lettura su C0 (4 risoluzioni per origine, 380 in totale, le 20 non usate non si riallocano); le cinque applicazioni dichiarate (campione dei duali, ottimi multipli, pilota, inversioni fra C2 e C3, valutatore); la modifica dichiarata del codice della F3 (guardiano e argomento `transform`).
+- **Regola di scelta dei settori** del campione dei duali e degli ottimi multipli (regola di PP2 applicata a J\* e J°): è già scritta nella preregistrazione sigillata, `config/pp3/f6_preregistrazione.toml`, righe 199–201 e 213–214; la preregistrazione non cambia.
+- `config/pp3/f6_autorizzazione.toml` resta `approvata = false`.
+- **Prova dell'esecutore della F6 sul giocattolo** (decisione del committente fuori dalle fasi scritte, scostamento dichiarato): al più 31 risoluzioni; ricevuta a parte in `receipts/PP3/F5_prova/`.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F5`. La F6 si autorizza con una riga separata.

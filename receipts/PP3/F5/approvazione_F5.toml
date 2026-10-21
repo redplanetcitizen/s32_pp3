@@ -1,0 +1,46 @@
+# Approvazione della fase F5 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F5"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_codice = "dc4d461"
+commit_uscite = "c6eeb1b"
+preregistrazione_sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+autorizzazione_F6 = "approvata = false (invariata)"
+
+# Regola di scelta dei settori del campione dei duali e degli ottimi multipli (regola di PP2 applicata a J* e J°): gia scritta
+# nella preregistrazione sigillata, config/pp3/f6_preregistrazione.toml, righe 199-201 (campione dei duali) e 213-214 (ottimi multipli).
+[regola_settori_nella_preregistrazione]
+campione_duali = "C_apertura: settore con |S| maggiore fra le righe di capacita del primo anno (V3a di J*; per J° la somma delle righe V3o e V5o del primo anno, forma canonica approvata in F3), aumentato; x_fix_ridotto: settore con |S| maggiore fra le righe V6 e V6o, ridotto; B_est aumentato. S sullo stesso livello; parita: codice in ordine alfabetico."
+ottimi_multipli = "minimo e massimo di J del primo anno nei 5 settori con J maggiore nella soluzione dell'ultimo livello della catena (settori con investimento endogeno: J* e i gruppi privati di J°); parita: codice in ordine alfabetico."
+
+[testo]
+messaggio = """
+Approvazione della F5 di S32-PP3 e prova dell'esecutore della F6 sul giocattolo
+
+1. F5
+   - La ricevuta F5 (codice dc4d461, uscite c6eeb1b, preregistrazione 64f5757d…74c7) è approvata. Crea il tag annotato s32-pp3-F5.
+   - Approvate:
+     - la lettura su C0: 4 risoluzioni per origine, 380 in totale, le 20 non usate non si riallocano;
+     - le cinque applicazioni dichiarate nella ricevuta (campione dei duali, ottimi multipli, pilota, inversioni fra C2 e C3, valutatore). Per il campione dei duali e gli ottimi multipli la regola di scelta dei settori è quella di PP2, applicata a J* e J°: deve essere scritta nella preregistrazione;
+     - la modifica dichiarata del codice della F3 (guardiano e argomento transform).
+   - f6_autorizzazione.toml resta approvata = false.
+
+2. Prova dell'esecutore della F6 sul giocattolo
+   È una decisione del committente fuori dalle fasi scritte: registrala come scostamento dichiarato. Serve a provare con risoluzioni il codice nuovo dell'esecutore prima della F6.
+   - Solo istanze del giocattolo, nessun dato reale. Il guardiano sui dati reali resta attivo.
+   - Al massimo 31 risoluzioni: il residuo del budget di 40 del giocattolo dopo le 9 della F3.
+   - Percorsi da coprire:
+     - una catena di almeno 2 origini con passaggio della capacità di J* e J° e fattori di Fisher;
+     - L3 a più round e L4 saltato;
+     - un modello rifiutato che conta come consumato;
+     - un'origine senza ottimo certificato, con le successive registrate come «non valutabili»;
+     - prova ponte e confronto fra unità in versione giocattolo;
+     - trasformazioni (a) e (b) del pilota;
+     - campione dei duali e ottimi multipli con gli ancoraggi del L3;
+     - scrittura di tavole, registro, archivio per esito e valutatore.
+   - Ogni risultato si confronta con le soluzioni a mano o con valori attesi scritti prima dell'esecuzione.
+   - Se emerge un difetto: correggi solo il codice, dichiara la correzione e risigilla la preregistrazione con le stesse esecuzioni, regole e misure. Cambia soltanto l'impronta del codice, e la nuova impronta va riportata per l'approvazione. Nessuna correzione tocca parametri, dati o configurazioni.
+
+Consegna: ricevuta della prova in italiano, con le risoluzioni usate, gli esiti e l'eventuale nuova impronta della preregistrazione. Poi ti fermi: la F6 si autorizza con una riga separata.
+"""
+riga_di_approvazione = "Approvo la ricevuta F5 e la prova dell’esecutore della F6 sul giocattolo"
