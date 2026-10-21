@@ -334,7 +334,7 @@ note = ["C0 e «PP2 con il nuovo risolutore», non «PP2 riprodotta»",
         "C2 e C3 sono «due scenari estremi di misura»; le inversioni fra C2 e C3, per origine o per settore, si registrano",
         "il pilota (b) e uno «scenario di valutazione a prezzi differenziati», non un cambio di unita; la differenza da (r) non ha una lettura causale"]
 terminology = ["quota non sostenuta (1 - lambda), unsupported_share", "scarto dal consumo previsto (c_hat - consumo pianificato), gap_from_forecast",
-               "il termine «razionamento» non si usa"]
+               "solo i due termini sopra, come prescrive il par. 0 del contratto"]
 f4_reading = "con l'insieme C1 i minimi prudenti di lambda_max della F4 (CONR) sono una stima pessimista (approvazione della F4)"
 
 [prohibition]
