@@ -42,12 +42,20 @@ function pp3_optimize!(model, run_id, cfg; kind::Symbol, register = nothing)
         rows = isfile(register) ? [Any[r["n"], r["run_id"], r["utc"], r["outcome"]] for r in read_csv_dicts(register)] : Vector{Any}[]
         length(rows) < cfg["toy_budget"]["max_solves"] || error("toy budget exhausted: approval required for $run_id")
         push!(rows, Any[length(rows) + 1, run_id, string(now(UTC)), "IN_CORSO"]); write_csv(register, ["n", "run_id", "utc", "outcome"], rows)
+    elseif kind == :f6
+        f6_begin_pp3!(register, run_id)          # F6 guard (src/pp3_f6.jl): authorization, planned id, one attempt, budget
     else
         cfg["real_data"]["solve_authorized"] === true || error("solve on real data refused: not authorized before the F6 ($run_id)")
     end
     set_time_limit_sec(model, cfg["solver"]["time_limit_seconds"])
     for (k, v) in cfg["solver"]["highs_options"]; set_attribute(model, k, v); end
-    sec = @elapsed optimize!(model)
+    sec = try
+        @elapsed optimize!(model)
+    catch e
+        kind == :f6 && f6_end_pp3!(register, run_id, "ERRORE: " * sprint(showerror, e), missing)
+        rethrow()
+    end
+    kind == :f6 && f6_end_pp3!(register, run_id, string(termination_status(model)), sec)
     if kind == :toy
         rows = [Any[r["n"], r["run_id"], r["utc"], r["outcome"]] for r in read_csv_dicts(register)]
         rows[end][4] = string(termination_status(model)); write_csv(register, ["n", "run_id", "utc", "outcome"], rows)
@@ -107,17 +115,19 @@ outcome_of(model) = termination_status(model) == OPTIMAL ? "ottimo" : terminatio
 One level: inventory against the limits, refusal or guarded solve, certification from a.x, archive. Returns a Dict with the
 outcome, the certification, the ranking, the model and its rows.
 """
-function pp3_level!(inst, o::PP3Options, level, anchors, l3, cfg, run_id, ctx)
+function pp3_level!(inst, o::PP3Options, level, anchors, l3, cfg, run_id, ctx; transform = nothing)
     model, cons, v = build_pp3(inst, level, o; anchors, l3)
+    transform === nothing || transform(model, cons, v)        # pilot cases (a) and (b) of the F6
     counts, bad = limits_inventory(model, cons, cfg["limits"])
     res = Dict{String,Any}("run_id" => run_id, "level" => level, "round" => l3.round, "counts" => counts)
     if !isempty(bad)
         ctx[:kind] == :toy && pp3_register_refusal!(ctx[:register], run_id)
+        ctx[:kind] == :f6 && (f6_begin_pp3!(ctx, run_id); f6_end_pp3!(ctx, run_id, "RIFIUTATO_LIMITI", missing))
         pp3_archive(joinpath(ctx[:archive], run_id * ".json"), run_id, "rifiutato"; inventory = bad, reason = "valori fuori dai limiti di HiGHS 1.15.1")
         res["outcome"] = "rifiutato"; res["ok"] = false; res["bad"] = bad
         return res
     end
-    res["seconds"] = pp3_optimize!(model, run_id, cfg; kind = ctx[:kind], register = get(ctx, :register, nothing))
+    res["seconds"] = pp3_optimize!(model, run_id, cfg; kind = ctx[:kind], register = ctx[:kind] == :f6 ? ctx : get(ctx, :register, nothing))
     cert, rk = certify_ax(model, cons, o.base.scale, cfg["tolerances"])
     out = outcome_of(model)
     fk = nothing
@@ -139,25 +149,25 @@ end
 Lexicographic sequence of one instance: L1, L2, then L3 (mode :pp2 one solve; mode :lex up to max_rounds rounds with the rows fixed
 by their duals), then L4 (in mode :lex only if free rows remain). A level runs only if the previous one ended certified.
 """
-function pp3_lex!(inst, o::PP3Options, cfg, base_id, ctx)
+function pp3_lex!(inst, o::PP3Options, cfg, base_id, ctx; transform = nothing)
     out = Dict{String,Any}("levels" => Dict{String,Any}[], "l3_rounds" => Dict{String,Any}[], "complete" => false)
     anchors = Dict{Symbol,Float64}()
     for lv in (:L1, :L2)
-        r = pp3_level!(inst, o, lv, anchors, L3State(), cfg, "$(base_id).$(lv)", ctx); push!(out["levels"], r)
+        r = pp3_level!(inst, o, lv, anchors, L3State(), cfg, "$(base_id).$(lv)", ctx; transform); push!(out["levels"], r)
         r["ok"] || return out
         anchors[lv] = r["z"]
     end
     if o.l3 == :pp2
-        r = pp3_level!(inst, o, :L3, anchors, L3State(), cfg, "$(base_id).L3", ctx); push!(out["levels"], r)
+        r = pp3_level!(inst, o, :L3, anchors, L3State(), cfg, "$(base_id).L3", ctx; transform); push!(out["levels"], r)
         r["ok"] || return out
         anchors[:L3] = r["z"]
-        r = pp3_level!(inst, o, :L4, anchors, L3State(), cfg, "$(base_id).L4", ctx); push!(out["levels"], r)
+        r = pp3_level!(inst, o, :L4, anchors, L3State(), cfg, "$(base_id).L4", ctx; transform); push!(out["levels"], r)
         out["complete"] = r["ok"]; return out
     end
     fixed = Dict{Tuple{String,String},Float64}(); sK = NaN; stop = ""
     for k in 1:o.max_rounds
         st = L3State(; fixed = copy(fixed), round = k)
-        r = pp3_level!(inst, o, :L3, anchors, st, cfg, "$(base_id).L3r$(k)", ctx); push!(out["levels"], r)
+        r = pp3_level!(inst, o, :L3, anchors, st, cfg, "$(base_id).L3r$(k)", ctx; transform); push!(out["levels"], r)
         r["ok"] || return out
         sK = r["z"]
         y = Dict{Tuple{String,String},Float64}()
@@ -183,7 +193,7 @@ function pp3_lex!(inst, o::PP3Options, cfg, base_id, ctx)
     if nfree == 0
         out["L4"] = "non_eseguito_nessuna_riga_libera"; out["complete"] = true
     else
-        r = pp3_level!(inst, o, :L4, anchors, st, cfg, "$(base_id).L4", ctx); push!(out["levels"], r); out["complete"] = r["ok"]
+        r = pp3_level!(inst, o, :L4, anchors, st, cfg, "$(base_id).L4", ctx; transform); push!(out["levels"], r); out["complete"] = r["ok"]
     end
     out["fixed"] = fixed
     return out

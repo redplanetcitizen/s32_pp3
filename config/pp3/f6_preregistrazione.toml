@@ -1,0 +1,341 @@
+# Preregistrazione della F6 del contratto S32-PP3 (par. 7, 8, 9; nota interpretativa n. 1), fissata nella F5 il 21/10/2026 prima di
+# qualsiasi risoluzione sui dati reali. Nessun parametro, tolleranza, misura o regola cambia dopo i risultati. L'esecutore della F6
+# (src/pp3_f6.jl) legge solo questo file. Le sezioni solver, limits, tolerances, lex, scale, units, origins, configuration, iexo e pilot
+# hanno la forma e i valori di config/pp3/f3.toml approvato (controllo della F5). La F5 aggiunge in fondo, sotto la riga di
+# sigillo, l'elenco completo delle esecuzioni [[run]] e le impronte [fingerprints]; la parte sopra il sigillo non cambia.
+
+[meta]
+contratto = "S32-PP3"
+fase = "F5"
+data = "2026-10-21"
+anni_applicati = [2015, 2016, 2017, 2018, 2019]
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+
+[paths]
+out = "data/pp3/f6"
+archive = "data/pp3/f6/archivio"
+receipt = "receipts/PP3/F6"
+register = "receipts/PP3/F6/registro_esecuzioni_F6.csv"
+authorization = "config/pp3/f6_autorizzazione.toml"
+
+[real_data]
+solve_authorized = false         # il guardiano della F3 resta chiuso; la F6 usa il proprio, aperto solo dall'autorizzazione approvata
+
+# Risolutore R3 (par. 8), un tentativo, nessun rilancio.
+[solver]
+time_limit_seconds = 60.0
+attempts = 1
+[solver.highs_options]
+solver = "ipx"
+run_crossover = "on"
+ipm_optimality_tolerance = 1e-8
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+# Limiti di HiGHS 1.15.1 (requisito 2): un modello con un valore fuori limite si rifiuta prima di risolvere e conta come consumato.
+[limits]
+small_matrix_value = 1e-9
+large_matrix_value = 1e15
+infinite_bound = 1e20            # sui termini noti il controllo e indicativo (decisione 4 della F3)
+infinite_cost = 1e20
+
+# Soglie di certificazione di PP2 (par. 8): residui scalati, gap e complementarita <= 1e-7.
+[tolerances]
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+farkas = 1e-7
+epsilon_absolute = 1e-9
+epsilon_relative = 1e-7
+
+[lex]
+max_rounds = 5
+dual_threshold = 1e-9
+
+[scale]
+money_divisor = 1000.0
+normalize_v9 = true
+
+[units.milioni]
+money_divisor = 1.0
+normalize_v9 = false
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+
+[[configuration]]
+id = "C0"
+W = 2
+fexo = "C0"
+j0 = "none"
+l3 = "pp2"
+pairs = "central"
+
+[[configuration]]
+id = "C1"
+W = 2
+fexo = "C1"
+j0 = "none"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2"
+W = 2
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C3"
+W = 2
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2_w1"
+W = 1
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C3_w1"
+W = 1
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2_dFhalf"
+W = 2
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "dF_half"
+
+[[configuration]]
+id = "C3_dFhalf"
+W = 2
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "dF_half"
+
+[iexo]
+GOV = { component = "investimento_pubblico", es_columns = ["F06S", "F06E", "F07S", "F07E", "F10S", "F10E"], all_columns = ["F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N"] }
+HSG = { component = "abitativo" }
+
+[pilot]
+origins = [2017, 2018]
+base = "C2"
+
+# ------------------------------------------------------------------------------------------------------------
+# Ordine (istruzione 2): prova ponte; catene per origine crescente, C0 prima di C1; poi confronto fra unita, pilota, campione dei
+# duali e ottimi multipli, dopo le catene che usano.
+[order]
+groups = ["prova_ponte", "C0", "C1", "C2", "C3", "C2_w1", "C3_w1", "C2_dFhalf", "C3_dFhalf", "confronto_unita", "pilota", "campione_duali",
+          "ottimi_multipli"]
+
+# Sequenza lessicografica (par. 5): L1, L2, L3 (C0: un solo L3 come PP2; dalle altre: al piu 5 round), L4 sulle righe libere. Un livello
+# si esegue solo se il precedente e certificato. I round del L3 e il L4 non eseguiti non consumano e non si riallocano.
+[sequence]
+levels_pp2 = ["L1", "L2", "L3", "L4"]
+levels_lex = ["L1", "L2", "L3r1", "L3r2", "L3r3", "L3r4", "L3r5", "L4"]
+l3_stop_reasons = ["nessuna_riga_libera", "dual_identification_failed", "cinque_round"]
+l4_without_free_rows = "non_eseguito_nessuna_riga_libera"
+
+# Catena (par. 6): l'origine tau+1 parte dalla capacita C del primo anno della soluzione dell'ultimo livello eseguito e certificato
+# dell'origine tau (L4, oppure l'ultimo round del L3 se il L4 non si esegue), J* e J°, convertita con i fattori di Fisher (F2 di PP2
+# per J*, F2 di PP3 per J°). Origine 2014: raccordo di dicembre 2014 per J*, capacita d'apertura 2014 della F2 per J°.
+[chain]
+solution_passed = "ultimo_livello_eseguito_e_certificato"
+conversion = "fattori_Fisher_F2"
+first_origin_capacity = "raccordo_dicembre_2014_J_star_e_apertura_2014_F2_J0"
+
+# Prova ponte (par. 7): C0 alle 5 origini con la capacita d'apertura della catena centrale di PP2 (tavole della F6 di PP2, regola di
+# t2_instance), L1 e L2. Superata se lambda e L2 coincidono con quelli della centrale di PP2 entro 1e-6 relativo. Si eseguono le 5
+# origini; se una non e superata (o non certificata), la F6 si ferma e le altre esecuzioni restano non eseguite. All'origine 2014 la
+# prova ponte e i primi due livelli di C0 sono lo stesso modello: si contano entrambi.
+[bridge]
+configuration = "C0"
+levels = ["L1", "L2"]
+reference = "data/plan/f6/levels.csv"
+reference_configuration = "central"
+relative_tolerance = 1e-6
+stop_on_failure = true
+
+# Confronto fra unita (par. 7): C2 e C3, origini 2017 e 2018, L1 in milioni (righe V9 non normalizzate) con la stessa capacita
+# d'apertura della catena in miliardi della stessa origine; lambda entro 1e-6 relativo. Un fallimento e un esito registrato.
+[unit_comparison]
+configurations = ["C2", "C3"]
+origins = [2017, 2018]
+level = "L1"
+units = "milioni"
+relative_tolerance = 1e-6
+
+# Pilota (par. 7): base C2, origini 2017 e 2018, 33 gruppi; capacita d'apertura della catena C2 all'origine, quella di UTL divisa fra
+# ELE e UTR con la produzione Detail. (r) L1-L4 con il L3 a round; (a) prezzo unico, solo L1, lambda entro 1e-6 relativo da (r);
+# (b) prezzi differenziati della scheda E1, L1-L4: scarto di chiusura del bilancio dell'elettricita in TWh nell'anno d'origine e
+# differenza del piano da (r), senza soglia. Senza la scheda E1 approvata il caso (b) non si esegue e non si rialloca.
+[pilot_runs]
+cases = ["r", "a", "b"]
+levels_a = ["L1"]
+relative_tolerance_a = 1e-6
+card_b = "E1"
+
+# Campione dei duali (par. 8), su C2: i 3 parametri e le 2 origini della F5 di PP2, livelli L1 e L2; una perturbazione unilaterale per
+# volta, theta = 1e-3, con x_hat terminale fisso, riferimenti di L3-L4 fissi e i livelli precedenti ancorati ai loro ottimi di base.
+# C_apertura: settore con |S| maggiore fra le righe di capacita del primo anno (V3a di J*; per J° la somma delle righe V3o e V5o del
+# primo anno, forma canonica approvata in F3), aumentato; x_fix_ridotto: settore con |S| maggiore fra le righe V6 e V6o, ridotto;
+# B_est aumentato. S sullo stesso livello; parita: codice in ordine alfabetico. Conforme se |dz - S theta| <= 1e-3 |S theta| +
+# 1e-7 max(1, |z|); altrimenti diagnostica non conclusa, senza rilancio.
+[duals_sample]
+configuration = "C2"
+origins = [2017, 2018]
+levels = ["L1", "L2"]
+parameters = ["C_apertura", "x_fix_ridotto", "B_est"]
+relative_step = 1e-3
+tie_break = "codice settoriale, ordine alfabetico"
+conformity_relative = 1e-3
+conformity_absolute = 1e-7
+
+# Ottimi multipli (par. 8), su C2, come la F5 di PP2: minimo e massimo di J del primo anno nei 5 settori con J maggiore nella
+# soluzione dell'ultimo livello della catena (settori con investimento endogeno: J* e i gruppi privati di J°), origini 2017 e 2018.
+# Ancoraggi: L1, L2, le righe fissate in tutti i round del L3 e, se eseguito, il L4 entro epsilon; se il L4 non si esegue (nessuna
+# riga libera), tutte le righe del L3 sono fissate e conservano il loro valore entro epsilon. Segnalato se l'ampiezza supera l'1% di J
+# (1 milione se J e sotto 1 milione).
+[multiple_optima]
+configuration = "C2"
+origins = [2017, 2018]
+sectors = 5
+tie_break = "codice settoriale, ordine alfabetico"
+flag_relative = 0.01
+flag_absolute_million = 1.0
+
+# Budget (par. 9; istruzione 1): al piu 400 risoluzioni, un tentativo ciascuna. Un modello rifiutato dal controllo dei limiti conta
+# come consumato; timeout ed errori consumano; le esecuzioni non eseguite non consumano e non si riallocano.
+[budget]
+total = 400
+prova_ponte = 10                 # 5 origini x L1, L2
+catene = 320                     # 8 configurazioni x 5 origini x fino a 8
+confronto_unita = 4              # 2 configurazioni x 2 origini x L1 in milioni
+pilota = 34                      # 2 origini x [(r) fino a 8 + (a) 1 + (b) fino a 8]
+campione_duali = 12              # 3 parametri x L1, L2 x 2 origini
+ottimi_multipli = 20             # 5 settori x minimo e massimo x 2 origini
+
+# Dipendenze (istruzione 2; regole d'arresto di PP2): ogni livello dipende dal precedente della stessa origine; L1 di un'origine dopo il
+# 2014 dall'ultimo livello eseguito dell'origine precedente della stessa catena. Se un'origine non da un ottimo certificato a ogni
+# livello eseguito, le origini successive della catena e le esecuzioni che ne dipendono sono "non_valutabile_per_dipendenza" e non
+# consumano. Confronto fra unita: dal L1 della catena della stessa configurazione e origine; pilota: dalla catena C2 completa
+# all'origine; campione dei duali: dal livello di base di C2 all'origine; ottimi multipli: dalla catena C2 completa all'origine.
+[dependencies]
+dependent_status = "non_valutabile_per_dipendenza"
+not_reached_status = "non_eseguita"
+blocked_status = "non_valutabile_scheda_non_approvata"
+reallocate = false
+restart_from_observed_capacity = false
+
+# Esiti (par. 8) dalla soluzione L1, tolleranza su lambda 1e-6. L'inammissibilita richiede un certificato di Farkas verificato; IPX non
+# lo restituisce (limite dichiarato approvato in F3): l'esito e allora "fallimento_numerico".
+[outcomes]
+classes = ["previsione_sostenuta", "sostegno_parziale", "sostegno_nullo", "inammissibile", "fallimento_numerico", "rifiutato",
+           "non_valutabile_per_dipendenza", "non_eseguita"]
+lambda_classification = 1e-6
+infeasible_requires_verified_farkas = true
+
+# Attribuzione (par. 8, decisione 6 della F3) sulla soluzione L1: S = y . d(termine noto)/d(theta) nella forma canonica di PP2; per J° la
+# capacita C_j somma le righe V3o e V5o del primo anno; attivo se scarto <= 1e-7 G, limitante se attivo e |S| > 1e-6; righe con G sotto
+# 1 milione a parte.
+[attribution]
+level = "L1"
+active_relative = 1e-7
+sensitivity_nonzero = 1e-6
+small_row_million = 1.0
+
+# Informativita del L3 (regola s0 di PP2, al primo round).
+[l3_informativeness]
+rule = "s0 = s* + sum_k y_k eps_k sulle righe keep_L1, keep_L2; non informativo se s0 <= max(1e-9, 1e-7 |s*|)"
+round = 1
+
+# Archivio per esito (requisito 3, nota n. 1 par. 4): rifiutato con l'inventario delle voci e la ragione; ottimo con il punto primale e
+# duale completo; inammissibile con il raggio di Farkas se restituito; altri esiti con quello che il risolutore restituisce; i campi
+# mancanti si segnano come tali.
+[archive_rules]
+by_outcome = ["rifiutato", "ottimo", "inammissibile", "altro"]
+
+# ------------------------------------------------------------------------------------------------------------
+# Tavole e misure del rapporto (istruzione 4): solo queste, con queste colonne; nessuna misura si aggiunge dopo i risultati. Unita:
+# milioni di dollari ai prezzi dell'origine, milioni di ore; valutatore a prezzi 2017.
+[tables]
+esiti = ["configuration", "origin", "outcome", "complete", "lambda", "unsupported_share", "L2_objective", "l3_rounds", "l3_stop", "L4"]
+certificazioni = ["group", "configuration", "origin", "run_id", "level", "round", "outcome", "status", "certified", "objective",
+                  "primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled", "primal_residual_original",
+                  "primal_row_max", "dual_column_max", "max_abs_ax_minus_solver_activity", "seconds", "rows", "columns", "nonzeros", "min_abs",
+                  "max_abs", "out_of_limits"]
+prime10 = ["run_id", "kind", "rank", "name", "family", "value_scaled", "value_original"]
+stato_esecuzioni = ["run_id", "group", "configuration", "origin", "level", "status", "detail"]
+consumo = ["configuration", "origin", "year", "s32", "c_households", "chat_households", "c_government", "chat_government",
+           "gap_from_forecast_households", "gap_from_forecast_government", "lambda", "unsupported_share"]
+settori = ["configuration", "origin", "year", "s32", "set", "x", "hours_million", "A", "F", "J", "I_exo", "C_next", "capacity_left_terminal",
+           "terminal_requirement"]
+aggregati = ["configuration", "origin", "year", "level", "lambda", "unsupported_share", "L2_objective", "hours_million", "H_million", "hours_over_H",
+             "investment_total", "imports_total", "B_est"]
+attribuzione = ["configuration", "origin", "level", "family", "label", "parameter", "S", "G", "slack", "shadow", "class"]
+round_L3 = ["configuration", "origin", "round", "s", "free_before", "fixed_now", "free_after", "ymax", "stop", "s_star_round1", "s0_round1",
+            "class_round1"]
+prova_ponte = ["origin", "lambda", "lambda_PP2", "lambda_relative_difference", "L2", "L2_PP2", "L2_relative_difference", "result"]
+confronto_unita = ["configuration", "origin", "lambda_billions", "lambda_millions", "relative_difference", "result"]
+pilota_esiti = ["origin", "case", "outcome", "complete", "lambda", "L2_objective", "l3_rounds", "l3_stop", "L4"]
+pilota_a = ["origin", "lambda_r", "lambda_a", "relative_difference", "result"]
+pilota_b = ["origin", "closing_gap_TWh", "lambda_r", "lambda_b", "lambda_difference"]
+pilota_b_piano = ["origin", "year", "s32", "x_r", "x_b", "x_difference", "c_r", "c_b", "c_difference", "J_r", "J_b", "J_difference", "x_ELE_TWh_b"]
+campione_duali = ["run_id", "origin", "level", "parameter", "sector", "S", "S_times_theta", "z_base", "z_perturbed", "dz", "result", "status"]
+ottimi_multipli = ["origin", "rank", "sector", "J_base", "J_min", "J_max", "width", "width_over_J", "flag", "statuses"]
+inversioni_C2_C3 = ["pair", "origin", "measure", "s32", "value_prudente", "value_ampia", "inversion"]
+valutatore_produzione = ["configuration", "origin", "year", "s32", "planned_2017_prices", "observed_2017_prices", "ratio", "difference"]
+valutatore_capacita_J0 = ["configuration", "variant", "origin", "year_end", "s32", "C_plan_prices_tau_plus_1", "C_reference_F2", "ratio", "difference"]
+valutatore_investimento = ["configuration", "origin", "year", "s32", "planned_2017_prices", "observed_2017_prices", "ratio", "difference"]
+valutatore_C0_PP2 = ["origin", "year", "s32", "quantity", "C0_PP3", "central_PP2", "difference"]
+
+# Inversioni fra C2 e C3 (nota n. 1, par. 7): per origine lambda, per gruppo il consumo pianificato del primo anno (famiglie + pubblico);
+# inversione se la variante ampia da meno della prudente oltre 1e-6 relativo. Coppie: (C2, C3), (C2_w1, C3_w1), (C2_dFhalf, C3_dFhalf).
+[inversions]
+pairs = [["C2", "C3"], ["C2_w1", "C3_w1"], ["C2_dFhalf", "C3_dFhalf"]]
+relative_tolerance = 1e-6
+
+# Valutatore (par. 8, nota n. 1 par. 6), descrittivo e separato dal piano: produzione del primo anno applicato contro osservata per i 32
+# gruppi a prezzi 2017; capacita di J° passata contro la capacita di riferimento della F2; investimento pianificato contro osservato a
+# prezzi 2017 (J* con le quote E/S della F2 di PP2, J° con le quote E/S osservate dell'anno d'origine dei Fixed Assets; GOV e HSG con
+# I^exo, esogeno); catena C0 contro la catena centrale di PP2 (capacita trasferita, investimento, importazioni). Prezzi della decisione
+# 2 della F3; produzione osservata 2019 dalla tavola Make (scostamento approvato in F3).
+[evaluator]
+observed_years = [2015, 2016, 2017, 2018, 2019]
+price_year = 2017
+configurations = ["C0", "C1", "C2", "C3", "C2_w1", "C3_w1", "C2_dFhalf", "C3_dFhalf"]
+
+# Letture preregistrate (par. 7) e formulazioni del rapporto (nota n. 1, par. 7).
+[readings]
+contract = ["C0 -> C1 misura insieme le due correzioni, che non si separano",
+            "C1 -> C2 e C1 -> C3 misurano la capacita in tutti i settori nei due estremi",
+            "C2 e C3 si presentano come intervallo, non come scelta"]
+note = ["C0 e «PP2 con il nuovo risolutore», non «PP2 riprodotta»",
+        "f^exo fermo e L3 sono «candidati a spiegare» il taglio del 2018-2019; C0 -> C1 ne misura solo l'effetto congiunto",
+        "C2 e C3 sono «due scenari estremi di misura»; le inversioni fra C2 e C3, per origine o per settore, si registrano",
+        "il pilota (b) e uno «scenario di valutazione a prezzi differenziati», non un cambio di unita; la differenza da (r) non ha una lettura causale"]
+terminology = ["quota non sostenuta (1 - lambda), unsupported_share", "scarto dal consumo previsto (c_hat - consumo pianificato), gap_from_forecast",
+               "il termine «razionamento» non si usa"]
+f4_reading = "con l'insieme C1 i minimi prudenti di lambda_max della F4 (CONR) sono una stima pessimista (approvazione della F4)"
+
+[prohibition]
+no_parameter_change_after_results = true
