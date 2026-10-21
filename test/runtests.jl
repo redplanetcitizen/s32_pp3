@@ -147,5 +147,6 @@ include("runtests_pp3_f0.jl")
 include("runtests_pp3_f1.jl")
 include("runtests_pp3_f2.jl")
 include("runtests_pp3_f3.jl")
+include("runtests_pp3_f4.jl")
 
 end

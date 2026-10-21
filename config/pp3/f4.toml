@@ -1,0 +1,65 @@
+# Fase F4 del contratto S32-PP3 (par. 9): verifica preliminare senza ottimizzazioni. Solo aritmetica, descrittiva: l'esito non
+# ferma le fasi successive e non cambia nessun parametro; un errore di calcolo la ferma. Fissata il 21/10/2026 prima di ogni calcolo.
+
+[meta]
+contratto = "S32-PP3"
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+fase = "F4"
+preliminari_commit = "71d43f616dea3d965126f29f0d1f7ac66e06a6e2"
+pp2_commit = "9505ebf5203abb7bb99edc121351edf7df53fb65"
+
+[paths]
+out = "data/pp3/f4"
+receipt = "receipts/PP3/F4"
+preliminari = "../s32_pp3_preliminari"      # sola lettura; il passo 0 lo esegue in una copia temporanea del commit
+pp2 = "../s32_pp2"                          # sola lettura
+preliminari_script = "scripts/passo2_3_capacita_lambda.jl"
+preliminari_table = "data/passo2_3/capacita_e_lambda_max.csv"
+preliminari_minima = "data/passo2_3/minimi_lambda_max.csv"
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+first = 2014                                # J°: capacita d'apertura 2014 della F2; dal 2015 la capacita di riferimento della F2
+
+[reproduction]
+tolerance = 1e-3                            # passo 0, scarto assoluto su lambda_max
+combinations = ["i_prudente", "i_ampia"]
+
+# Valori di controllo del committente (minimo su tutti i gruppi).
+[[reproduction.control]]
+year = 2015
+combination = "i_prudente"
+value = 0.968
+group = "AVM"
+
+[[reproduction.control]]
+year = 2015
+combination = "i_ampia"
+value = 1.106
+group = "PLR"
+
+[[reproduction.control]]
+year = 2019
+combination = "i_prudente"
+value = 0.925
+group = "AGR"
+
+[[reproduction.control]]
+year = 2019
+combination = "i_ampia"
+value = 1.003
+group = "PLR"
+
+[recalculation]
+fexo_set = "C1"                             # F1, orizzonte 1; comprende l'investimento previsto dei gruppi di J°
+horizon = 1
+variants = ["prudente", "ampia"]
+jstar_capacities = ["raccordo", "catena"]   # raccordo osservato della F2 di PP2 (scheda PP3-06); catena centrale di PP2
+port_tolerance = 1e-9                       # il calcolo portato con gli input di PP2 deve dare a e b della verifica preliminare
+
+# Confronto con la verifica preliminare: effetto di ogni input sostituito da solo (capacita, u_bar, f^exo) sul minimo di lambda_max;
+# l'input che spiega la differenza e quello con l'effetto assoluto maggiore; il resto e l'interazione. Regola fissata prima del calcolo.
+[comparison]
+inputs = ["capacita", "u_bar", "f_exo"]
+zero = 1e-12

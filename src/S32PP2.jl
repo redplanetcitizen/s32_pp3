@@ -81,6 +81,8 @@ include("pp3_pilot.jl")
 include("pp3_f3.jl")
 include("pp3_f3_build.jl")
 include("pp3_f3_receipt.jl")
+include("pp3_f4.jl")
+include("pp3_f4_receipt.jl")
 
 export build_f0, build_f1, build_f2, build_f3, build_f4
 
