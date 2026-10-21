@@ -6,4 +6,6 @@ scelta_applicata = "Si registra solo E+S. Le righe E e S di HSG restano vuote co
 da_decidere = "Accettare il limite: il contratto usa E+S come aggregato di riferimento."
 fase = "F0"
 [approvazione]
-approvata = false
+approvata = true
+data = "2026-10-21"
+riga = "L-PP3-F0-HSG: per HSG si usa solo E+S, che è l'aggregato di riferimento del contratto."

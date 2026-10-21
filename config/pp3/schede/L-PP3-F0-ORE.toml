@@ -6,4 +6,6 @@ scelta_applicata = "Per il 1997-2006 BMR e CONR restano vuoti (stato non_separab
 da_decidere = "Tenere la lacuna (le origini 2014-2018 usano gli anni dal 2012 in poi) oppure archiviare i benchmark Detail 1997 e 2002."
 fase = "F0"
 [approvazione]
-approvata = false
+approvata = true
+data = "2026-10-21"
+riga = "L-PP3-F0-ORE: per il 1997–2006 BMR e CONR restano nel totale NAICS 23 (SPLIT_23). Nessuna regola di PP3 usa le ore prima delle origini 2014–2018; se una fase successiva ne avesse bisogno, si apre una scheda."

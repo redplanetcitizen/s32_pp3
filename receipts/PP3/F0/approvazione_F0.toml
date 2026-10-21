@@ -1,0 +1,15 @@
+# Approvazione della fase F0 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F0"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_approvato = "508775b"
+manifest_sha256 = "6e39923b05f4d261e538eac37d13b7c44202ff4ab8ecd95091bb271ee19ab54e"
+testo = """
+1. F0
+   - La ricevuta F0 (commit 508775b) è approvata. Crea il tag annotato s32-pp3-F0.
+   - Schede approvate:
+     - L-PP3-F0-HSG: per HSG si usa solo E+S, che è l'aggregato di riferimento del contratto.
+     - L-PP3-F0-ORE: per il 1997–2006 BMR e CONR restano nel totale NAICS 23 (SPLIT_23). Nessuna regola di PP3 usa le ore prima delle origini 2014–2018; se una fase successiva ne avesse bisogno, si apre una scheda.
+   - Aggiungi alla ricevuta, prima del tag, quali sono le 2 prove della F3 che risultano fallite: nome, file e dove sono state registrate come fallite.
+Approvato per l'esecuzione
+"""

@@ -1,6 +1,6 @@
 # Ricevuta della fase F0 — pacchetto dati esteso (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Nessun parametro, regola di previsione o capacità calcolati: sono della F1 e della F2.
+**Stato: approvata dal committente il 21/10/2026 (sezione 6); tag `s32-pp3-F0`.** Nessuna ottimizzazione. Nessun parametro, regola di previsione o capacità calcolati: sono della F1 e della F2.
 
 - Contratto `contract/S32_PP3_Contratto.md`, SHA-256 `1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6`, registrato nel commit `90504d5`.
 - Pacchetto costruito dal commit `b94e37160f14`. `s32_pp2` (`9505ebf`) e `s32_pp3_preliminari` (`71d43f6`) letti in sola lettura e controllati puliti a ogni lettura.
@@ -61,7 +61,7 @@ Il controllo su f^exo confronta, per origine e colonna, i gruppi senza suddivisi
 | L-PP3-F0-HSG | Fixed Assets HSG | le tavole 5.x danno il capitale residenziale senza separare E e S; N non pertinente: si registra solo E+S | da approvare |
 | L-PP3-F0-ORE | ore di BMR e CONR 1997-2006 | la regola L11 richiede la Use Detail dell'ultimo benchmark <= anno; i benchmark 1997 e 2002 non sono nell'archivio: si registra il totale NAICS 23 | da approvare |
 
-Le schede nuove sono descritte in `config/pp3/schede/`; nessuna è approvata. Nessun dato mancante è stato convertito in zero.
+Le schede nuove sono descritte in `config/pp3/schede/`; alla consegna nessuna era approvata (approvazioni nella sezione 6). Nessun dato mancante è stato convertito in zero.
 
 ## 4. Input di S32-PP2 e documenti
 
@@ -79,4 +79,24 @@ Input riusati, stessi byte del repository `s32_pp2` al commit `9505ebf`: `data/p
 - `receipts/PP3/F0/`: `manifest_F0.toml` (fonte, annata, unità e impronta di ogni file), `impronte_F0.csv`, questa ricevuta.
 - Codice: `src/pp3_f0.jl`, `src/pp3_f0_receipt.jl`, `scripts/build_pp3_f0.jl`, `config/pp3/f0.toml`, `config/pp3/mappatura_fa.toml`, `test/runtests_pp3_f0.jl`.
 
-In attesa di approvazione del committente. Nessun tag; la F1 richiede una nuova riga di approvazione.
+
+## 6. Aggiunte dopo l'approvazione (21/10/2026)
+
+La ricevuta F0 (commit `508775b`) è approvata dal committente. Le schede sono approvate così, alla lettera, e registrate in `config/pp3/schede/`:
+
+- «L-PP3-F0-HSG: per HSG si usa solo E+S, che è l'aggregato di riferimento del contratto.»
+- «L-PP3-F0-ORE: per il 1997–2006 BMR e CONR restano nel totale NAICS 23 (SPLIT_23). Nessuna regola di PP3 usa le ore prima delle origini 2014–2018; se una fase successiva ne avesse bisogno, si apre una scheda.»
+
+**Le 2 prove fallite della suite**, ereditate dalla F3 di S32-PP2:
+
+| Prova | Testset | Dove |
+|---|---|---|
+| `all(r -> r["matches_hand"] == "true", (r for r in lv if r["hand"] != ""))`: i livelli del giocattolo coincidono con le soluzioni a mano entro 10⁻⁶ | «Giocattolo: risultati registrati contro le soluzioni a mano», dentro «S32-PP2 F3» | `test/runtests_f3.jl`, riga 77 |
+| `all(r -> r["matches_hand"] == "true", toy3("toy_plans.csv"))`: i piani del giocattolo coincidono con le soluzioni a mano entro 10⁻⁶ | come sopra | `test/runtests_f3.jl`, riga 78 |
+
+**Dove sono registrate come fallite:**
+- `receipts/F3/ricevuta_F3.md`, sezione «Scostamenti dalle soluzioni a mano»: livelli 29 su 30 e piani 48 su 57 coincidono. Scarti fino a 1,1·10⁻⁵ in T1, T4 e T6, causati dal rilassamento lessicografico ε del par. 5 e dalla sua propagazione lungo la catena; nessun difetto del codice.
+- `receipts/F3/approvazione_F3.toml`: «Le prove che applicano il criterio preregistrato di 10⁻⁶ restano invariate e registrate come fallite» ed esito «192 superate, 2 non superate».
+- `receipts/F4/approvazione_F4.toml`: «Le 2 prove F3 restano fallite e devono comparire come fallite (non broken, non skip)». La prova aggiuntiva con ε, approvata con la chiusura della F3, è superata 89 su 89.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F0`. La F1 richiede una nuova riga di approvazione.
