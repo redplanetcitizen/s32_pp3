@@ -1,0 +1,11 @@
+ERROR: LoadError: MethodError: pilot_instance(::ToyRepo, ::ToyArchive, ::@NamedTuple{groups::Vector{String}, capacity_active::Dict{String, Bool}}, ::Nothing, ::Nothing, ::S32PP2.PP3Instance, ::Int64, ::ToyD, ::Nothing) is ambiguous.
+
+Candidates:
+  pilot_instance(repo::ToyRepo, a, cls, d2s, f2cfg, inst2, tau, D, pilot)
+  pilot_instance(repo, a, cls, d2s, f2cfg, inst2::S32PP2.PP3Instance, tau, D, pilot)
+
+Possible fix, define
+  pilot_instance(::ToyRepo, ::Any, ::Any, ::Any, ::Any, ::S32PP2.PP3Instance, ::Any, ::Any, ::Any)
+
+Stacktrace:
+in expression starting at C:\Users\franc\Documents\ChatGPT\sviluppo di un algoritmo di pianificazione\motore_piano\s32_pp3\test\prova_f6_giocattolo.jl:324
