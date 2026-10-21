@@ -1,0 +1,14 @@
+# Autorizzazione della F6 del contratto S32-PP3 (istruzione 6 della F5). Bozza: approvata = false.
+approvata = false
+budget = 400
+code_commit = "dc4d461495a5e2ce38fc1f3c5211e66a716b1b01"
+committente = ""
+contratto = "S32-PP3"
+data = ""
+fase = "F6"
+limite_secondi = 60.0
+massimo_preregistrato = 380
+nota = "Bozza scritta dalla F5. approvata = true si imposta solo su riga del committente che approva la F5; senza, la F6 si rifiuta di partire."
+preregistration_sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+stato = "bozza"
+tentativi_per_esecuzione = 1

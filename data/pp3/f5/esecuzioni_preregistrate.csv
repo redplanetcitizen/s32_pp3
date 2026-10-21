@@ -1,0 +1,381 @@
+run_id,group,configuration,origin,level,round,units,max_solves,depends_on,what
+ponte.2014.L1,prova_ponte,C0,2014,L1,0,miliardi,1,,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2014.L2,prova_ponte,C0,2014,L2,0,miliardi,1,ponte.2014.L1,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2015.L1,prova_ponte,C0,2015,L1,0,miliardi,1,,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2015.L2,prova_ponte,C0,2015,L2,0,miliardi,1,ponte.2015.L1,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2016.L1,prova_ponte,C0,2016,L1,0,miliardi,1,,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2016.L2,prova_ponte,C0,2016,L2,0,miliardi,1,ponte.2016.L1,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2017.L1,prova_ponte,C0,2017,L1,0,miliardi,1,,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2017.L2,prova_ponte,C0,2017,L2,0,miliardi,1,ponte.2017.L1,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2018.L1,prova_ponte,C0,2018,L1,0,miliardi,1,,C0 con la capacita d'apertura della catena centrale di PP2
+ponte.2018.L2,prova_ponte,C0,2018,L2,0,miliardi,1,ponte.2018.L1,C0 con la capacita d'apertura della catena centrale di PP2
+C0.2014.L1,catene,C0,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C0.2014.L2,catene,C0,2014,L2,0,miliardi,1,C0.2014.L1,livello della catena
+C0.2014.L3,catene,C0,2014,L3,0,miliardi,1,C0.2014.L2,livello della catena
+C0.2014.L4,catene,C0,2014,L4,0,miliardi,1,C0.2014.L3,livello della catena
+C0.2015.L1,catene,C0,2015,L1,0,miliardi,1,C0.2014.ultimo_livello,livello della catena
+C0.2015.L2,catene,C0,2015,L2,0,miliardi,1,C0.2015.L1,livello della catena
+C0.2015.L3,catene,C0,2015,L3,0,miliardi,1,C0.2015.L2,livello della catena
+C0.2015.L4,catene,C0,2015,L4,0,miliardi,1,C0.2015.L3,livello della catena
+C0.2016.L1,catene,C0,2016,L1,0,miliardi,1,C0.2015.ultimo_livello,livello della catena
+C0.2016.L2,catene,C0,2016,L2,0,miliardi,1,C0.2016.L1,livello della catena
+C0.2016.L3,catene,C0,2016,L3,0,miliardi,1,C0.2016.L2,livello della catena
+C0.2016.L4,catene,C0,2016,L4,0,miliardi,1,C0.2016.L3,livello della catena
+C0.2017.L1,catene,C0,2017,L1,0,miliardi,1,C0.2016.ultimo_livello,livello della catena
+C0.2017.L2,catene,C0,2017,L2,0,miliardi,1,C0.2017.L1,livello della catena
+C0.2017.L3,catene,C0,2017,L3,0,miliardi,1,C0.2017.L2,livello della catena
+C0.2017.L4,catene,C0,2017,L4,0,miliardi,1,C0.2017.L3,livello della catena
+C0.2018.L1,catene,C0,2018,L1,0,miliardi,1,C0.2017.ultimo_livello,livello della catena
+C0.2018.L2,catene,C0,2018,L2,0,miliardi,1,C0.2018.L1,livello della catena
+C0.2018.L3,catene,C0,2018,L3,0,miliardi,1,C0.2018.L2,livello della catena
+C0.2018.L4,catene,C0,2018,L4,0,miliardi,1,C0.2018.L3,livello della catena
+C1.2014.L1,catene,C1,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C1.2014.L2,catene,C1,2014,L2,0,miliardi,1,C1.2014.L1,livello della catena
+C1.2014.L3r1,catene,C1,2014,L3,1,miliardi,1,C1.2014.L2,livello della catena
+C1.2014.L3r2,catene,C1,2014,L3,2,miliardi,1,C1.2014.L3r1,livello della catena
+C1.2014.L3r3,catene,C1,2014,L3,3,miliardi,1,C1.2014.L3r2,livello della catena
+C1.2014.L3r4,catene,C1,2014,L3,4,miliardi,1,C1.2014.L3r3,livello della catena
+C1.2014.L3r5,catene,C1,2014,L3,5,miliardi,1,C1.2014.L3r4,livello della catena
+C1.2014.L4,catene,C1,2014,L4,0,miliardi,1,C1.2014.L3_ultimo_round,livello della catena
+C1.2015.L1,catene,C1,2015,L1,0,miliardi,1,C1.2014.ultimo_livello,livello della catena
+C1.2015.L2,catene,C1,2015,L2,0,miliardi,1,C1.2015.L1,livello della catena
+C1.2015.L3r1,catene,C1,2015,L3,1,miliardi,1,C1.2015.L2,livello della catena
+C1.2015.L3r2,catene,C1,2015,L3,2,miliardi,1,C1.2015.L3r1,livello della catena
+C1.2015.L3r3,catene,C1,2015,L3,3,miliardi,1,C1.2015.L3r2,livello della catena
+C1.2015.L3r4,catene,C1,2015,L3,4,miliardi,1,C1.2015.L3r3,livello della catena
+C1.2015.L3r5,catene,C1,2015,L3,5,miliardi,1,C1.2015.L3r4,livello della catena
+C1.2015.L4,catene,C1,2015,L4,0,miliardi,1,C1.2015.L3_ultimo_round,livello della catena
+C1.2016.L1,catene,C1,2016,L1,0,miliardi,1,C1.2015.ultimo_livello,livello della catena
+C1.2016.L2,catene,C1,2016,L2,0,miliardi,1,C1.2016.L1,livello della catena
+C1.2016.L3r1,catene,C1,2016,L3,1,miliardi,1,C1.2016.L2,livello della catena
+C1.2016.L3r2,catene,C1,2016,L3,2,miliardi,1,C1.2016.L3r1,livello della catena
+C1.2016.L3r3,catene,C1,2016,L3,3,miliardi,1,C1.2016.L3r2,livello della catena
+C1.2016.L3r4,catene,C1,2016,L3,4,miliardi,1,C1.2016.L3r3,livello della catena
+C1.2016.L3r5,catene,C1,2016,L3,5,miliardi,1,C1.2016.L3r4,livello della catena
+C1.2016.L4,catene,C1,2016,L4,0,miliardi,1,C1.2016.L3_ultimo_round,livello della catena
+C1.2017.L1,catene,C1,2017,L1,0,miliardi,1,C1.2016.ultimo_livello,livello della catena
+C1.2017.L2,catene,C1,2017,L2,0,miliardi,1,C1.2017.L1,livello della catena
+C1.2017.L3r1,catene,C1,2017,L3,1,miliardi,1,C1.2017.L2,livello della catena
+C1.2017.L3r2,catene,C1,2017,L3,2,miliardi,1,C1.2017.L3r1,livello della catena
+C1.2017.L3r3,catene,C1,2017,L3,3,miliardi,1,C1.2017.L3r2,livello della catena
+C1.2017.L3r4,catene,C1,2017,L3,4,miliardi,1,C1.2017.L3r3,livello della catena
+C1.2017.L3r5,catene,C1,2017,L3,5,miliardi,1,C1.2017.L3r4,livello della catena
+C1.2017.L4,catene,C1,2017,L4,0,miliardi,1,C1.2017.L3_ultimo_round,livello della catena
+C1.2018.L1,catene,C1,2018,L1,0,miliardi,1,C1.2017.ultimo_livello,livello della catena
+C1.2018.L2,catene,C1,2018,L2,0,miliardi,1,C1.2018.L1,livello della catena
+C1.2018.L3r1,catene,C1,2018,L3,1,miliardi,1,C1.2018.L2,livello della catena
+C1.2018.L3r2,catene,C1,2018,L3,2,miliardi,1,C1.2018.L3r1,livello della catena
+C1.2018.L3r3,catene,C1,2018,L3,3,miliardi,1,C1.2018.L3r2,livello della catena
+C1.2018.L3r4,catene,C1,2018,L3,4,miliardi,1,C1.2018.L3r3,livello della catena
+C1.2018.L3r5,catene,C1,2018,L3,5,miliardi,1,C1.2018.L3r4,livello della catena
+C1.2018.L4,catene,C1,2018,L4,0,miliardi,1,C1.2018.L3_ultimo_round,livello della catena
+C2.2014.L1,catene,C2,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C2.2014.L2,catene,C2,2014,L2,0,miliardi,1,C2.2014.L1,livello della catena
+C2.2014.L3r1,catene,C2,2014,L3,1,miliardi,1,C2.2014.L2,livello della catena
+C2.2014.L3r2,catene,C2,2014,L3,2,miliardi,1,C2.2014.L3r1,livello della catena
+C2.2014.L3r3,catene,C2,2014,L3,3,miliardi,1,C2.2014.L3r2,livello della catena
+C2.2014.L3r4,catene,C2,2014,L3,4,miliardi,1,C2.2014.L3r3,livello della catena
+C2.2014.L3r5,catene,C2,2014,L3,5,miliardi,1,C2.2014.L3r4,livello della catena
+C2.2014.L4,catene,C2,2014,L4,0,miliardi,1,C2.2014.L3_ultimo_round,livello della catena
+C2.2015.L1,catene,C2,2015,L1,0,miliardi,1,C2.2014.ultimo_livello,livello della catena
+C2.2015.L2,catene,C2,2015,L2,0,miliardi,1,C2.2015.L1,livello della catena
+C2.2015.L3r1,catene,C2,2015,L3,1,miliardi,1,C2.2015.L2,livello della catena
+C2.2015.L3r2,catene,C2,2015,L3,2,miliardi,1,C2.2015.L3r1,livello della catena
+C2.2015.L3r3,catene,C2,2015,L3,3,miliardi,1,C2.2015.L3r2,livello della catena
+C2.2015.L3r4,catene,C2,2015,L3,4,miliardi,1,C2.2015.L3r3,livello della catena
+C2.2015.L3r5,catene,C2,2015,L3,5,miliardi,1,C2.2015.L3r4,livello della catena
+C2.2015.L4,catene,C2,2015,L4,0,miliardi,1,C2.2015.L3_ultimo_round,livello della catena
+C2.2016.L1,catene,C2,2016,L1,0,miliardi,1,C2.2015.ultimo_livello,livello della catena
+C2.2016.L2,catene,C2,2016,L2,0,miliardi,1,C2.2016.L1,livello della catena
+C2.2016.L3r1,catene,C2,2016,L3,1,miliardi,1,C2.2016.L2,livello della catena
+C2.2016.L3r2,catene,C2,2016,L3,2,miliardi,1,C2.2016.L3r1,livello della catena
+C2.2016.L3r3,catene,C2,2016,L3,3,miliardi,1,C2.2016.L3r2,livello della catena
+C2.2016.L3r4,catene,C2,2016,L3,4,miliardi,1,C2.2016.L3r3,livello della catena
+C2.2016.L3r5,catene,C2,2016,L3,5,miliardi,1,C2.2016.L3r4,livello della catena
+C2.2016.L4,catene,C2,2016,L4,0,miliardi,1,C2.2016.L3_ultimo_round,livello della catena
+C2.2017.L1,catene,C2,2017,L1,0,miliardi,1,C2.2016.ultimo_livello,livello della catena
+C2.2017.L2,catene,C2,2017,L2,0,miliardi,1,C2.2017.L1,livello della catena
+C2.2017.L3r1,catene,C2,2017,L3,1,miliardi,1,C2.2017.L2,livello della catena
+C2.2017.L3r2,catene,C2,2017,L3,2,miliardi,1,C2.2017.L3r1,livello della catena
+C2.2017.L3r3,catene,C2,2017,L3,3,miliardi,1,C2.2017.L3r2,livello della catena
+C2.2017.L3r4,catene,C2,2017,L3,4,miliardi,1,C2.2017.L3r3,livello della catena
+C2.2017.L3r5,catene,C2,2017,L3,5,miliardi,1,C2.2017.L3r4,livello della catena
+C2.2017.L4,catene,C2,2017,L4,0,miliardi,1,C2.2017.L3_ultimo_round,livello della catena
+C2.2018.L1,catene,C2,2018,L1,0,miliardi,1,C2.2017.ultimo_livello,livello della catena
+C2.2018.L2,catene,C2,2018,L2,0,miliardi,1,C2.2018.L1,livello della catena
+C2.2018.L3r1,catene,C2,2018,L3,1,miliardi,1,C2.2018.L2,livello della catena
+C2.2018.L3r2,catene,C2,2018,L3,2,miliardi,1,C2.2018.L3r1,livello della catena
+C2.2018.L3r3,catene,C2,2018,L3,3,miliardi,1,C2.2018.L3r2,livello della catena
+C2.2018.L3r4,catene,C2,2018,L3,4,miliardi,1,C2.2018.L3r3,livello della catena
+C2.2018.L3r5,catene,C2,2018,L3,5,miliardi,1,C2.2018.L3r4,livello della catena
+C2.2018.L4,catene,C2,2018,L4,0,miliardi,1,C2.2018.L3_ultimo_round,livello della catena
+C3.2014.L1,catene,C3,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C3.2014.L2,catene,C3,2014,L2,0,miliardi,1,C3.2014.L1,livello della catena
+C3.2014.L3r1,catene,C3,2014,L3,1,miliardi,1,C3.2014.L2,livello della catena
+C3.2014.L3r2,catene,C3,2014,L3,2,miliardi,1,C3.2014.L3r1,livello della catena
+C3.2014.L3r3,catene,C3,2014,L3,3,miliardi,1,C3.2014.L3r2,livello della catena
+C3.2014.L3r4,catene,C3,2014,L3,4,miliardi,1,C3.2014.L3r3,livello della catena
+C3.2014.L3r5,catene,C3,2014,L3,5,miliardi,1,C3.2014.L3r4,livello della catena
+C3.2014.L4,catene,C3,2014,L4,0,miliardi,1,C3.2014.L3_ultimo_round,livello della catena
+C3.2015.L1,catene,C3,2015,L1,0,miliardi,1,C3.2014.ultimo_livello,livello della catena
+C3.2015.L2,catene,C3,2015,L2,0,miliardi,1,C3.2015.L1,livello della catena
+C3.2015.L3r1,catene,C3,2015,L3,1,miliardi,1,C3.2015.L2,livello della catena
+C3.2015.L3r2,catene,C3,2015,L3,2,miliardi,1,C3.2015.L3r1,livello della catena
+C3.2015.L3r3,catene,C3,2015,L3,3,miliardi,1,C3.2015.L3r2,livello della catena
+C3.2015.L3r4,catene,C3,2015,L3,4,miliardi,1,C3.2015.L3r3,livello della catena
+C3.2015.L3r5,catene,C3,2015,L3,5,miliardi,1,C3.2015.L3r4,livello della catena
+C3.2015.L4,catene,C3,2015,L4,0,miliardi,1,C3.2015.L3_ultimo_round,livello della catena
+C3.2016.L1,catene,C3,2016,L1,0,miliardi,1,C3.2015.ultimo_livello,livello della catena
+C3.2016.L2,catene,C3,2016,L2,0,miliardi,1,C3.2016.L1,livello della catena
+C3.2016.L3r1,catene,C3,2016,L3,1,miliardi,1,C3.2016.L2,livello della catena
+C3.2016.L3r2,catene,C3,2016,L3,2,miliardi,1,C3.2016.L3r1,livello della catena
+C3.2016.L3r3,catene,C3,2016,L3,3,miliardi,1,C3.2016.L3r2,livello della catena
+C3.2016.L3r4,catene,C3,2016,L3,4,miliardi,1,C3.2016.L3r3,livello della catena
+C3.2016.L3r5,catene,C3,2016,L3,5,miliardi,1,C3.2016.L3r4,livello della catena
+C3.2016.L4,catene,C3,2016,L4,0,miliardi,1,C3.2016.L3_ultimo_round,livello della catena
+C3.2017.L1,catene,C3,2017,L1,0,miliardi,1,C3.2016.ultimo_livello,livello della catena
+C3.2017.L2,catene,C3,2017,L2,0,miliardi,1,C3.2017.L1,livello della catena
+C3.2017.L3r1,catene,C3,2017,L3,1,miliardi,1,C3.2017.L2,livello della catena
+C3.2017.L3r2,catene,C3,2017,L3,2,miliardi,1,C3.2017.L3r1,livello della catena
+C3.2017.L3r3,catene,C3,2017,L3,3,miliardi,1,C3.2017.L3r2,livello della catena
+C3.2017.L3r4,catene,C3,2017,L3,4,miliardi,1,C3.2017.L3r3,livello della catena
+C3.2017.L3r5,catene,C3,2017,L3,5,miliardi,1,C3.2017.L3r4,livello della catena
+C3.2017.L4,catene,C3,2017,L4,0,miliardi,1,C3.2017.L3_ultimo_round,livello della catena
+C3.2018.L1,catene,C3,2018,L1,0,miliardi,1,C3.2017.ultimo_livello,livello della catena
+C3.2018.L2,catene,C3,2018,L2,0,miliardi,1,C3.2018.L1,livello della catena
+C3.2018.L3r1,catene,C3,2018,L3,1,miliardi,1,C3.2018.L2,livello della catena
+C3.2018.L3r2,catene,C3,2018,L3,2,miliardi,1,C3.2018.L3r1,livello della catena
+C3.2018.L3r3,catene,C3,2018,L3,3,miliardi,1,C3.2018.L3r2,livello della catena
+C3.2018.L3r4,catene,C3,2018,L3,4,miliardi,1,C3.2018.L3r3,livello della catena
+C3.2018.L3r5,catene,C3,2018,L3,5,miliardi,1,C3.2018.L3r4,livello della catena
+C3.2018.L4,catene,C3,2018,L4,0,miliardi,1,C3.2018.L3_ultimo_round,livello della catena
+C2_w1.2014.L1,catene,C2_w1,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C2_w1.2014.L2,catene,C2_w1,2014,L2,0,miliardi,1,C2_w1.2014.L1,livello della catena
+C2_w1.2014.L3r1,catene,C2_w1,2014,L3,1,miliardi,1,C2_w1.2014.L2,livello della catena
+C2_w1.2014.L3r2,catene,C2_w1,2014,L3,2,miliardi,1,C2_w1.2014.L3r1,livello della catena
+C2_w1.2014.L3r3,catene,C2_w1,2014,L3,3,miliardi,1,C2_w1.2014.L3r2,livello della catena
+C2_w1.2014.L3r4,catene,C2_w1,2014,L3,4,miliardi,1,C2_w1.2014.L3r3,livello della catena
+C2_w1.2014.L3r5,catene,C2_w1,2014,L3,5,miliardi,1,C2_w1.2014.L3r4,livello della catena
+C2_w1.2014.L4,catene,C2_w1,2014,L4,0,miliardi,1,C2_w1.2014.L3_ultimo_round,livello della catena
+C2_w1.2015.L1,catene,C2_w1,2015,L1,0,miliardi,1,C2_w1.2014.ultimo_livello,livello della catena
+C2_w1.2015.L2,catene,C2_w1,2015,L2,0,miliardi,1,C2_w1.2015.L1,livello della catena
+C2_w1.2015.L3r1,catene,C2_w1,2015,L3,1,miliardi,1,C2_w1.2015.L2,livello della catena
+C2_w1.2015.L3r2,catene,C2_w1,2015,L3,2,miliardi,1,C2_w1.2015.L3r1,livello della catena
+C2_w1.2015.L3r3,catene,C2_w1,2015,L3,3,miliardi,1,C2_w1.2015.L3r2,livello della catena
+C2_w1.2015.L3r4,catene,C2_w1,2015,L3,4,miliardi,1,C2_w1.2015.L3r3,livello della catena
+C2_w1.2015.L3r5,catene,C2_w1,2015,L3,5,miliardi,1,C2_w1.2015.L3r4,livello della catena
+C2_w1.2015.L4,catene,C2_w1,2015,L4,0,miliardi,1,C2_w1.2015.L3_ultimo_round,livello della catena
+C2_w1.2016.L1,catene,C2_w1,2016,L1,0,miliardi,1,C2_w1.2015.ultimo_livello,livello della catena
+C2_w1.2016.L2,catene,C2_w1,2016,L2,0,miliardi,1,C2_w1.2016.L1,livello della catena
+C2_w1.2016.L3r1,catene,C2_w1,2016,L3,1,miliardi,1,C2_w1.2016.L2,livello della catena
+C2_w1.2016.L3r2,catene,C2_w1,2016,L3,2,miliardi,1,C2_w1.2016.L3r1,livello della catena
+C2_w1.2016.L3r3,catene,C2_w1,2016,L3,3,miliardi,1,C2_w1.2016.L3r2,livello della catena
+C2_w1.2016.L3r4,catene,C2_w1,2016,L3,4,miliardi,1,C2_w1.2016.L3r3,livello della catena
+C2_w1.2016.L3r5,catene,C2_w1,2016,L3,5,miliardi,1,C2_w1.2016.L3r4,livello della catena
+C2_w1.2016.L4,catene,C2_w1,2016,L4,0,miliardi,1,C2_w1.2016.L3_ultimo_round,livello della catena
+C2_w1.2017.L1,catene,C2_w1,2017,L1,0,miliardi,1,C2_w1.2016.ultimo_livello,livello della catena
+C2_w1.2017.L2,catene,C2_w1,2017,L2,0,miliardi,1,C2_w1.2017.L1,livello della catena
+C2_w1.2017.L3r1,catene,C2_w1,2017,L3,1,miliardi,1,C2_w1.2017.L2,livello della catena
+C2_w1.2017.L3r2,catene,C2_w1,2017,L3,2,miliardi,1,C2_w1.2017.L3r1,livello della catena
+C2_w1.2017.L3r3,catene,C2_w1,2017,L3,3,miliardi,1,C2_w1.2017.L3r2,livello della catena
+C2_w1.2017.L3r4,catene,C2_w1,2017,L3,4,miliardi,1,C2_w1.2017.L3r3,livello della catena
+C2_w1.2017.L3r5,catene,C2_w1,2017,L3,5,miliardi,1,C2_w1.2017.L3r4,livello della catena
+C2_w1.2017.L4,catene,C2_w1,2017,L4,0,miliardi,1,C2_w1.2017.L3_ultimo_round,livello della catena
+C2_w1.2018.L1,catene,C2_w1,2018,L1,0,miliardi,1,C2_w1.2017.ultimo_livello,livello della catena
+C2_w1.2018.L2,catene,C2_w1,2018,L2,0,miliardi,1,C2_w1.2018.L1,livello della catena
+C2_w1.2018.L3r1,catene,C2_w1,2018,L3,1,miliardi,1,C2_w1.2018.L2,livello della catena
+C2_w1.2018.L3r2,catene,C2_w1,2018,L3,2,miliardi,1,C2_w1.2018.L3r1,livello della catena
+C2_w1.2018.L3r3,catene,C2_w1,2018,L3,3,miliardi,1,C2_w1.2018.L3r2,livello della catena
+C2_w1.2018.L3r4,catene,C2_w1,2018,L3,4,miliardi,1,C2_w1.2018.L3r3,livello della catena
+C2_w1.2018.L3r5,catene,C2_w1,2018,L3,5,miliardi,1,C2_w1.2018.L3r4,livello della catena
+C2_w1.2018.L4,catene,C2_w1,2018,L4,0,miliardi,1,C2_w1.2018.L3_ultimo_round,livello della catena
+C3_w1.2014.L1,catene,C3_w1,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C3_w1.2014.L2,catene,C3_w1,2014,L2,0,miliardi,1,C3_w1.2014.L1,livello della catena
+C3_w1.2014.L3r1,catene,C3_w1,2014,L3,1,miliardi,1,C3_w1.2014.L2,livello della catena
+C3_w1.2014.L3r2,catene,C3_w1,2014,L3,2,miliardi,1,C3_w1.2014.L3r1,livello della catena
+C3_w1.2014.L3r3,catene,C3_w1,2014,L3,3,miliardi,1,C3_w1.2014.L3r2,livello della catena
+C3_w1.2014.L3r4,catene,C3_w1,2014,L3,4,miliardi,1,C3_w1.2014.L3r3,livello della catena
+C3_w1.2014.L3r5,catene,C3_w1,2014,L3,5,miliardi,1,C3_w1.2014.L3r4,livello della catena
+C3_w1.2014.L4,catene,C3_w1,2014,L4,0,miliardi,1,C3_w1.2014.L3_ultimo_round,livello della catena
+C3_w1.2015.L1,catene,C3_w1,2015,L1,0,miliardi,1,C3_w1.2014.ultimo_livello,livello della catena
+C3_w1.2015.L2,catene,C3_w1,2015,L2,0,miliardi,1,C3_w1.2015.L1,livello della catena
+C3_w1.2015.L3r1,catene,C3_w1,2015,L3,1,miliardi,1,C3_w1.2015.L2,livello della catena
+C3_w1.2015.L3r2,catene,C3_w1,2015,L3,2,miliardi,1,C3_w1.2015.L3r1,livello della catena
+C3_w1.2015.L3r3,catene,C3_w1,2015,L3,3,miliardi,1,C3_w1.2015.L3r2,livello della catena
+C3_w1.2015.L3r4,catene,C3_w1,2015,L3,4,miliardi,1,C3_w1.2015.L3r3,livello della catena
+C3_w1.2015.L3r5,catene,C3_w1,2015,L3,5,miliardi,1,C3_w1.2015.L3r4,livello della catena
+C3_w1.2015.L4,catene,C3_w1,2015,L4,0,miliardi,1,C3_w1.2015.L3_ultimo_round,livello della catena
+C3_w1.2016.L1,catene,C3_w1,2016,L1,0,miliardi,1,C3_w1.2015.ultimo_livello,livello della catena
+C3_w1.2016.L2,catene,C3_w1,2016,L2,0,miliardi,1,C3_w1.2016.L1,livello della catena
+C3_w1.2016.L3r1,catene,C3_w1,2016,L3,1,miliardi,1,C3_w1.2016.L2,livello della catena
+C3_w1.2016.L3r2,catene,C3_w1,2016,L3,2,miliardi,1,C3_w1.2016.L3r1,livello della catena
+C3_w1.2016.L3r3,catene,C3_w1,2016,L3,3,miliardi,1,C3_w1.2016.L3r2,livello della catena
+C3_w1.2016.L3r4,catene,C3_w1,2016,L3,4,miliardi,1,C3_w1.2016.L3r3,livello della catena
+C3_w1.2016.L3r5,catene,C3_w1,2016,L3,5,miliardi,1,C3_w1.2016.L3r4,livello della catena
+C3_w1.2016.L4,catene,C3_w1,2016,L4,0,miliardi,1,C3_w1.2016.L3_ultimo_round,livello della catena
+C3_w1.2017.L1,catene,C3_w1,2017,L1,0,miliardi,1,C3_w1.2016.ultimo_livello,livello della catena
+C3_w1.2017.L2,catene,C3_w1,2017,L2,0,miliardi,1,C3_w1.2017.L1,livello della catena
+C3_w1.2017.L3r1,catene,C3_w1,2017,L3,1,miliardi,1,C3_w1.2017.L2,livello della catena
+C3_w1.2017.L3r2,catene,C3_w1,2017,L3,2,miliardi,1,C3_w1.2017.L3r1,livello della catena
+C3_w1.2017.L3r3,catene,C3_w1,2017,L3,3,miliardi,1,C3_w1.2017.L3r2,livello della catena
+C3_w1.2017.L3r4,catene,C3_w1,2017,L3,4,miliardi,1,C3_w1.2017.L3r3,livello della catena
+C3_w1.2017.L3r5,catene,C3_w1,2017,L3,5,miliardi,1,C3_w1.2017.L3r4,livello della catena
+C3_w1.2017.L4,catene,C3_w1,2017,L4,0,miliardi,1,C3_w1.2017.L3_ultimo_round,livello della catena
+C3_w1.2018.L1,catene,C3_w1,2018,L1,0,miliardi,1,C3_w1.2017.ultimo_livello,livello della catena
+C3_w1.2018.L2,catene,C3_w1,2018,L2,0,miliardi,1,C3_w1.2018.L1,livello della catena
+C3_w1.2018.L3r1,catene,C3_w1,2018,L3,1,miliardi,1,C3_w1.2018.L2,livello della catena
+C3_w1.2018.L3r2,catene,C3_w1,2018,L3,2,miliardi,1,C3_w1.2018.L3r1,livello della catena
+C3_w1.2018.L3r3,catene,C3_w1,2018,L3,3,miliardi,1,C3_w1.2018.L3r2,livello della catena
+C3_w1.2018.L3r4,catene,C3_w1,2018,L3,4,miliardi,1,C3_w1.2018.L3r3,livello della catena
+C3_w1.2018.L3r5,catene,C3_w1,2018,L3,5,miliardi,1,C3_w1.2018.L3r4,livello della catena
+C3_w1.2018.L4,catene,C3_w1,2018,L4,0,miliardi,1,C3_w1.2018.L3_ultimo_round,livello della catena
+C2_dFhalf.2014.L1,catene,C2_dFhalf,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C2_dFhalf.2014.L2,catene,C2_dFhalf,2014,L2,0,miliardi,1,C2_dFhalf.2014.L1,livello della catena
+C2_dFhalf.2014.L3r1,catene,C2_dFhalf,2014,L3,1,miliardi,1,C2_dFhalf.2014.L2,livello della catena
+C2_dFhalf.2014.L3r2,catene,C2_dFhalf,2014,L3,2,miliardi,1,C2_dFhalf.2014.L3r1,livello della catena
+C2_dFhalf.2014.L3r3,catene,C2_dFhalf,2014,L3,3,miliardi,1,C2_dFhalf.2014.L3r2,livello della catena
+C2_dFhalf.2014.L3r4,catene,C2_dFhalf,2014,L3,4,miliardi,1,C2_dFhalf.2014.L3r3,livello della catena
+C2_dFhalf.2014.L3r5,catene,C2_dFhalf,2014,L3,5,miliardi,1,C2_dFhalf.2014.L3r4,livello della catena
+C2_dFhalf.2014.L4,catene,C2_dFhalf,2014,L4,0,miliardi,1,C2_dFhalf.2014.L3_ultimo_round,livello della catena
+C2_dFhalf.2015.L1,catene,C2_dFhalf,2015,L1,0,miliardi,1,C2_dFhalf.2014.ultimo_livello,livello della catena
+C2_dFhalf.2015.L2,catene,C2_dFhalf,2015,L2,0,miliardi,1,C2_dFhalf.2015.L1,livello della catena
+C2_dFhalf.2015.L3r1,catene,C2_dFhalf,2015,L3,1,miliardi,1,C2_dFhalf.2015.L2,livello della catena
+C2_dFhalf.2015.L3r2,catene,C2_dFhalf,2015,L3,2,miliardi,1,C2_dFhalf.2015.L3r1,livello della catena
+C2_dFhalf.2015.L3r3,catene,C2_dFhalf,2015,L3,3,miliardi,1,C2_dFhalf.2015.L3r2,livello della catena
+C2_dFhalf.2015.L3r4,catene,C2_dFhalf,2015,L3,4,miliardi,1,C2_dFhalf.2015.L3r3,livello della catena
+C2_dFhalf.2015.L3r5,catene,C2_dFhalf,2015,L3,5,miliardi,1,C2_dFhalf.2015.L3r4,livello della catena
+C2_dFhalf.2015.L4,catene,C2_dFhalf,2015,L4,0,miliardi,1,C2_dFhalf.2015.L3_ultimo_round,livello della catena
+C2_dFhalf.2016.L1,catene,C2_dFhalf,2016,L1,0,miliardi,1,C2_dFhalf.2015.ultimo_livello,livello della catena
+C2_dFhalf.2016.L2,catene,C2_dFhalf,2016,L2,0,miliardi,1,C2_dFhalf.2016.L1,livello della catena
+C2_dFhalf.2016.L3r1,catene,C2_dFhalf,2016,L3,1,miliardi,1,C2_dFhalf.2016.L2,livello della catena
+C2_dFhalf.2016.L3r2,catene,C2_dFhalf,2016,L3,2,miliardi,1,C2_dFhalf.2016.L3r1,livello della catena
+C2_dFhalf.2016.L3r3,catene,C2_dFhalf,2016,L3,3,miliardi,1,C2_dFhalf.2016.L3r2,livello della catena
+C2_dFhalf.2016.L3r4,catene,C2_dFhalf,2016,L3,4,miliardi,1,C2_dFhalf.2016.L3r3,livello della catena
+C2_dFhalf.2016.L3r5,catene,C2_dFhalf,2016,L3,5,miliardi,1,C2_dFhalf.2016.L3r4,livello della catena
+C2_dFhalf.2016.L4,catene,C2_dFhalf,2016,L4,0,miliardi,1,C2_dFhalf.2016.L3_ultimo_round,livello della catena
+C2_dFhalf.2017.L1,catene,C2_dFhalf,2017,L1,0,miliardi,1,C2_dFhalf.2016.ultimo_livello,livello della catena
+C2_dFhalf.2017.L2,catene,C2_dFhalf,2017,L2,0,miliardi,1,C2_dFhalf.2017.L1,livello della catena
+C2_dFhalf.2017.L3r1,catene,C2_dFhalf,2017,L3,1,miliardi,1,C2_dFhalf.2017.L2,livello della catena
+C2_dFhalf.2017.L3r2,catene,C2_dFhalf,2017,L3,2,miliardi,1,C2_dFhalf.2017.L3r1,livello della catena
+C2_dFhalf.2017.L3r3,catene,C2_dFhalf,2017,L3,3,miliardi,1,C2_dFhalf.2017.L3r2,livello della catena
+C2_dFhalf.2017.L3r4,catene,C2_dFhalf,2017,L3,4,miliardi,1,C2_dFhalf.2017.L3r3,livello della catena
+C2_dFhalf.2017.L3r5,catene,C2_dFhalf,2017,L3,5,miliardi,1,C2_dFhalf.2017.L3r4,livello della catena
+C2_dFhalf.2017.L4,catene,C2_dFhalf,2017,L4,0,miliardi,1,C2_dFhalf.2017.L3_ultimo_round,livello della catena
+C2_dFhalf.2018.L1,catene,C2_dFhalf,2018,L1,0,miliardi,1,C2_dFhalf.2017.ultimo_livello,livello della catena
+C2_dFhalf.2018.L2,catene,C2_dFhalf,2018,L2,0,miliardi,1,C2_dFhalf.2018.L1,livello della catena
+C2_dFhalf.2018.L3r1,catene,C2_dFhalf,2018,L3,1,miliardi,1,C2_dFhalf.2018.L2,livello della catena
+C2_dFhalf.2018.L3r2,catene,C2_dFhalf,2018,L3,2,miliardi,1,C2_dFhalf.2018.L3r1,livello della catena
+C2_dFhalf.2018.L3r3,catene,C2_dFhalf,2018,L3,3,miliardi,1,C2_dFhalf.2018.L3r2,livello della catena
+C2_dFhalf.2018.L3r4,catene,C2_dFhalf,2018,L3,4,miliardi,1,C2_dFhalf.2018.L3r3,livello della catena
+C2_dFhalf.2018.L3r5,catene,C2_dFhalf,2018,L3,5,miliardi,1,C2_dFhalf.2018.L3r4,livello della catena
+C2_dFhalf.2018.L4,catene,C2_dFhalf,2018,L4,0,miliardi,1,C2_dFhalf.2018.L3_ultimo_round,livello della catena
+C3_dFhalf.2014.L1,catene,C3_dFhalf,2014,L1,0,miliardi,1,prova_ponte,livello della catena
+C3_dFhalf.2014.L2,catene,C3_dFhalf,2014,L2,0,miliardi,1,C3_dFhalf.2014.L1,livello della catena
+C3_dFhalf.2014.L3r1,catene,C3_dFhalf,2014,L3,1,miliardi,1,C3_dFhalf.2014.L2,livello della catena
+C3_dFhalf.2014.L3r2,catene,C3_dFhalf,2014,L3,2,miliardi,1,C3_dFhalf.2014.L3r1,livello della catena
+C3_dFhalf.2014.L3r3,catene,C3_dFhalf,2014,L3,3,miliardi,1,C3_dFhalf.2014.L3r2,livello della catena
+C3_dFhalf.2014.L3r4,catene,C3_dFhalf,2014,L3,4,miliardi,1,C3_dFhalf.2014.L3r3,livello della catena
+C3_dFhalf.2014.L3r5,catene,C3_dFhalf,2014,L3,5,miliardi,1,C3_dFhalf.2014.L3r4,livello della catena
+C3_dFhalf.2014.L4,catene,C3_dFhalf,2014,L4,0,miliardi,1,C3_dFhalf.2014.L3_ultimo_round,livello della catena
+C3_dFhalf.2015.L1,catene,C3_dFhalf,2015,L1,0,miliardi,1,C3_dFhalf.2014.ultimo_livello,livello della catena
+C3_dFhalf.2015.L2,catene,C3_dFhalf,2015,L2,0,miliardi,1,C3_dFhalf.2015.L1,livello della catena
+C3_dFhalf.2015.L3r1,catene,C3_dFhalf,2015,L3,1,miliardi,1,C3_dFhalf.2015.L2,livello della catena
+C3_dFhalf.2015.L3r2,catene,C3_dFhalf,2015,L3,2,miliardi,1,C3_dFhalf.2015.L3r1,livello della catena
+C3_dFhalf.2015.L3r3,catene,C3_dFhalf,2015,L3,3,miliardi,1,C3_dFhalf.2015.L3r2,livello della catena
+C3_dFhalf.2015.L3r4,catene,C3_dFhalf,2015,L3,4,miliardi,1,C3_dFhalf.2015.L3r3,livello della catena
+C3_dFhalf.2015.L3r5,catene,C3_dFhalf,2015,L3,5,miliardi,1,C3_dFhalf.2015.L3r4,livello della catena
+C3_dFhalf.2015.L4,catene,C3_dFhalf,2015,L4,0,miliardi,1,C3_dFhalf.2015.L3_ultimo_round,livello della catena
+C3_dFhalf.2016.L1,catene,C3_dFhalf,2016,L1,0,miliardi,1,C3_dFhalf.2015.ultimo_livello,livello della catena
+C3_dFhalf.2016.L2,catene,C3_dFhalf,2016,L2,0,miliardi,1,C3_dFhalf.2016.L1,livello della catena
+C3_dFhalf.2016.L3r1,catene,C3_dFhalf,2016,L3,1,miliardi,1,C3_dFhalf.2016.L2,livello della catena
+C3_dFhalf.2016.L3r2,catene,C3_dFhalf,2016,L3,2,miliardi,1,C3_dFhalf.2016.L3r1,livello della catena
+C3_dFhalf.2016.L3r3,catene,C3_dFhalf,2016,L3,3,miliardi,1,C3_dFhalf.2016.L3r2,livello della catena
+C3_dFhalf.2016.L3r4,catene,C3_dFhalf,2016,L3,4,miliardi,1,C3_dFhalf.2016.L3r3,livello della catena
+C3_dFhalf.2016.L3r5,catene,C3_dFhalf,2016,L3,5,miliardi,1,C3_dFhalf.2016.L3r4,livello della catena
+C3_dFhalf.2016.L4,catene,C3_dFhalf,2016,L4,0,miliardi,1,C3_dFhalf.2016.L3_ultimo_round,livello della catena
+C3_dFhalf.2017.L1,catene,C3_dFhalf,2017,L1,0,miliardi,1,C3_dFhalf.2016.ultimo_livello,livello della catena
+C3_dFhalf.2017.L2,catene,C3_dFhalf,2017,L2,0,miliardi,1,C3_dFhalf.2017.L1,livello della catena
+C3_dFhalf.2017.L3r1,catene,C3_dFhalf,2017,L3,1,miliardi,1,C3_dFhalf.2017.L2,livello della catena
+C3_dFhalf.2017.L3r2,catene,C3_dFhalf,2017,L3,2,miliardi,1,C3_dFhalf.2017.L3r1,livello della catena
+C3_dFhalf.2017.L3r3,catene,C3_dFhalf,2017,L3,3,miliardi,1,C3_dFhalf.2017.L3r2,livello della catena
+C3_dFhalf.2017.L3r4,catene,C3_dFhalf,2017,L3,4,miliardi,1,C3_dFhalf.2017.L3r3,livello della catena
+C3_dFhalf.2017.L3r5,catene,C3_dFhalf,2017,L3,5,miliardi,1,C3_dFhalf.2017.L3r4,livello della catena
+C3_dFhalf.2017.L4,catene,C3_dFhalf,2017,L4,0,miliardi,1,C3_dFhalf.2017.L3_ultimo_round,livello della catena
+C3_dFhalf.2018.L1,catene,C3_dFhalf,2018,L1,0,miliardi,1,C3_dFhalf.2017.ultimo_livello,livello della catena
+C3_dFhalf.2018.L2,catene,C3_dFhalf,2018,L2,0,miliardi,1,C3_dFhalf.2018.L1,livello della catena
+C3_dFhalf.2018.L3r1,catene,C3_dFhalf,2018,L3,1,miliardi,1,C3_dFhalf.2018.L2,livello della catena
+C3_dFhalf.2018.L3r2,catene,C3_dFhalf,2018,L3,2,miliardi,1,C3_dFhalf.2018.L3r1,livello della catena
+C3_dFhalf.2018.L3r3,catene,C3_dFhalf,2018,L3,3,miliardi,1,C3_dFhalf.2018.L3r2,livello della catena
+C3_dFhalf.2018.L3r4,catene,C3_dFhalf,2018,L3,4,miliardi,1,C3_dFhalf.2018.L3r3,livello della catena
+C3_dFhalf.2018.L3r5,catene,C3_dFhalf,2018,L3,5,miliardi,1,C3_dFhalf.2018.L3r4,livello della catena
+C3_dFhalf.2018.L4,catene,C3_dFhalf,2018,L4,0,miliardi,1,C3_dFhalf.2018.L3_ultimo_round,livello della catena
+unita.C2.2017.L1,confronto_unita,C2,2017,L1,0,milioni,1,C2.2017.L1,"stessa istanza in milioni, righe V9 non normalizzate"
+unita.C2.2018.L1,confronto_unita,C2,2018,L1,0,milioni,1,C2.2018.L1,"stessa istanza in milioni, righe V9 non normalizzate"
+unita.C3.2017.L1,confronto_unita,C3,2017,L1,0,milioni,1,C3.2017.L1,"stessa istanza in milioni, righe V9 non normalizzate"
+unita.C3.2018.L1,confronto_unita,C3,2018,L1,0,milioni,1,C3.2018.L1,"stessa istanza in milioni, righe V9 non normalizzate"
+pilota.2017.r.L1,pilota,C2,2017,L1,0,miliardi,1,C2.2017.ultimo_livello,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L2,pilota,C2,2017,L2,0,miliardi,1,pilota.2017.r.L1,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L3r1,pilota,C2,2017,L3,1,miliardi,1,pilota.2017.r.L2,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L3r2,pilota,C2,2017,L3,2,miliardi,1,pilota.2017.r.L3r1,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L3r3,pilota,C2,2017,L3,3,miliardi,1,pilota.2017.r.L3r2,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L3r4,pilota,C2,2017,L3,4,miliardi,1,pilota.2017.r.L3r3,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L3r5,pilota,C2,2017,L3,5,miliardi,1,pilota.2017.r.L3r4,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.r.L4,pilota,C2,2017,L4,0,miliardi,1,pilota.2017.r.L3_ultimo_round,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2017.a.L1,pilota,C2,2017,L1,0,miliardi; elettricita in TWh,1,pilota.2017.r.L1,(a) prezzo unico
+pilota.2017.b.L1,pilota,C2,2017,L1,0,miliardi; elettricita in TWh,1,C2.2017.ultimo_livello,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L2,pilota,C2,2017,L2,0,miliardi; elettricita in TWh,1,pilota.2017.b.L1,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L3r1,pilota,C2,2017,L3,1,miliardi; elettricita in TWh,1,pilota.2017.b.L2,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L3r2,pilota,C2,2017,L3,2,miliardi; elettricita in TWh,1,pilota.2017.b.L3r1,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L3r3,pilota,C2,2017,L3,3,miliardi; elettricita in TWh,1,pilota.2017.b.L3r2,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L3r4,pilota,C2,2017,L3,4,miliardi; elettricita in TWh,1,pilota.2017.b.L3r3,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L3r5,pilota,C2,2017,L3,5,miliardi; elettricita in TWh,1,pilota.2017.b.L3r4,(b) prezzi differenziati (scheda E1)
+pilota.2017.b.L4,pilota,C2,2017,L4,0,miliardi; elettricita in TWh,1,pilota.2017.b.L3_ultimo_round,(b) prezzi differenziati (scheda E1)
+pilota.2018.r.L1,pilota,C2,2018,L1,0,miliardi,1,C2.2018.ultimo_livello,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L2,pilota,C2,2018,L2,0,miliardi,1,pilota.2018.r.L1,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L3r1,pilota,C2,2018,L3,1,miliardi,1,pilota.2018.r.L2,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L3r2,pilota,C2,2018,L3,2,miliardi,1,pilota.2018.r.L3r1,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L3r3,pilota,C2,2018,L3,3,miliardi,1,pilota.2018.r.L3r2,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L3r4,pilota,C2,2018,L3,4,miliardi,1,pilota.2018.r.L3r3,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L3r5,pilota,C2,2018,L3,5,miliardi,1,pilota.2018.r.L3r4,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.r.L4,pilota,C2,2018,L4,0,miliardi,1,pilota.2018.r.L3_ultimo_round,"(r) riferimento diviso in dollari, 33 gruppi"
+pilota.2018.a.L1,pilota,C2,2018,L1,0,miliardi; elettricita in TWh,1,pilota.2018.r.L1,(a) prezzo unico
+pilota.2018.b.L1,pilota,C2,2018,L1,0,miliardi; elettricita in TWh,1,C2.2018.ultimo_livello,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L2,pilota,C2,2018,L2,0,miliardi; elettricita in TWh,1,pilota.2018.b.L1,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L3r1,pilota,C2,2018,L3,1,miliardi; elettricita in TWh,1,pilota.2018.b.L2,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L3r2,pilota,C2,2018,L3,2,miliardi; elettricita in TWh,1,pilota.2018.b.L3r1,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L3r3,pilota,C2,2018,L3,3,miliardi; elettricita in TWh,1,pilota.2018.b.L3r2,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L3r4,pilota,C2,2018,L3,4,miliardi; elettricita in TWh,1,pilota.2018.b.L3r3,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L3r5,pilota,C2,2018,L3,5,miliardi; elettricita in TWh,1,pilota.2018.b.L3r4,(b) prezzi differenziati (scheda E1)
+pilota.2018.b.L4,pilota,C2,2018,L4,0,miliardi; elettricita in TWh,1,pilota.2018.b.L3_ultimo_round,(b) prezzi differenziati (scheda E1)
+duali.2017.L1.C_apertura,campione_duali,C2,2017,L1,0,miliardi,1,C2.2017.L1,"perturbazione unilaterale di C_apertura, theta = 0.001"
+duali.2017.L1.x_fix_ridotto,campione_duali,C2,2017,L1,0,miliardi,1,C2.2017.L1,"perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+duali.2017.L1.B_est,campione_duali,C2,2017,L1,0,miliardi,1,C2.2017.L1,"perturbazione unilaterale di B_est, theta = 0.001"
+duali.2017.L2.C_apertura,campione_duali,C2,2017,L2,0,miliardi,1,C2.2017.L2,"perturbazione unilaterale di C_apertura, theta = 0.001"
+duali.2017.L2.x_fix_ridotto,campione_duali,C2,2017,L2,0,miliardi,1,C2.2017.L2,"perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+duali.2017.L2.B_est,campione_duali,C2,2017,L2,0,miliardi,1,C2.2017.L2,"perturbazione unilaterale di B_est, theta = 0.001"
+duali.2018.L1.C_apertura,campione_duali,C2,2018,L1,0,miliardi,1,C2.2018.L1,"perturbazione unilaterale di C_apertura, theta = 0.001"
+duali.2018.L1.x_fix_ridotto,campione_duali,C2,2018,L1,0,miliardi,1,C2.2018.L1,"perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+duali.2018.L1.B_est,campione_duali,C2,2018,L1,0,miliardi,1,C2.2018.L1,"perturbazione unilaterale di B_est, theta = 0.001"
+duali.2018.L2.C_apertura,campione_duali,C2,2018,L2,0,miliardi,1,C2.2018.L2,"perturbazione unilaterale di C_apertura, theta = 0.001"
+duali.2018.L2.x_fix_ridotto,campione_duali,C2,2018,L2,0,miliardi,1,C2.2018.L2,"perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+duali.2018.L2.B_est,campione_duali,C2,2018,L2,0,miliardi,1,C2.2018.L2,"perturbazione unilaterale di B_est, theta = 0.001"
+ottimi.2017.S1.min,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,min di J del primo anno nel settore 1 per J
+ottimi.2017.S1.max,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,max di J del primo anno nel settore 1 per J
+ottimi.2017.S2.min,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,min di J del primo anno nel settore 2 per J
+ottimi.2017.S2.max,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,max di J del primo anno nel settore 2 per J
+ottimi.2017.S3.min,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,min di J del primo anno nel settore 3 per J
+ottimi.2017.S3.max,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,max di J del primo anno nel settore 3 per J
+ottimi.2017.S4.min,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,min di J del primo anno nel settore 4 per J
+ottimi.2017.S4.max,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,max di J del primo anno nel settore 4 per J
+ottimi.2017.S5.min,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,min di J del primo anno nel settore 5 per J
+ottimi.2017.S5.max,ottimi_multipli,C2,2017,ottimi,0,miliardi,1,C2.2017.ultimo_livello,max di J del primo anno nel settore 5 per J
+ottimi.2018.S1.min,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,min di J del primo anno nel settore 1 per J
+ottimi.2018.S1.max,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,max di J del primo anno nel settore 1 per J
+ottimi.2018.S2.min,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,min di J del primo anno nel settore 2 per J
+ottimi.2018.S2.max,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,max di J del primo anno nel settore 2 per J
+ottimi.2018.S3.min,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,min di J del primo anno nel settore 3 per J
+ottimi.2018.S3.max,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,max di J del primo anno nel settore 3 per J
+ottimi.2018.S4.min,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,min di J del primo anno nel settore 4 per J
+ottimi.2018.S4.max,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,max di J del primo anno nel settore 4 per J
+ottimi.2018.S5.min,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,min di J del primo anno nel settore 5 per J
+ottimi.2018.S5.max,ottimi_multipli,C2,2018,ottimi,0,miliardi,1,C2.2018.ultimo_livello,max di J del primo anno nel settore 5 per J

@@ -1,0 +1,30 @@
+check,passed,detail
+manifest delle fasi F0-F4 verificati contro le loro uscite,true,"receipts/PP3/F0/manifest_F0.toml, receipts/PP3/F1/manifest_F1.toml, receipts/PP3/F2/manifest_F2.toml, receipts/PP3/F3/manifest_F3.toml, receipts/PP3/F4/manifest_F4.toml"
+sezione [limits] uguale a config/pp3/f3.toml approvato,true,
+sezione [tolerances] uguale a config/pp3/f3.toml approvato,true,
+sezione [lex] uguale a config/pp3/f3.toml approvato,true,
+sezione [scale] uguale a config/pp3/f3.toml approvato,true,
+sezione [units] uguale a config/pp3/f3.toml approvato,true,
+sezione [origins] uguale a config/pp3/f3.toml approvato,true,
+sezione [configuration] uguale a config/pp3/f3.toml approvato,true,
+sezione [iexo] uguale a config/pp3/f3.toml approvato,true,
+sezione [pilot] uguale a config/pp3/f3.toml approvato,true,
+sezione [real_data] uguale a config/pp3/f3.toml approvato,true,
+risolutore R3 uguale a config/pp3/f3.toml (opzioni e limite di tempo); un tentativo,true,
+tavole del rapporto: ogni tavola dell'esecutore e nella preregistrazione,true,"aggregati, attribuzione, campione_duali, certificazioni, confronto_unita, consumo, esiti, inversioni_C2_C3, ottimi_multipli, pilota_a, pilota_b, pilota_b_piano, pilota_esiti, prime10, prova_ponte, round_L3, settori, stato_esecuzioni, valutatore_C0_PP2, valutatore_capacita_J0, valutatore_investimento, valutatore_produzione"
+tavole del rapporto: colonne della preregistrazione uguali alle righe scritte dall'esecutore,true,
+budget: prova_ponte preregistrate 10 <= 10,true,
+budget: catene preregistrate 300 <= 320,true,
+budget: confronto_unita preregistrate 4 <= 4,true,
+budget: pilota preregistrate 34 <= 34,true,
+budget: campione_duali preregistrate 12 <= 12,true,
+budget: ottimi_multipli preregistrate 20 <= 20,true,
+budget: totale preregistrate 380 <= 400,true,
+dipendenze: ognuna precede l'esecuzione che ne dipende,true,380 esecuzioni
+ordine: la prova ponte va per prima,true,
+ordine: la catena C0 prima della catena C1,true,
+"ordine: confronto fra unita, pilota, campione dei duali e ottimi multipli dopo le catene",true,
+identificativi delle esecuzioni unici,true,
+"preregistrazione sigillata: regole invariate, elenco e impronte leggibili",true,
+impronte del sigillo verificate contro il repository e il risolutore,true,"HiGHS 1.15.1 (HiGHS.jl 1.26.0, HiGHS_jll 1.15.1+3); 92 file di codice; 15 configurazioni"
+con approvata = false l'esecutore della F6 si ferma prima di costruire il primo modello,true,messaggio: «F6 non autorizzata: approvata = false in config/pp3/f6_autorizzazione.toml; nessun modello costruito»; prima istruzione di run_pp3_f6: controllo dell'autorizzazione; nessuna tavola e nessun registro della F6

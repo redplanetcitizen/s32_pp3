@@ -1,0 +1,38 @@
+contract = "S32-PP3"
+finished_utc = "2026-10-21T15:07:52.055"
+git_head_at_build = "dc4d461495a5e2ce38fc1f3c5211e66a716b1b01"
+optimizations = 0
+phase = "F5"
+preregistration_sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+started_utc = "2026-10-21T15:07:49.462"
+status = "delivered_pending_approval"
+
+[code]
+"scripts/build_pp3_f5.jl" = "4d365fa0fafc65a7497c1da801531b3286ef7d6320bd1df613054b11c71bf4cd"
+"scripts/run_pp3_f6.jl" = "8a3b42dcdc3848843df5528ff92a90b7d1f6ae746360c10b57e6d23fa682ca49"
+"src/S32PP2.jl" = "13b5bfdcac87a3191891be7e8f1e1d2513216e7506e6c570b55f70fa3addcdec"
+"src/pp3_engine.jl" = "8348bad4562e38326d0e150812985accccac532af45453841d438264d37ac75d"
+"src/pp3_f5.jl" = "c667a7b41d558496e1ad01a17b56b1c463869e99035a22804fe46bf64eb1d4c9"
+"src/pp3_f5_receipt.jl" = "1335d150c6018193f44b4bdf6f6678129b89f846550768973c5c58b276c481d1"
+"src/pp3_f6.jl" = "dcca725effa75caf234fa389634f44d5c7253d578617767d8207725620f5c241"
+"test/runtests.jl" = "300b6d79eb47ee8812796b463b57ceaa1dced2d6835670b71ca41d10aeb63ffd"
+"test/runtests_pp3_f5.jl" = "79ad1002ff22cfa1f23ed0b02fc4f1a89829cc6945956a1d7e2eb7c2f20d4f78"
+
+[[outputs]]
+path = "data/pp3/f5/budget.csv"
+sha256 = "5b5e75a7feb1765fe99f2f9cbe9269fe9b4b29a177a072590c44ae85e4a18626"
+[[outputs]]
+path = "data/pp3/f5/controlli.csv"
+sha256 = "f32feb1fe399e2f8c00dff4225a69611cb25ad4bbde95eaa9e1220a4c4b38a4d"
+[[outputs]]
+path = "data/pp3/f5/esecuzioni_preregistrate.csv"
+sha256 = "f0140af4379f7e747aa5cd8fa93a44d4550a89137cd22f5b87fd89a18ec4cd91"
+[[outputs]]
+path = "data/pp3/f5/impronte_preregistrate.csv"
+sha256 = "adcfb6552d90870c2f3e5383354157470e0952757bb9488d258cace8a5552f04"
+[[outputs]]
+path = "config/pp3/f6_preregistrazione.toml"
+sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+[[outputs]]
+path = "config/pp3/f6_autorizzazione.toml"
+sha256 = "5bb6195eb13bdc2477b0d0243d0a966b63db3de1b2f2f3598d4275552780ed64"
