@@ -1,0 +1,14 @@
+check,passed,detail
+input di S32-PP2 uguali al repository chiuso,true,14 file su 14
+Fixed Assets 2013-2018 uguali alla verifica preliminare,true,"1140 confronti, scarto relativo massimo 4.086129234323565e-16"
+Fixed Assets 1997-2018 per i 32 gruppi,true,
+G.17: utilizzo annuo uguale alla verifica preliminare,true,"G2211A2 0.0, B50001 0.0"
+"tavole S32 di PP2 (Use, Import, totali) ricostruite dall'archivio 1997-2018",true,"use 31680, import 31680, totali 1936 righe uguali; diverse: 0"
+f^exo 2014-2018 uguale al registro della F2 di PP2 (gruppi; famiglie dei codici suddivisi),true,"1885 confronti per origine, colonna e gruppo, scarto relativo massimo 1.4500872158369393e-16"
+importazioni e quote uguali a import_share_history della F2 di PP2,true,616 righe
+ore 2014-2018 uguali alla F2 di PP2,true,scarto massimo 0.0 milioni di ore
+"Detail 2017: righe e colonne 221100, 221200, 221300 presenti in Make, Use e Import",true,"6150 celle, 2032 numeriche, 0 ""..."", 4118 vuote"
+Detail 2017: concordanza Detail-Summary dei tre codici al codice 22,true,
+EIA: somma dei quattro settori uguale al totale (ricavi e vendite),true,scarto relativo massimo 2.6950611481750145e-9
+"EIA: prezzo = ricavi / vendite entro l'arrotondamento a 0,01 centesimi",true,scarto massimo 0.004997430958255222 centesimi per kWh
+nessun anno successivo al 2018 nel pacchetto,true,

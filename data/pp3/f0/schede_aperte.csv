@@ -1,0 +1,3 @@
+card,object,detail,rule
+L-PP3-F0-HSG,Fixed Assets HSG,le tavole 5.x danno il capitale residenziale senza separare E e S; N non pertinente: si registra solo E+S,da approvare
+L-PP3-F0-ORE,ore di BMR e CONR 1997-2006,la regola L11 richiede la Use Detail dell'ultimo benchmark <= anno; i benchmark 1997 e 2002 non sono nell'archivio: si registra il totale NAICS 23,da approvare

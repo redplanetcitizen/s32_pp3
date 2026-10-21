@@ -1,0 +1,26 @@
+release,path,bytes,sha256,check
+sources.toml di S32-PP2,BEA_IO_MUI_ZIP: C:\Users\franc\Documents\dati_economici\bea\2026-09-22\manual\M1\MAKE-USE-IMPORTS (BEFORE REDEFINITIONS).zip,8667491,10c634abb1d662d01c575b5cd3985bf18bf15879fe64895a124888edf5ff93be,verificato da verify_sources di S32-PP2
+sources.toml di S32-PP2,BLS_HOURS_DETAILED: C:\Users\franc\Documents\ChatGPT\sviluppo di un algoritmo di pianificazione\motore_piano\s15_plan\input_authorizations\frozen_source\hours-employment-detailed-industries.xlsx,9048124,cda144957d8d830236308f3ea222d32c24cb62f291b9e9c1047c6a1e72257399,verificato da verify_sources di S32-PP2
+bea/2026-09-23,api/raw/FixedAssets/FAAt301E.json,2028887,175031831d85cb57a4ba18528362c4247dffc09a0087b4588c6c81d7f634c977,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt302E.json,2077191,a58f4f2004b34b6cc5083e8391082c565d3ec6edfbf7ceec806491b0f47fee88,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt304E.json,2020463,32455e1c8ee30ff99c3ea11e4ee7a355e6d16ef3226590d0c954caabb5205553,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt307E.json,2021558,5cb139b88395903552e08d0eb6319c2b5e92bf5c0385145350afcd8f7b835113,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt301S.json,2030835,d36455f14c0f65af2a7c07f7dfc5a694e0f6dcaa1f7df517e22d017fd5a5d33f,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt302S.json,2078791,d411978812c984b92a262cf17dad6ce86101697296e18d19ef6ad89192e5e098,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt304S.json,2015138,6519fb11f57cc28de6f74594fb440aaf88a4a372630493cacb2c26dcf60bd8a4,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt307S.json,2017378,61856d55ce12666559a8cef0b2f9c8130b7671bb025b2e7941b1d6f71f1a47a4,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt301I.json,2017587,63073daa154925dab05b1b1d412dac8233449c5e4b23010bdae70c4b3e6391b4,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt302I.json,2075101,d9e8007b41db790de9b90f7832dc43a0866268ebe6961efc808ab47aeb82ebb1,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt304I.json,2012609,6d2343b7b12f92b5a38436e15d9a28d10822730acbbbfc9e3cfa8864adbdb4a6,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt307I.json,2013485,a215c67b6f56ede3abf72cc2e2d07067f90571537fa977ad83efb02b63d9729e,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt501.json,308151,d63a755b27afb5586e9db752cd70e33ac105279db314c50ea1c2fac3be48af5d,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt502.json,314265,506d4722915868b587263fd84581b07c5ab645de3555a76fd078ff6b57f39818,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt504.json,305440,4913bec33ff1f84e1daf07e4036f6e880565ba43cb8292e9d86b4b9169bcad24,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt507.json,378240,f3b9ad41fb2a75ad55940a9ef562b51b9ea5dbf1cd51f966bf8279d216387f18,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt701.json,2179595,d0b94c719eb03136511a3ef633f01db1862adf73bf5e5c9ad805d24b371cc3ce,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt702.json,2230514,b6682a10b5352c470bd6afb42bf08b46387cd85f651c12eaf93858c1b43bd177,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt703.json,2163653,32315cd55082e8bdf408e0803b372e313870f5f2ff80903734ea19e896d530a6,verificato contro MANIFEST_RELEASE.json
+bea/2026-09-23,api/raw/FixedAssets/FAAt705.json,2550309,1721f50e3a3f765d1ba5dec13aec20e936966106fec58d5ab1068e5dfe753e02,verificato contro MANIFEST_RELEASE.json
+fed_g17/2026-09-18,FRB-g17-industrial-capacity.txt,508508,411064d9d3428b7d9ffa8df0c3e8875cf8502da86a5589a96e6a439a70f515cd,verificato contro MANIFEST_RELEASE.json
+fed_g17/2026-09-18,FRB-g17-capacity-utilization.txt,508508,388cc0379bbd1f2d7af01ee0a61d693737cb132743c89d810f3ab1082c299a90,verificato contro MANIFEST_RELEASE.json
+eia/2026-10-21,HS861 2010-.xlsx,487659,e4c74d03f4a6b8c68045e3d2d3392b81bb5230f5d9989edd3c7046611092af16,verificato contro MANIFEST_RELEASE.json

@@ -1,0 +1,146 @@
+s32,asset_type,table,line,line_description
+AGR,E,FAAt301E,2,"Agriculture, forestry, fishing, and hunting"
+AGR,S,FAAt301S,2,"Agriculture, forestry, fishing, and hunting"
+AGR,N,FAAt301I,2,"Agriculture, forestry, fishing, and hunting"
+MIN,E,FAAt301E,5,Mining
+MIN,S,FAAt301S,5,Mining
+MIN,N,FAAt301I,5,Mining
+UTL,E,FAAt301E,9,Utilities
+UTL,S,FAAt301S,9,Utilities
+UTL,N,FAAt301I,9,Utilities
+BMR,E,FAAt301E,13,Construction
+BMR,S,FAAt301S,13,Construction
+BMR,N,FAAt301I,13,Construction
+CONR,E,FAAt301E,13,Construction
+CONR,S,FAAt301S,13,Construction
+CONR,N,FAAt301I,13,Construction
+MET,E,FAAt301E,18,Primary metals
+MET,S,FAAt301S,18,Primary metals
+MET,N,FAAt301I,18,Primary metals
+FAB,E,FAAt301E,19,Fabricated metal products
+FAB,S,FAAt301S,19,Fabricated metal products
+FAB,N,FAAt301I,19,Fabricated metal products
+MAC,E,FAAt301E,20,Machinery
+MAC,S,FAAt301S,20,Machinery
+MAC,N,FAAt301I,20,Machinery
+ELC,E,FAAt301E,21,Computer and electronic products
+ELC,S,FAAt301S,21,Computer and electronic products
+ELC,N,FAAt301I,21,Computer and electronic products
+ELT,E,FAAt301E,22,"Electrical equipment, appliances, and components"
+ELT,S,FAAt301S,22,"Electrical equipment, appliances, and components"
+ELT,N,FAAt301I,22,"Electrical equipment, appliances, and components"
+MOT,E,FAAt301E,23,"Motor vehicles, bodies and trailers, and parts"
+MOT,S,FAAt301S,23,"Motor vehicles, bodies and trailers, and parts"
+MOT,N,FAAt301I,23,"Motor vehicles, bodies and trailers, and parts"
+OTR,E,FAAt301E,24,Other transportation equipment
+OTR,S,FAAt301S,24,Other transportation equipment
+OTR,N,FAAt301I,24,Other transportation equipment
+NMM,E,FAAt301E,17,Nonmetallic mineral products
+NMM,S,FAAt301S,17,Nonmetallic mineral products
+NMM,N,FAAt301I,17,Nonmetallic mineral products
+CHE,E,FAAt301E,38,Chemical products
+CHE,S,FAAt301S,38,Chemical products
+CHE,N,FAAt301I,38,Chemical products
+PLR,E,FAAt301E,39,Plastics and rubber products
+PLR,S,FAAt301S,39,Plastics and rubber products
+PLR,N,FAAt301I,39,Plastics and rubber products
+MANR,E,FAAt301E,16,Wood products
+MANR,E,FAAt301E,25,Furniture and related products
+MANR,E,FAAt301E,26,Miscellaneous manufacturing
+MANR,E,FAAt301E,30,Food and beverage and tobacco products
+MANR,E,FAAt301E,33,Textile mills and textile product mills
+MANR,E,FAAt301E,34,Apparel and leather and allied products
+MANR,E,FAAt301E,35,Paper products
+MANR,E,FAAt301E,36,Printing and related support activities
+MANR,E,FAAt301E,37,Petroleum and coal products
+MANR,S,FAAt301S,16,Wood products
+MANR,S,FAAt301S,25,Furniture and related products
+MANR,S,FAAt301S,26,Miscellaneous manufacturing
+MANR,S,FAAt301S,30,Food and beverage and tobacco products
+MANR,S,FAAt301S,33,Textile mills and textile product mills
+MANR,S,FAAt301S,34,Apparel and leather and allied products
+MANR,S,FAAt301S,35,Paper products
+MANR,S,FAAt301S,36,Printing and related support activities
+MANR,S,FAAt301S,37,Petroleum and coal products
+MANR,N,FAAt301I,16,Wood products
+MANR,N,FAAt301I,25,Furniture and related products
+MANR,N,FAAt301I,26,Miscellaneous manufacturing
+MANR,N,FAAt301I,30,Food and beverage and tobacco products
+MANR,N,FAAt301I,33,Textile mills and textile product mills
+MANR,N,FAAt301I,34,Apparel and leather and allied products
+MANR,N,FAAt301I,35,Paper products
+MANR,N,FAAt301I,36,Printing and related support activities
+MANR,N,FAAt301I,37,Petroleum and coal products
+WHL,E,FAAt301E,40,Wholesale trade
+WHL,S,FAAt301S,40,Wholesale trade
+WHL,N,FAAt301I,40,Wholesale trade
+RET,E,FAAt301E,43,Retail trade
+RET,S,FAAt301S,43,Retail trade
+RET,N,FAAt301I,43,Retail trade
+TRN,E,FAAt301E,48,Transportation and warehousing
+TRN,S,FAAt301S,48,Transportation and warehousing
+TRN,N,FAAt301I,48,Transportation and warehousing
+INF,E,FAAt301E,57,Information
+INF,S,FAAt301S,57,Information
+INF,N,FAAt301I,57,Information
+FIRR,E,FAAt301E,62,Finance and insurance
+FIRR,E,FAAt301E,75,Rental and leasing services and lessors of intangible assets
+FIRR,S,FAAt301S,62,Finance and insurance
+FIRR,S,FAAt301S,75,Rental and leasing services and lessors of intangible assets
+FIRR,N,FAAt301I,62,Finance and insurance
+FIRR,N,FAAt301I,75,Rental and leasing services and lessors of intangible assets
+HSG,ES,FAAt501,2,Private
+ITS,E,FAAt301E,78,Computer systems design and related services
+ITS,S,FAAt301S,78,Computer systems design and related services
+ITS,N,FAAt301I,78,Computer systems design and related services
+ENG,E,FAAt301E,79,"Miscellaneous professional, scientific, and technical services"
+ENG,S,FAAt301S,79,"Miscellaneous professional, scientific, and technical services"
+ENG,N,FAAt301I,79,"Miscellaneous professional, scientific, and technical services"
+PBSR,E,FAAt301E,77,Legal services
+PBSR,E,FAAt301E,79,"Miscellaneous professional, scientific, and technical services"
+PBSR,E,FAAt301E,80,Management of companies and enterprises
+PBSR,E,FAAt301E,82,Administrative and support services
+PBSR,E,FAAt301E,83,Waste management and remediation services
+PBSR,S,FAAt301S,77,Legal services
+PBSR,S,FAAt301S,79,"Miscellaneous professional, scientific, and technical services"
+PBSR,S,FAAt301S,80,Management of companies and enterprises
+PBSR,S,FAAt301S,82,Administrative and support services
+PBSR,S,FAAt301S,83,Waste management and remediation services
+PBSR,N,FAAt301I,77,Legal services
+PBSR,N,FAAt301I,79,"Miscellaneous professional, scientific, and technical services"
+PBSR,N,FAAt301I,80,Management of companies and enterprises
+PBSR,N,FAAt301I,82,Administrative and support services
+PBSR,N,FAAt301I,83,Waste management and remediation services
+EHS,E,FAAt301E,84,Educational services
+EHS,E,FAAt301E,85,Health and social assistance
+EHS,S,FAAt301S,84,Educational services
+EHS,S,FAAt301S,85,Health and social assistance
+EHS,N,FAAt301I,84,Educational services
+EHS,N,FAAt301I,85,Health and social assistance
+AER,E,FAAt301E,91,"Performing arts, spectator sports, museums, and related activities"
+AER,E,FAAt301E,92,"Amusements, gambling, and recreation industries"
+AER,E,FAAt301E,94,Accommodation
+AER,E,FAAt301E,95,Food services and drinking places
+AER,S,FAAt301S,91,"Performing arts, spectator sports, museums, and related activities"
+AER,S,FAAt301S,92,"Amusements, gambling, and recreation industries"
+AER,S,FAAt301S,94,Accommodation
+AER,S,FAAt301S,95,Food services and drinking places
+AER,N,FAAt301I,91,"Performing arts, spectator sports, museums, and related activities"
+AER,N,FAAt301I,92,"Amusements, gambling, and recreation industries"
+AER,N,FAAt301I,94,Accommodation
+AER,N,FAAt301I,95,Food services and drinking places
+AVM,E,FAAt301E,96,"Other services, except government"
+AVM,S,FAAt301S,96,"Other services, except government"
+AVM,N,FAAt301I,96,"Other services, except government"
+EPM,E,FAAt301E,96,"Other services, except government"
+EPM,S,FAAt301S,96,"Other services, except government"
+EPM,N,FAAt301I,96,"Other services, except government"
+IMM,E,FAAt301E,96,"Other services, except government"
+IMM,S,FAAt301S,96,"Other services, except government"
+IMM,N,FAAt301I,96,"Other services, except government"
+OTHR,E,FAAt301E,96,"Other services, except government"
+OTHR,S,FAAt301S,96,"Other services, except government"
+OTHR,N,FAAt301I,96,"Other services, except government"
+GOV,E,FAAt701,2,Equipment
+GOV,N,FAAt701,18,Intellectual property products
+GOV,S,FAAt701,3,Structures
