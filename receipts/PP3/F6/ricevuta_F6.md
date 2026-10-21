@@ -1,6 +1,6 @@
 # Ricevuta della fase F6 — esecuzione preregistrata (contratto S32-PP3)
 
-**Stato: eseguita una volta, in attesa dell'approvazione del rapporto; nessun tag.** Autorizzazione `config/pp3/f6_autorizzazione.toml` approvata dal committente il 21/10/2026 (testo alla lettera in `receipts/PP3/F5/prova_giocattolo/approvazione_prova_e_autorizzazione_F6.toml`), ora `stato = "consumata"`.
+**Stato: eseguita una volta; rapporto finale approvato dal committente il 21/10/2026 (`approvazione_F6.toml`); tag `s32-pp3-F6`; contratto chiuso.** Autorizzazione `config/pp3/f6_autorizzazione.toml` approvata dal committente il 21/10/2026 (testo alla lettera in `receipts/PP3/F5/prova_giocattolo/approvazione_prova_e_autorizzazione_F6.toml`), ora `stato = "consumata"`.
 
 - Esecuzione dal commit `8a8d859` (`julia --project=. scripts/run_pp3_f6.jl`), uscite nel commit `d6c0974`. Preregistrazione `config/pp3/f6_preregistrazione.toml`, SHA-256 `64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7`, invariata; all'avvio l'esecutore ha verificato l'autorizzazione e tutte le impronte del sigillo (codice di `dc4d461`, `Manifest.toml`, HiGHS 1.15.1, manifest F0–F4, configurazioni, contratto, nota n. 1).
 - **Nessun difetto**: l'esecuzione è arrivata in fondo senza errori; nessuna correzione e nessuna ripetizione.
@@ -125,7 +125,7 @@ Catena di C0 contro la catena centrale di PP2 (capacità trasferita, investiment
 
 - `data/pp3/f6/`: le 22 tavole preregistrate (`esiti`, `certificazioni`, `prime10`, `stato_esecuzioni`, `consumo`, `settori`, `aggregati`, `attribuzione`, `round_L3`, `prova_ponte`, `confronto_unita`, `pilota_esiti`, `pilota_a`, `pilota_b`, `pilota_b_piano`, `campione_duali`, `ottimi_multipli`, `inversioni_C2_C3`, `valutatore_produzione`, `valutatore_capacita_J0`, `valutatore_investimento`, `valutatore_C0_PP2`) e `archivio/` (367 file JSON).
 - `receipts/PP3/F6/`: `registro_esecuzioni_F6.csv`, `log_esecuzione_F6.txt`, `manifest_F6.toml`, `impronte_F6.csv`, questa ricevuta.
-- Rapporto finale, bozza: `rapporto/rapporto_finale_S32_PP3_bozza.md`.
+- Rapporto finale: `rapporto/rapporto_finale_S32_PP3.md` (SHA-256 `49de5848c29ce5fc8b5662d63b916914fc12c23142ec18b817225ae66a94780e`).
 
 ## 8. Prove e codice scritto dopo l'esecuzione
 
@@ -133,4 +133,4 @@ Catena di C0 contro la catena centrale di PP2 (capacità trasferita, investiment
 - `test/runtests_pp3_f5.jl` aggiornato per lo stato dopo la F6: il manifest della F5 contiene l'autorizzazione in bozza, quindi quel file si esclude dal confronto delle impronte; con l'autorizzazione approvata e consumata la prova verifica lo stato e l'esistenza del registro e non chiama più l'esecutore, che rifiuterebbe comunque una seconda esecuzione.
 - `Pkg.test()`: superate tutte le prove tranne le 2 ereditate della F3 di S32-PP2 (`test/runtests_f3.jl`, righe 77 e 78).
 
-In attesa dell'approvazione del rapporto. Tag `s32-pp3-F6` solo dopo l'approvazione.
+Rapporto approvato con due aggiunte (paragrafo descrittivo nella Domanda 3, questione aperta n. 8); testo alla lettera in `approvazione_F6.toml`. Tag `s32-pp3-F6`. Il contratto S32-PP3 è chiuso.

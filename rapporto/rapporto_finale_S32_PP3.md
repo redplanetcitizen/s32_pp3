@@ -1,6 +1,6 @@
-# Rapporto finale del contratto S32-PP3 — bozza
+# Rapporto finale del contratto S32-PP3
 
-**Bozza in attesa di approvazione del committente; nessun tag.** Piano con capacità in tutti i settori e certificazione rafforzata. Esecuzione della F6 del 21/10/2026 (commit `8a8d859`, uscite `d6c0974`), preregistrazione `64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7`. Dati e tavole: `receipts/PP3/F6/ricevuta_F6.md` e `data/pp3/f6/`.
+**Approvato dal committente il 21/10/2026, con due aggiunte (testo alla lettera in `receipts/PP3/F6/approvazione_F6.toml`); tag `s32-pp3-F6`; contratto chiuso.** Piano con capacità in tutti i settori e certificazione rafforzata. Esecuzione della F6 del 21/10/2026 (commit `8a8d859`, uscite `d6c0974`), preregistrazione `64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7`. Dati e tavole: `receipts/PP3/F6/ricevuta_F6.md` e `data/pp3/f6/`.
 
 Il rapporto distingue tre piani (§1 del contratto): **A. ammissibilità** dei bilanci, **B. qualità economica** della soluzione, **C. capacità di spiegare** l'economia osservata. Un modello risolvibile è un risultato analitico, non una prova della praticabilità economica e politica della pianificazione.
 
@@ -48,6 +48,8 @@ Terminologia: «quota non sostenuta» = 1 − λ (`unsupported_share`); «scarto
 Con la capacità prudente (u = 1) la quota non sostenuta cresce con le origini, fino al 28,3% del consumo previsto nel 2019; con la capacità ampia (divisa per l'utilizzo dell'industria totale) il consumo previsto è sostenuto a ogni origine. Nessuna inversione fra prudente e ampia, né in λ né nel consumo del primo anno per gruppo, in nessuna delle tre coppie. In C2 la riga che limita λ è la capacità di ITS (servizi informatici, gruppo di J°), con il tetto d'importazione dello stesso gruppo. Il minimo di λ_max della F4 per l'anno 2017 (CONR, 0,052, variante prudente), calcolato con l'investimento di J° come domanda fissa, era una stima pessimista, come registrato nell'approvazione della F4: con l'investimento endogeno λ del 2017 in C2 è 0,851.
 
 **Domanda 3 — accumulazione.** Investimento del primo anno (J\* e gruppi privati di J°, più I^exo di GOV e HSG): C1 da 56 a 195 miliardi; C2 da 450 a 1.120 miliardi; C3 da 199 a 1.291 miliardi. Nel 2019 C2 investe soprattutto in INF, PBSR, TRN, FIRR, CONR, WHL; C3 in INF, UTL, FIRR, PBSR, TRN, EHS. Le ore usate nel primo anno sono fra il 70 e il 91% del monte ore in C2 e fra il 92 e il 95% in C3: il lavoro non vincola (resta solo un vincolo, §4.3). La capacità lasciata al terminale è nelle tavole `settori` (righe del terminale per J\* e J°).
+
+In C2 λ diminuisce a ogni origine (da 0,984 a 0,717). Nella stessa catena la capacità di J° trasferita è sotto la capacità di riferimento della F2 (mediana 0,897, da 0,772 a 1,065) e l'investimento pianificato del primo anno è fra il 56 e il 78% dell'osservato; con W = 1 il calo è più forte (0,686 nel 2019). È un accostamento di risultati, non una spiegazione dimostrata.
 
 **Domanda 4 — orizzonte e capacità ferma.** Con W = 1 λ scende in C2 di 0,002–0,03 e in C3 il 2018 e il 2019 vanno sotto 1 (0,981 e 0,895): con una finestra di un anno diventano limitanti le righe del terminale di J° (INF, FIRR, PBSR, TRN). Con d^F = d/2 (solo J\*) λ di C2 cambia di al più 0,0024; C3_dFhalf coincide con C3 negli anni 2015–2018 ed è non valutabile nel 2019 (sezione A).
 
@@ -102,7 +104,8 @@ Le stesse cinque di PP2, che il modello misura e non giustifica: il paniere da g
 5. Un modello in milioni con righe V9 normalizzate supererebbe la soglia del residuo primale nel 2017, o il residuo dipende dalla scala delle sole righe V9?
 6. Con quote Detail aggiornate o un vincolo di bilancio di ELE costruito per anno, quanto si ridurrebbe lo scarto di chiusura del pilota?
 7. Quanto dell'effetto C0 → C1 si deve alla previsione di f^exo e quanto al L3 lessicografico, se un contratto successivo le separasse?
+8. La discesa di λ lungo la catena C2 dipende da un'accumulazione insufficiente, dovuta a un obiettivo che massimizza il primo anno con una finestra breve? Un contratto successivo potrebbe verificarlo con finestre più lunghe o con un terminale diverso.
 
 ## Consegne
 
-Codice con l'ambiente bloccato (`Project.toml`, `Manifest.toml`); tavole per origine, configurazione e livello con l'archivio dei punti e i tempi (`data/pp3/f6/`); ricevute F0–F6 (`receipts/PP3/`); questo rapporto, in bozza; autorizzazione della F6 chiusa come consumata (`config/pp3/f6_autorizzazione.toml`). Tag `s32-pp3-F6` dopo l'approvazione del rapporto.
+Codice con l'ambiente bloccato (`Project.toml`, `Manifest.toml`); tavole per origine, configurazione e livello con l'archivio dei punti e i tempi (`data/pp3/f6/`); ricevute F0–F6 (`receipts/PP3/`); questo rapporto; autorizzazione della F6 chiusa come consumata (`config/pp3/f6_autorizzazione.toml`). Tag `s32-pp3-F6`.
