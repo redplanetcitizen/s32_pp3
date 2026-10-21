@@ -1,6 +1,6 @@
 # Ricevuta della fase F4 — verifica preliminare senza ottimizzazioni (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione: solo aritmetica. La fase è descrittiva e nessuna lettura propone cambiamenti di parametri. Costruita dal commit `690e8dde0b80`; pacchetti F1 e F2 verificati contro i loro manifest; tavole di S32-PP2 uguali al repository chiuso (`9505ebf`, `input_PP2.csv`).
+**Stato: approvata dal committente il 21/10/2026 (sezione «Approvazione»); tag `s32-pp3-F4`.** Nessuna ottimizzazione: solo aritmetica. La fase è descrittiva e nessuna lettura propone cambiamenti di parametri. Costruita dal commit `690e8dde0b80`; pacchetti F1 e F2 verificati contro i loro manifest; tavole di S32-PP2 uguali al repository chiuso (`9505ebf`, `input_PP2.csv`).
 
 ## 0. Controllo di riproduzione
 
@@ -205,4 +205,16 @@ Input per gruppo (`differenze_input_per_gruppo.csv`, capacità di J\* del raccor
 - `receipts/PP3/F4/`: `manifest_F4.toml` (uscite, input, codice), `impronte_F4.csv`, questa ricevuta.
 - Script: `scripts/build_pp3_f4.jl` (`julia --project=. scripts/build_pp3_f4.jl`); passo 0: `scripts/passo2_3_capacita_lambda.jl` della verifica preliminare.
 
-In attesa di approvazione del committente. Nessun tag; la F5 richiede una nuova riga di approvazione.
+Consegnata in attesa di approvazione; approvazione in fondo.
+
+## Approvazione (21/10/2026)
+
+La ricevuta F4 (codice `690e8dd`, risultati `b36c39c`, manifest `4f39efbf…e728`) è approvata dal committente; testo alla lettera in `receipts/PP3/F4/approvazione_F4.toml`.
+
+- **Approvati come dichiarati:** la capacità di riferimento della F2 come sostituto della catena per τ = 2015–2018; UTL esclusa dal controllo di x_τ, con lo scarto di 2 milioni del 2015 riportato a parte.
+- **Lettura registrata, senza effetti sui parametri:** «nella F4 l'investimento E+S previsto dei gruppi di J° è trattato come domanda fissa (insieme C1), mentre in C2 e C3 è endogeno. Per questo i minimi della variante prudente (CONR: 0,699 nel 2016, 0,052 nel 2017, 0,568 nel 2018) sono una stima pessimista».
+- **Esito di `Pkg.test()`** (commit `b36c39c`): 251 395 prove superate, 2 fallite, nessun errore. Fallite solo le 2 prove ereditate dalla F3 di S32-PP2 (`test/runtests_f3.jl`, righe 77–78); S32-PP3 F4 1333 su 1333.
+
+Dati e manifest invariati.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F4`. La F5 richiede una nuova riga di approvazione.

@@ -1,0 +1,31 @@
+# Approvazione della fase F4 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F4"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_codice = "690e8dd"
+commit_risultati = "b36c39c"
+manifest_sha256 = "4f39efbfcd563c5f21d1b8472bca5baa3bf99899ce5f817ffe3dc5b011f3e728"
+
+[esito_pkg_test]
+commit = "b36c39c"
+prove_superate = 251395
+prove_fallite = 2
+errori = 0
+fallite = ["test/runtests_f3.jl:77", "test/runtests_f3.jl:78"]
+nota = "fallite solo le 2 prove ereditate dalla F3 di S32-PP2; S32-PP3 F4 1333 su 1333"
+
+[testo]
+messaggio = """
+Approvazione della F4 di S32-PP3
+
+- La ricevuta F4 (codice 690e8dd, risultati b36c39c) è approvata. Crea il tag annotato s32-pp3-F4.
+- Approvati come dichiarati:
+  - capacità di riferimento della F2 come sostituto della catena per τ = 2015–2018;
+  - UTL esclusa dal controllo di x_τ, con lo scarto di 2 milioni del 2015 riportato a parte.
+- Lettura registrata, senza effetti sui parametri: nella F4 l'investimento E+S previsto dei gruppi di J° è trattato come domanda fissa (insieme C1), mentre in C2 e C3 è endogeno. Per questo i minimi della variante prudente (CONR: 0,699 nel 2016, 0,052 nel 2017, 0,568 nel 2018) sono una stima pessimista.
+- Aggiungi all'approvazione l'esito di Pkg.test(): fallite solo le 2 prove ereditate dalla F3 di PP2 (test/runtests_f3.jl, righe 77–78).
+- Registra l'approvazione con questo testo alla lettera.
+
+Poi ti fermi: la F5 richiede una nuova riga di approvazione.
+"""
+riga_di_approvazione = "Approvo la ricevuta F4 e la lettura registrata"
