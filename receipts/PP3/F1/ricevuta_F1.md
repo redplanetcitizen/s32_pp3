@@ -1,6 +1,6 @@
 # Ricevuta della fase F1 — previsioni (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Nessun parametro e nessuna capacità: sono della F2.
+**Stato: approvata dal committente il 21/10/2026 (sezione 8); tag `s32-pp3-F1`.** Nessuna ottimizzazione. Nessun parametro e nessuna capacità: sono della F2.
 
 - Contratto SHA-256 `1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6`; nota interpretativa n. 1 SHA-256 `d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761` (la F1 non applica sezioni della nota: il §3 è della F2, i §2, §4, §5, §6 della F3, il §7 del rapporto finale).
 - Costruita dal commit `9b1b32c034a5`. Pacchetto F0 (tag `s32-pp3-F0`) verificato contro il suo manifest; input di S32-PP2 uguali al repository chiuso (`9505ebf`).
@@ -96,4 +96,14 @@ Nessun dato mancante è stato convertito in zero.
 - `receipts/PP3/F1/`: `manifest_F1.toml` (fonte, unità e impronta di ogni file, impronte dei tre insiemi), `impronte_F1.csv`, questa ricevuta.
 - Codice: `src/pp3_f1.jl`, `src/pp3_f1_receipt.jl`, `scripts/build_pp3_f1.jl`, `config/pp3/f1.toml`, `config/pp3/schede/L-PP3-F1-DEFL.toml`, `test/runtests_pp3_f1.jl`.
 
-In attesa di approvazione del committente. Nessun tag; la F2 richiede una nuova riga di approvazione.
+
+## 8. Approvazione (21/10/2026)
+
+La ricevuta F1 (commit `20a3e35`, manifest `f71cc97f…a570`) è approvata dal committente. Testo alla lettera in `receipts/PP3/F1/approvazione_F1.toml`. Sono approvate le due scelte di lettura dichiarate nella sezione 2:
+
+1. «R0 si applica alla serie della componente intera, sommando le colonne per gruppo prima della previsione;»
+2. «F02E e F02S per prodotto vengono dalla F0 di S32-PP2, input verificato nella F0 di S32-PP3.»
+
+Dati e manifest invariati.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F1`. La F2 richiede una nuova riga di approvazione.

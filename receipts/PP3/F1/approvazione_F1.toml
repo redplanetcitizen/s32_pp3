@@ -1,0 +1,18 @@
+# Approvazione della fase F1 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F1"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_approvato = "20a3e35"
+manifest_sha256 = "f71cc97fe2dcba1bf658b57673378c0c147070df1d32753d0a350ae37972a570"
+testo = """
+Approvazione della F1 di S32-PP3
+
+- La ricevuta F1 (commit 20a3e35, manifest f71cc97f…a570) è approvata. Crea il tag annotato s32-pp3-F1.
+- Le due scelte di lettura dichiarate nella ricevuta sono approvate:
+  1. R0 si applica alla serie della componente intera, sommando le colonne per gruppo prima della previsione;
+  2. F02E e F02S per prodotto vengono dalla F0 di S32-PP2, input verificato nella F0 di S32-PP3.
+- Registra l'approvazione con questo testo alla lettera, come per la F0.
+
+Poi ti fermi: la F2 richiede una nuova riga di approvazione.
+"""
+riga_di_approvazione = "Approvo la ricevuta di F1 e le due scelte di lettura"
