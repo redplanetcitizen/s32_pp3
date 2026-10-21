@@ -4,7 +4,8 @@
 @testset "S32-PP3 F5" begin
     pre = joinpath(ROOT, "config", "pp3", "f6_preregistrazione.toml"); aut = joinpath(ROOT, "config", "pp3", "f6_autorizzazione.toml")
     m = TOML.parsefile(joinpath(ROOT, "receipts", "PP3", "F5", "manifest_F5.toml"))
-    @test m["optimizations"] == 0 && all(o -> sha256_file(joinpath(ROOT, o["path"])) == o["sha256"], m["outputs"])
+    # The authorization is in the manifest as the F5 draft; after the F6 it is approved and consumed (checked below), so it is excluded here.
+    @test m["optimizations"] == 0 && all(o -> sha256_file(joinpath(ROOT, o["path"])) == o["sha256"], (o for o in m["outputs"] if o["path"] != S32PP2.PP3_AUTH))
     pr = TOML.parsefile(pre); a = TOML.parsefile(aut)
     @test sha256_file(pre) == m["preregistration_sha256"] == a["preregistration_sha256"]
     @test occursin(S32PP2.PP3_SEAL, read(pre, String)) && haskey(pr, "fingerprints") && a["code_commit"] == pr["fingerprints"]["code_commit"]
@@ -26,9 +27,14 @@
     @test a["stato"] != "bozza" || isempty(badfp)
     @test isempty([x for x in badfp if !(x in keys(fp["code"])) && x != "insieme dei file di codice"])
     # authorization: draft, and the executor stops before building any model
-    @test a["approvata"] === false
-    @test_throws ErrorException S32PP2.run_pp3_f6(; repo = ROOT)
-    msg = try S32PP2.run_pp3_f6(; repo = ROOT); "" catch e; sprint(showerror, e) end
-    @test occursin("approvata = false", msg) && !isdir(joinpath(ROOT, pr["paths"]["out"]))
+    # Before the F6: draft, and the executor stops before building any model. After the F6: approved and consumed, the register exists
+    # (the executor refuses a second run); the executor is not called here.
+    if a["approvata"] === false
+        @test_throws ErrorException S32PP2.run_pp3_f6(; repo = ROOT)
+        msg = try S32PP2.run_pp3_f6(; repo = ROOT); "" catch e; sprint(showerror, e) end
+        @test occursin("approvata = false", msg) && !isdir(joinpath(ROOT, pr["paths"]["out"]))
+    else
+        @test a["stato"] == "consumata" && isfile(joinpath(ROOT, pr["paths"]["register"]))
+    end
     @test isfile(joinpath(ROOT, "receipts", "PP3", "F5", "ricevuta_F5.md"))
 end
