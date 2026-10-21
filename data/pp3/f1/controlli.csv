@@ -1,0 +1,8 @@
+check,passed,detail
+input di S32-PP2 uguali al repository chiuso,true,11 file su 11
+c-cappello: previsioni R0 della F1 di PP2 con l'impronta del manifest F1,true,
+quote di J* in F02E e F02S 2014-2018 uguali alla F2 di PP2,true,scarto massimo 0.0
+"f^exo nominale di tau dopo la suddivisione uguale al registro della F2 di PP2, gruppo per gruppo",true,"670 voci, scarto relativo massimo 0.0; voci non nel registro: 0"
+C0: somma del registro uguale al vettore f_exo della F2 di PP2,true,scarto relativo massimo 2.1640471167856833e-16
+"C1 - C2 uguale all'investimento E+S previsto dei gruppi privati di J°, per origine, orizzonte e gruppo",true,scarto relativo massimo 1.3303385915022779e-14
+previsioni: storia letta solo fino all'anno d'origine,true,
