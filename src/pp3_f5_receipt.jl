@@ -56,7 +56,7 @@ function write_receipt_pp3_f5(R; repo::AbstractString = REPO_ROOT)
     w()
     w("## 3. Regole fissate")
     w()
-    w("- Risolutore R3: ", join(["`$k = $v`" for (k, v) in sort(collect(pr["solver"]["highs_options"]))], ", "), "; $(pr["solver"]["time_limit_seconds"]) s; un tentativo.")
+    w("- Risolutore R3: ", join(["`$k = $v`" for (k, v) in sort(collect(pr["solver"]["highs_options"]); by = first)], ", "), "; $(pr["solver"]["time_limit_seconds"]) s; un tentativo.")
     w("- Soglie di certificazione: residui scalati, gap e complementarità ≤ $(pr["tolerances"]["primal_residual_scaled"]); inammissibilità con certificato di Farkas ",
       "verificato, altrimenti «fallimento numerico» (IPX non lo restituisce, limite approvato in F3).")
     w("- Tolleranze relative: prova ponte $(pr["bridge"]["relative_tolerance"]), confronto fra unità $(pr["unit_comparison"]["relative_tolerance"]), pilota (a) $(pr["pilot_runs"]["relative_tolerance_a"]).")
