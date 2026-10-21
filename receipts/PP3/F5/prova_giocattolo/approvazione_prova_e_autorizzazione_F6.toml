@@ -1,0 +1,19 @@
+# Approvazione della prova dell'esecutore sul giocattolo e autorizzazione della F6, riportate alla lettera dal messaggio del committente
+# del 21/10/2026.
+data = "2026-10-21"
+ricevuta_prova_approvata = "abc34ef"
+preregistrazione_sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+rischio_dichiarato_F6 = ["confronto C0-PP2 del valutatore", "inversioni fra C2 e C3", "esito d'archivio «altro»", "ottimi multipli con il L4 eseguito", "parametro B_est"]
+testo = """
+Autorizzazione della F6 di S32-PP3
+
+- La ricevuta della prova dell'esecutore sul giocattolo (commit abc34ef) è approvata, con gli scostamenti dichiarati: prima esecuzione consumata, tetto di 40 risoluzioni del giocattolo superato, log_ripetizione.txt aggiornato dopo il manifest.
+- Percorsi non provati, registrati come rischio dichiarato della F6: confronto C0–PP2 del valutatore, inversioni fra C2 e C3, esito d'archivio «altro», ottimi multipli con il L4 eseguito, parametro B_est.
+- Imposta approvata = true in config/pp3/f6_autorizzazione.toml, citando la preregistrazione 64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7. Fai commit prima di eseguire.
+- Esegui la F6 una sola volta, come preregistrata: al massimo 380 risoluzioni, nell'ordine e con le dipendenze fissate. Prima la prova ponte; se fallisce, ti fermi.
+- Un difetto ferma la F6: riporta, non correggere e non rieseguire. Le origini senza ottimo certificato e ciò che ne dipende si registrano come «non valutabili».
+- A fine esecuzione imposta lo stato dell'autorizzazione a «consumata».
+
+Consegna: ricevuta F6 in italiano con registro, tavole, archivio, tempi e valutatore, poi la bozza del rapporto finale in tre parti (ammissibilità, qualità economica, capacità esplicativa), con i limiti dichiarati e le formulazioni della nota n. 1, §7. Tag s32-pp3-F6 solo dopo l'approvazione del rapporto. Poi ti fermi.
+"""
+riga_di_approvazione = "Approvo la prova sul giocattolo e autorizzo l’esecuzione della F6 di S32-PP3"
