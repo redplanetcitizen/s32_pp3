@@ -1,0 +1,5 @@
+configuration,origin,lambda_billions,lambda_millions,relative_difference,result
+C2,2017,0.7720492677473955,,,non_valutabile
+C2,2018,0.7171673133538711,0.7171673133538409,4.210742138899415e-14,coincide
+C3,2017,1,,,non_valutabile
+C3,2018,1,1,0,coincide
