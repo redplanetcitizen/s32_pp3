@@ -1,0 +1,10 @@
+check,passed,detail
+input di S32-PP2 uguali al repository chiuso,true,15 file su 15
+UTL: capacita d'apertura e u_bar uguali alla verifica preliminare,true,scarto relativo massimo 0.0
+20 gruppi: capacita di riferimento uguali alla verifica preliminare (prudente e ampia),true,"200 confronti, scarto relativo massimo 2.1540084780900727e-16"
+pi: il metodo riproduce il pi della F2 di PP2 per J*,true,scarto massimo 0.0
+Fisher: il metodo riproduce i fattori della F2 di PP2 per J*,true,scarto massimo 2.220446049250313e-16
+"terminale: G_k di J*, x_cons e x_exo di C0 ricalcolati uguali alla F2 di PP2",true,scarto relativo massimo 3.2755239604107766e-16
+pilota: ore NAICS 2211 + 2212 + 2213 uguali alle ore di UTL della F2 di PP2,true,scarto massimo 2.2737367544323206e-13 milioni di ore
+"controlli di dominio eseguiti (nota n. 1, par. 3)",true,"0 parametri fuori dominio, schede P3 aperte"
+pilota: celle della Detail 2017 lette,true,"6150 celle dal pacchetto F0, 1206 celle delle colonne 2211xx della matrice import; celle con ripiego: 230 su 469; con valore Summary non nullo: 2017 1, 2018 1"

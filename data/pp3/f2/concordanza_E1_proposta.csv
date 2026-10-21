@@ -1,0 +1,43 @@
+kind,item,eia_sector,basis
+gruppo_utilizzatore,AGR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,MIN,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,BMR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,CONR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,MET,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,FAB,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,MAC,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,ELC,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,ELT,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,MOT,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,OTR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,NMM,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,CHE,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,PLR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,MANR,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,WHL,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,RET,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,TRN,TRANSPORTATION,trasporti (par. 7)
+gruppo_utilizzatore,INF,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,FIRR,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,HSG,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,ITS,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,ENG,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,PBSR,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,EHS,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,AER,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,AVM,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,EPM,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,IMM,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,OTHR,COMMERCIAL,"commerciale, gruppo dei servizi (par. 7)"
+gruppo_utilizzatore,GOV,COMMERCIAL,"commerciale, GOV (par. 7)"
+gruppo_utilizzatore,ELE,INDUSTRIAL,industriale (par. 7)
+gruppo_utilizzatore,UTR,INDUSTRIAL,industriale (par. 7)
+domanda_finale,"F010 (consumo delle famiglie, c-cappello)",RESIDENTIAL,residenziale (par. 7)
+domanda_finale,F06C (consumo pubblico),COMMERCIAL,"proposta: come GOV, gruppo commerciale"
+domanda_finale,F07C (consumo pubblico),COMMERCIAL,"proposta: come GOV, gruppo commerciale"
+domanda_finale,F10C (consumo pubblico),COMMERCIAL,"proposta: come GOV, gruppo commerciale"
+domanda_finale,F030,TOTAL (p_bar),"par. 7: scorte, esportazioni e importazioni con p_bar"
+domanda_finale,F040,TOTAL (p_bar),"par. 7: scorte, esportazioni e importazioni con p_bar"
+domanda_finale,F050,TOTAL (p_bar),"par. 7: scorte, esportazioni e importazioni con p_bar"
+domanda_finale,"altre colonne di investimento (F02E, F02S, F02R, F02N, F06-F10 S, E, N)",TOTAL (p_bar),"proposta: come la produzione, con p_bar"
+produzione,produzione di ELE,TOTAL (p_bar),par. 7
