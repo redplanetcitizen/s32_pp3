@@ -79,9 +79,9 @@ function build_pp3_f5(; repo::AbstractString = REPO_ROOT)
     catch e
         sprint(showerror, e)
     end
-    first_stmt = let src = read(joinpath(repo, "src", "pp3_f6.jl"), String)
-        body = split(split(src, "function run_pp3_f6(; repo::AbstractString = REPO_ROOT)\n")[2], '\n')[1]
-        occursin("pp3_f6_authorization(repo)", body)
+    first_stmt = let lines = [rstrip(l, '\r') for l in split(read(joinpath(repo, "src", "pp3_f6.jl"), String), '\n')]
+        i = findfirst(l -> startswith(l, "function run_pp3_f6("), lines)
+        i !== nothing && occursin("pp3_f6_authorization(repo)", lines[i + 1])
     end
     chk!("con approvata = false l'esecutore della F6 si ferma prima di costruire il primo modello",
          occursin("approvata = false", msg) && first_stmt && !isdir(out6) && !isfile(reg6),
