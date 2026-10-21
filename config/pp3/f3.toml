@@ -1,0 +1,141 @@
+# Fase F3 del contratto S32-PP3 (par. 4, 5, 7, 8, 9; nota interpretativa n. 1, par. 2, 4, 5, 6): codice e prove.
+# Nessuna risoluzione sui dati reali (il guardiano rifiuta senza l'autorizzazione della F6); al piu 40 risoluzioni del giocattolo.
+# Decisioni del committente del 21/10/2026 (sei punti) registrate nella ricevuta F3.
+
+[meta]
+contratto = "S32-PP3"
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+fase = "F3"
+
+[paths]
+out = "data/pp3/f3"
+receipt = "receipts/PP3/F3"
+toy_register = "receipts/PP3/F3/registro_risoluzioni_giocattolo_F3.csv"
+f2_manifest = "receipts/PP3/F2/manifest_F2.toml"
+f1_manifest = "receipts/PP3/F1/manifest_F1.toml"
+
+[real_data]
+solve_authorized = false         # si apre solo con l'autorizzazione della F6
+
+[toy_budget]
+max_solves = 40
+
+# Risolutore R3 (par. 8).
+[solver]
+time_limit_seconds = 60.0
+[solver.highs_options]
+solver = "ipx"
+run_crossover = "on"
+ipm_optimality_tolerance = 1e-8
+presolve = "off"
+primal_feasibility_tolerance = 1e-9
+dual_feasibility_tolerance = 1e-9
+random_seed = 0
+threads = 1
+
+# Limiti di HiGHS 1.15.1 del requisito 2 (par. 8): un modello con un valore fuori limite si rifiuta prima di risolvere.
+[limits]
+small_matrix_value = 1e-9
+large_matrix_value = 1e15
+infinite_bound = 1e20            # termini noti e limiti delle variabili (controllo indicativo per i termini noti, decisione 4)
+infinite_cost = 1e20
+
+[tolerances]                     # soglie di PP2 (par. 8)
+primal_residual_scaled = 1e-7
+dual_residual_scaled = 1e-7
+relative_gap = 1e-7
+complementarity_scaled = 1e-7
+farkas = 1e-7
+epsilon_absolute = 1e-9          # par. 5: eps = max(1e-9, 1e-7 |z*|)
+epsilon_relative = 1e-7
+
+[lex]                            # par. 5 e nota n. 1, par. 2
+max_rounds = 5
+dual_threshold = 1e-9
+
+[scale]
+money_divisor = 1000.0           # miliardi
+normalize_v9 = true
+
+[units.milioni]                  # decisione 5: come la T2 e la prova di scala di PP2
+money_divisor = 1.0
+normalize_v9 = false
+
+[origins]
+years = [2014, 2015, 2016, 2017, 2018]
+
+# Configurazioni (par. 7). fexo: insieme della F1; j0: capacita in J° e variante dei parametri della F2; l3: pp2 o lex.
+[[configuration]]
+id = "C0"
+W = 2
+fexo = "C0"
+j0 = "none"
+l3 = "pp2"
+pairs = "central"
+
+[[configuration]]
+id = "C1"
+W = 2
+fexo = "C1"
+j0 = "none"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2"
+W = 2
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C3"
+W = 2
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2_w1"
+W = 1
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C3_w1"
+W = 1
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "central"
+
+[[configuration]]
+id = "C2_dFhalf"
+W = 2
+fexo = "C2"
+j0 = "prudente"
+l3 = "lex"
+pairs = "dF_half"
+
+[[configuration]]
+id = "C3_dFhalf"
+W = 2
+fexo = "C3"
+j0 = "ampia"
+l3 = "lex"
+pairs = "dF_half"
+
+# GOV e HSG: investimento esogeno (decisione 1): I^exo_GOV = previsione F1 dell'investimento pubblico sommata sui prodotti per
+# la quota E+S (colonne S ed E di F06, F07, F10 sul totale delle nove) dell'anno d'origine; I^exo_HSG = previsione F1 di F02R.
+[iexo]
+GOV = { component = "investimento_pubblico", es_columns = ["F06S", "F06E", "F07S", "F07E", "F10S", "F10E"], all_columns = ["F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N"] }
+HSG = { component = "abitativo" }
+
+[pilot]
+origins = [2017, 2018]
+base = "C2"

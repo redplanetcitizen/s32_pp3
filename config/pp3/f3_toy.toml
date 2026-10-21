@@ -1,0 +1,81 @@
+# Giocattolo della F3 di S32-PP3 (par. 9): casi con soluzioni a mano per J° e per il L3 lessicografico, verifica del certificato
+# di Farkas con IPX (T8 della F3 di S32-PP2), un modello rifiutato dal controllo dei limiti. Fissato prima di ogni risoluzione;
+# al piu 40 risoluzioni (registro persistente). Criterio di confronto con le soluzioni a mano: 1e-6 relativo (assoluto 1e-9 per s1).
+# D = I, B = 0, una componente di consumo, nessuna importazione, ore non vincolanti: ogni soluzione si ricava a mano.
+
+[[case]]
+id = "TJ1_J0_lex_due_round"
+W = 1
+products = ["A", "B"]
+jstar = ["A"]
+j0 = ["B"]
+chat = [[8.0, 10.0]]            # anno 1: A, B
+fexo = [[0.0, 0.0]]
+H = [100.0]
+C = [20.0]                      # J*: A
+ubar = [1.0]
+d = [0.1]
+dF = [0.1]
+kappa = [1.0]
+pi = [[1.0], [0.0]]             # prodotti x J*: l'investimento di A usa il prodotto A
+xfix = [0.0]
+xcons = [0.0]
+C0 = [8.0]                      # J°: B
+ubar0 = [1.0]
+d0 = [0.1]
+kappa0 = [1.0]
+pi0 = [[1.0], [0.0]]            # prodotti x J°: l'investimento di B usa il prodotto A
+endog0 = [true]
+Iexo = [[0.0]]
+xfix0 = [0.0]
+xcons0 = [10.0]                 # terminale di B: Cn0 >= 10 lambda
+# Soluzioni a mano. L1: la capacita di B (8) contro c-cappello 10: lambda = 0,8. L2: c_A = 8, c_B = 8: 1 + 0,8 = 1,8.
+# L3 round 1: il margine di capacita di B e chiuso da L2; con gli epsilon (lambda >= 0,8 - 8e-8) vale (8 - c_B) / 8 <= 1e-7:
+# s1 = 1e-7; si fissa solo questa riga (unico duale non nullo). Round 2, righe libere capacita di A (rif. 20) e terminale di B
+# (rif. 8): (20 - 8 - J0) / 20 = (7,2 + J0 - 8) / 8, J0 = 4, s2 = 0,4 (piu 5,7e-8 dagli epsilon). Entrambe si fissano: nessuna
+# riga libera, il L4 non si esegue. Risoluzioni: 4.
+hand = { L1 = 0.8, L2 = 1.8, L3r1 = 1e-7, L3r2 = 0.4, rounds = 2, L4 = "non_eseguito_nessuna_riga_libera", J0 = 4.0 }
+
+[[case]]
+id = "TJ2_J0_esogeno_due_anni"
+W = 2
+products = ["A", "B", "G"]
+jstar = ["A"]
+j0 = ["B", "G"]
+chat = [[10.0, 10.0, 10.0], [10.0, 10.0, 12.0]]
+fexo = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+H = [1000.0, 1000.0]
+C = [100.0]
+ubar = [1.0]
+d = [0.1]
+dF = [0.1]
+kappa = [1.0]
+pi = [[1.0], [0.0], [0.0]]
+xfix = [0.0]
+xcons = [0.0]
+C0 = [10.0, 10.0]
+ubar0 = [1.0, 1.0]
+d0 = [0.1, 0.2]
+kappa0 = [1.0, 2.0]
+pi0 = [[1.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+endog0 = [true, false]          # G come GOV e HSG: J = 0, capacita da I^exo / kappa
+Iexo = [[0.0, 4.0], [0.0, 2.0]]
+xfix0 = [0.0, 0.0]
+xcons0 = [0.0, 0.0]
+# Soluzioni a mano. G: capacita dell'anno 2 = 0,8 x 10 + 4/2 = 10 contro c-cappello 12: lambda = 10/12. B investe J0_1 = 1 per
+# arrivare a 10 nell'anno 2. L2 = 5 x 1 + 10/12. Perturbazione C_apertura di G di +1e-3: lambda = (0,8 x 10,01 + 2) / 12.
+hand = { L1 = 0.8333333333333334, L2 = 5.833333333333333, L1_pert_C_G = 0.8340000000000001 }
+perturb = { parameter = "C_apertura", key = "G", theta = 1e-3, level = "L1" }
+
+# Verifica del certificato di Farkas con IPX: il caso T8 della F3 di S32-PP2 (config/f3_toy.toml), livello L1.
+[farkas]
+case = "T8_inammissibile"
+level = "L1"
+
+# Modello rifiutato: TJ1 con un coefficiente d'investimento di 1e-10 (sotto small_matrix_value): si registra, non si risolve.
+[refusal]
+case = "TJ1_J0_lex_due_round"
+pi0_override = [[1e-10], [0.0]]
+
+[budget]
+planned_solves = 9              # TJ1 4, TJ2 2, perturbazione 1, T8 1, rifiuto 1 (conta come esecuzione consumata)
