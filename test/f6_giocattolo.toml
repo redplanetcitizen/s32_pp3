@@ -1,0 +1,186 @@
+# Prova dell'esecutore della F6 sul giocattolo (decisione del committente del 21/10/2026, scostamento dichiarato fuori dalle fasi
+# scritte). Solo istanze del giocattolo; il guardiano sui dati reali resta attivo (config/pp3/f6_autorizzazione.toml, approvata = false).
+# Al piu 31 risoluzioni (residuo del budget di 40 del giocattolo dopo le 9 della F3): il guardiano della prova le conta in un registro
+# proprio. Fissato prima di ogni risoluzione, con le soluzioni a mano e i valori attesi. Criterio: 1e-6 relativo (assoluto 1e-9 per i
+# primi round del L3 vicini a zero). Il codice della prova (test/prova_f6_giocattolo.jl) sta fuori da src/ e scripts/: l'impronta del
+# codice sigillata non cambia.
+#
+# Istanza base (il caso TJ1 della F3, con la componente pubblica a previsione nulla): D = I, B = 0, nessuna importazione, ore non
+# vincolanti; J* = A (capacita 20), J° = B (capacita 8); l'investimento di B usa il prodotto A; terminale di B: Cn0 >= 10 lambda.
+
+[budget]
+max_solves = 31
+planned_solves = 30             # ponte 4, C2 8, TR 1 (rifiuto), TB 1, unita 1, pilota 9, duali 4, ottimi 2
+
+[base]
+W = 1
+products = ["A", "B"]
+jstar = ["A"]
+j0 = ["B"]
+chat_households = [8.0, 10.0]
+chat_government = [0.0, 0.0]
+fexo = [0.0, 0.0]
+H = 100.0
+C = 20.0
+ubar = 1.0
+d = 0.1
+dF = 0.1
+kappa = 1.0
+pi = [1.0, 0.0]                 # prodotti A, B per l'investimento di A
+xfix = 0.0
+xcons = 0.0
+C0 = 8.0
+ubar0 = 1.0
+d0 = 0.1
+kappa0 = 1.0
+pi0 = [1.0, 0.0]                # l'investimento di B usa il prodotto A
+xfix0 = 0.0
+xcons0 = 10.0
+
+# Configurazioni della prova (ordine dell'esecutore: ponte, C2, TR, TB, confronto fra unita, pilota, duali, ottimi multipli).
+# C0: istanza base alle due origini (prova ponte, solo L1 e L2). C2: catena lessicografica sulla base. TR: base con il coefficiente
+# d'investimento di B 1e-10 (sotto small_matrix_value): rifiutata, conta come consumata. TB: base con x_fix di B = 100 (Cn0 non puo
+# superare 7,2 + 20): inammissibile; IPX non restituisce il certificato di Farkas, quindi l'esito e "fallimento_numerico".
+[overrides]
+TR = { pi0 = [1e-10, 0.0] }
+TB = { xfix0 = 100.0 }
+
+# Fattori di Fisher della prova: J* 0,9 e J° 1,25.
+[fisher]
+jstar = 0.9
+j0 = 1.25
+
+# Unita: "miliardi" = scala 1, righe V9 normalizzate; "milioni" = scala 0,001 (valori per mille), righe V9 non normalizzate.
+[units]
+miliardi = { money_divisor = 1.0, normalize_v9 = true }
+milioni = { money_divisor = 0.001, normalize_v9 = false }
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Soluzioni a mano.
+#
+# Origine 1 (base). L1: lambda = 8/10 = 0,8 (capacita di B). L2: 8/8 + 8/10 = 1,8. L3 round 1: il margine di capacita di B e chiuso
+# dal L2; con gli epsilon s1 = 1e-7; si fissa solo quella riga. Round 2: (20 - 8 - J0)/20 = (7,2 + J0 - 8)/8, J0 = 4, s2 = 0,4;
+# entrambe le righe si fissano, nessuna riga libera, L4 non eseguito. Capacita lasciata: A 0,9 x 20 + J_A = 18 (J_A = 0), B 7,2 + 4 =
+# 11,2. Con i fattori di Fisher l'origine 2 apre con A 18 x 0,9 = 16,2 e B 11,2 x 1,25 = 14.
+# Origine 2. L1: lambda = 1 (B 10 <= 14, A 8 + J0 <= 16,2). L2 = 2. L3 round 1: margine di B (14 - 10)/14 = 0,285714..., costante;
+# si fissa solo quella riga. Round 2: (16,2 - 8 - J0)/16,2 = (12,6 + J0 - 10)/10, J0 = 39,88/26,2 = 1,5221374, s2 = 0,4122137;
+# entrambe si fissano, L4 non eseguito.
+[expected.C2_1]
+L1 = 0.8
+L2 = 1.8
+L3r1 = 1e-7
+L3r2 = 0.4
+rounds = 2
+L4 = "non_eseguito_nessuna_riga_libera"
+J0 = 4.0
+C_next_A = 18.0
+C_next_B = 11.2
+outcome = "sostegno_parziale"
+
+[expected.C2_2]
+opening_A = 16.2
+opening_B = 14.0
+L1 = 1.0
+L2 = 2.0
+L3r1 = 0.2857142857142857
+L3r2 = 0.41221374045801526
+rounds = 2
+L4 = "non_eseguito_nessuna_riga_libera"
+J0 = 1.5221374045801527
+outcome = "previsione_sostenuta"
+
+# Prova ponte: C0 alle origini 1 e 2 sulla base; riferimento (come i valori di PP2) L1 = 0,8, L2 = 1,8: superata.
+[expected.bridge]
+L1 = 0.8
+L2 = 1.8
+result = "superata"
+
+# Confronto fra unita: C2, origine 2, L1 in milioni con la stessa capacita d'apertura: lambda = 1, coincide.
+[expected.units]
+lambda = 1.0
+result = "coincide"
+
+# TR: L1 rifiutato (registro RIFIUTATO_LIMITI, esito "rifiutato"); origine 2 non valutabile per dipendenza.
+# TB: L1 inammissibile (archivio "inammissibile", raggio di Farkas mancante; esito "fallimento_numerico"); origine 2 non valutabile.
+[expected.TR]
+outcome = "rifiutato"
+register = "RIFIUTATO_LIMITI"
+[expected.TB]
+outcome = "fallimento_numerico"
+archive = "inammissibile"
+
+# Pilota, origine 2, sull'istanza base con i prodotti MAN (= A, J*) ed ELE (= B, J°). Prezzi (miliardi per TWh): p_bar 0,1; residenziale
+# 0,11; commerciale 0,1; industriale 0,07; trasporti 0,1. Scheda E1 della prova: MAN ed ELE industriale.
+# (r) come l'origine 1. (a) cambio di scala: lambda = 0,8, coincide con (r). (b) i consumi delle famiglie di elettricita al prezzo
+# residenziale: in TWh la capacita di ELE e 8/p_bar, il fabbisogno 10/p_res: lambda = 0,8 x 1,1 = 0,88; L2 = 1 + 0,88 = 1,88; round 1
+# s1 = 1e-7; round 2: (20 - 8 - J0)/20 = (7,2 + J0 - 8,8)/8,8, J0 = 137,6/28,8 = 4,7777778, s2 = 0,3611111; L4 non eseguito.
+# Scarto di chiusura (tavole del pilota della prova: produzione di ELE 8, consumo delle famiglie 8, milioni): 0,008/0,1 - 0,008/0,11
+# = 0,0072727 TWh. Differenza del piano (b) - (r): x di ELE 0; consumo di ELE 8,8 - 8 = 0,8; J di ELE 4,7777778 - 4; x di ELE in (b)
+# 0,08 TWh.
+[pilot]
+prices = { TOTAL = 0.1, RESIDENTIAL = 0.11, COMMERCIAL = 0.1, INDUSTRIAL = 0.07, TRANSPORTATION = 0.1 }
+e1 = { MAN = "INDUSTRIAL", ELE = "INDUSTRIAL" }
+make_ele = 8.0
+households_ele = 8.0
+
+[expected.pilot_r]
+L1 = 0.8
+L2 = 1.8
+L3r1 = 1e-7
+L3r2 = 0.4
+rounds = 2
+J0 = 4.0
+[expected.pilot_a]
+L1 = 0.8
+result = "coincide"
+[expected.pilot_b]
+L1 = 0.88
+L2 = 1.88
+L3r1 = 1e-7
+L3r2 = 0.3611111111111111
+rounds = 2
+J0 = 4.777777777777778
+closing_gap_TWh = 0.007272727272727273
+lambda_difference = 0.08
+x_ELE_difference = 0.0
+c_ELE_difference = 0.8
+J_ELE_difference = 0.7777777777777778
+x_ELE_TWh_b = 0.08
+
+# Campione dei duali: C2, origine 1, L1 e L2, parametri C_apertura e x_fix_ridotto. C_apertura: S di A = 0 (capacita non vincolante),
+# S di B = 0,1 x 8 = 0,8 (riga V3o; V5o con duale nullo): settore B; theta = 1e-3: L1 0,8008, L2 1,8008, conforme. x_fix_ridotto:
+# x_fix nulli, S = 0 per A e B: parita, settore A; L1 0,8, L2 1,8, conforme.
+[duals]
+origins = [1]
+levels = ["L1", "L2"]
+parameters = ["C_apertura", "x_fix_ridotto"]
+[expected.duals]
+C_apertura = { sector = "B", S_L1 = 0.8, S_L2 = 0.8, z_L1 = 0.8008, z_L2 = 1.8008, result = "conforme" }
+x_fix_ridotto = { sector = "A", S_L1 = 0.0, S_L2 = 0.0, z_L1 = 0.8, z_L2 = 1.8, result = "conforme" }
+
+# Ottimi multipli: C2, origine 1, 1 settore (J maggiore: B, J0 = 4); L4 non eseguito, tutte le righe del L3 fissate entro epsilon:
+# J0 fra 4 - 1,2e-6 e 4 + 1,6e-6 (a mano, dagli epsilon); minimo e massimo entro 1e-5 da 4, ampiezza sotto l'1%: "entro".
+[optima]
+origins = [1]
+sectors = 1
+[expected.optima]
+sector = "B"
+J_base = 4.0
+J_min = 4.0
+J_max = 4.0
+abs_tolerance = 1e-5
+flag = "entro"
+
+# Valutatore: produzione osservata (anno, gruppo) e indici di prezzo tutti 1; investimento osservato nominale E e S; capacita di
+# riferimento di B all'origine 2 = 14. Atteso: produzione pianificata/osservata dell'origine 1 = 12/12 e 8/8, dell'origine 2
+# (8 + 1,5221374)/10 e 10/10; investimento di B origine 1 4/4, origine 2 1,5221374/4; capacita di B passata 11,2 x 1,25 = 14 contro
+# 14: rapporto 1. Il confronto C0-PP2 resta vuoto (nessuna catena C0 nella prova).
+[evaluator]
+xobs = { "2|A" = 12.0, "2|B" = 8.0, "3|A" = 10.0, "3|B" = 10.0 }
+nominv = { "B|E" = 3.0, "B|S" = 1.0, "A|E" = 0.6, "A|S" = 0.4 }
+Cref_B_2 = 14.0
+[expected.evaluator]
+production_ratio = { "1|A" = 1.0, "1|B" = 1.0, "2|A" = 0.9522137404580153, "2|B" = 1.0 }
+investment_ratio_B = { "1" = 1.0, "2" = 0.3805343511450382 }
+capacity_ratio_B_1 = 1.0
+c0_rows = 0
