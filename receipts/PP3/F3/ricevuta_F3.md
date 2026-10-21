@@ -1,6 +1,6 @@
 # Ricevuta della fase F3 — codice e prove (contratto S32-PP3)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna risoluzione sui dati reali: il guardiano le rifiuta finché la F6 non è autorizzata (prova in sezione 4). Risoluzioni del giocattolo: **9 su 40**, una sola esecuzione, registro `receipts/PP3/F3/registro_risoluzioni_giocattolo_F3.csv`. Costruita dal commit `93ca89c6b8b7`.
+**Stato: approvata dal committente il 21/10/2026 (sezione «Approvazione»); tag `s32-pp3-F3`.** Nessuna risoluzione sui dati reali: il guardiano le rifiuta finché la F6 non è autorizzata (prova in sezione 4). Risoluzioni del giocattolo: **9 su 40**, una sola esecuzione, registro `receipts/PP3/F3/registro_risoluzioni_giocattolo_F3.csv`. Costruita dal commit `93ca89c6b8b7`.
 
 ## 1. Decisioni del committente (21/10/2026)
 
@@ -91,8 +91,22 @@ Nessuna scheda aperta.
 - `data/pp3/f3/`: `controlli.csv`, `giocattolo_certificazioni.csv`, `giocattolo_esiti.csv`, `giocattolo_prime10.csv`, `giocattolo_round_L3.csv`, `identita_C0_PP2.csv`, `identita_terminale.csv`, `iexo_GOV_HSG.csv`, `inventario_modelli_F6.csv`, `pilota_identita_tavole.csv`, `pilota_scarto_di_chiusura.csv`, `prezzi_investimento_2017.csv`, `prezzi_produzione_2017.csv`, `schede_aperte.csv`, `valutatore_prova_C0_contro_PP2.csv`, `valutatore_prova_capacita_J0.csv`, `valutatore_prova_investimento.csv`, `valutatore_prova_produzione.csv`, `voci_fuori_limite.csv`; `archivio_giocattolo/` (9 file).
 - `receipts/PP3/F3/`: `manifest_F3.toml`, `impronte_F3.csv`, `registro_risoluzioni_giocattolo_F3.csv`, questa ricevuta.
 
-In attesa di approvazione del committente. Nessun tag; la F4 richiede una nuova riga di approvazione.
+Consegnata in attesa di approvazione; approvazione in fondo.
 
 ## Nota successiva alla costruzione
 
 Alla prima esecuzione di `Pkg.test()` una prova di `test/runtests_pp3_f3.jl` (riga 15) dava errore per il nome della chiave delle configurazioni (`configurations` invece di `configuration`, come in `config/pp3/f3.toml`). Corretto il nome nella prova; nessun codice di `src/`, nessuna uscita e nessun parametro sono cambiati, e la build non è stata rieseguita (il registro del giocattolo resta di 9 esecuzioni). L'impronta di `test/runtests_pp3_f3.jl` nel manifesto è quella al momento della costruzione; la versione corretta è nel commit successivo. Esito di `Pkg.test()`: tutte le prove superate tranne le 2 ereditate della F3 di S32-PP2 (`test/runtests_f3.jl`, righe 77 e 78), registrate come fallite; S32-PP3 F3 21 su 21.
+
+## Approvazione (21/10/2026)
+
+La ricevuta F3 (codice `93ca89c`, risultati `ba865a4`, manifest `8a725504…cd18`) è approvata dal committente; testo alla lettera in `receipts/PP3/F3/approvazione_F3.toml`.
+
+- **Limiti dichiarati per il rapporto finale:**
+  1. IPX non restituisce il certificato di Farkas: «nella F6 ogni inammissibilità risulterà «fallimento numerico», come prevede il §8»;
+  2. scarti di chiusura del bilancio dell'elettricità nel pilota: −95,2 TWh (2017) e −158,7 TWh (2018) a prezzi per settore, −0,02 e −2,0 TWh a prezzo unico; «lo scarto a prezzo unico del 2018 va spiegato nel rapporto della F6, senza modifiche al modello».
+- **Scostamenti approvati:** produzione osservata del 2019 dalla tavola Make, solo per il valutatore; attribuzione della capacità di J° come somma delle righe di capacità e di dinamica del primo anno, nella forma canonica.
+- **Prova corretta dopo la build** approvata: `test/runtests_pp3_f3.jl`, impronta nel manifest `5bc33a36…4521`, dopo la correzione `20458359…5c57` (commit `ba865a4`).
+
+Dati e manifest invariati.
+
+Approvata dal committente il 21/10/2026; tag `s32-pp3-F3`. La F4 richiede una nuova riga di approvazione.

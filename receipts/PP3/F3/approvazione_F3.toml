@@ -1,0 +1,31 @@
+# Approvazione della fase F3 del contratto S32-PP3, riportata alla lettera dal messaggio del committente del 21/10/2026.
+fase = "F3"
+contratto = "S32-PP3"
+data = "2026-10-21"
+commit_codice = "93ca89c"
+commit_risultati = "ba865a4"
+manifest_sha256 = "8a725504aad833102e48b8ce68ae53e47a740a3e60b3ac5b0d356448d2e2cd18"
+
+[prova_corretta_dopo_la_build]
+file = "test/runtests_pp3_f3.jl"
+sha256_nel_manifest = "5bc33a36bd273db58ca6212a77d56da746146db04a09b158f5c1b005b0274521"
+sha256_dopo_la_correzione = "204583590e68b48df3e0181d5892ea86b6d4c17c5589d49c6c6e26220cc65c57"
+commit_della_correzione = "ba865a4"
+
+[testo]
+messaggio = """
+Approvazione della F3 di S32-PP3
+
+- La ricevuta F3 (codice 93ca89c, risultati ba865a4) è approvata. Crea il tag annotato s32-pp3-F3.
+- Esiti registrati come limiti dichiarati per il rapporto finale:
+  1. IPX non restituisce il certificato di Farkas: nella F6 ogni inammissibilità risulterà «fallimento numerico», come prevede il §8;
+  2. scarti di chiusura del bilancio dell'elettricità nel pilota: −95,2 TWh (2017) e −158,7 TWh (2018) a prezzi per settore, −0,02 e −2,0 TWh a prezzo unico. Lo scarto a prezzo unico del 2018 va spiegato nel rapporto della F6, senza modifiche al modello.
+- Scostamenti approvati:
+  - produzione osservata del 2019 dalla tavola Make, solo per il valutatore;
+  - attribuzione della capacità di J° come somma delle righe di capacità e di dinamica del primo anno, nella forma canonica.
+- Prova corretta dopo la build: approvata. Registra nell'approvazione l'impronta del file di prova dopo la correzione, accanto a quella del manifest.
+- Registra l'approvazione con questo testo alla lettera.
+
+Poi ti fermi: la F4 richiede una nuova riga di approvazione.
+"""
+riga_di_approvazione = "approvo la ricevuta F3, i limiti dichiarati e gli scostamenti"
