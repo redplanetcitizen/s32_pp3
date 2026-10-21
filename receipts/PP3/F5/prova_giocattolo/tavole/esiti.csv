@@ -1,0 +1,5 @@
+configuration,origin,outcome,complete,lambda,unsupported_share,L2_objective,l3_rounds,l3_stop,L4
+C2,1,sostegno_parziale,true,0.8,0.19999999999999996,1.8,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+C2,2,previsione_sostenuta,true,1,0,2,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+TR,1,rifiutato,false,,,,0,,
+TB,1,fallimento_numerico,false,,,,0,,

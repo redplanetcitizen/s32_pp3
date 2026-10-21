@@ -1,0 +1,241 @@
+# Classificazione S32: 32 gruppi, assi prodotti e industrie distinti; Used e Other separati.
+#
+# Stato: proposta F0, da approvare con la ricevuta. Le attribuzioni non dichiarate in un
+# documento approvato sono marcate con `attribution = "derived_pending"` e rinviano alla
+# scheda L01. Nessun gruppo riceve codici per ripiego: un codice non attribuito blocca la build.
+#
+# Base documentale (impronte nel manifest F0):
+# - elenco dei 32 codici: output/S32_quantificazione_parametri_2017/copertura_S32.csv
+# - 11 settori con capacita e MANR: tools/quantify_s32_capacity_parameters.py (MATCHES, RESIDUAL)
+# - suddivisioni di 23, 5412OP e 81: output/Verifica_fonti_S32_2026_10_15.txt
+# - aggregazione di partenza 71 -> 15: motore_piano/s15_plan/phase2/canonical/industry_concordance.csv
+
+[meta]
+version = "S32-F0-1"
+status = "proposal_pending_F0_approval"
+summary_axis = "BEA I-O Summary, 71 industries and 73 commodity rows (71 + Used + Other)"
+detail_axis = "BEA I-O Detail, benchmark 2007, 2012, 2017"
+
+# Righe di prodotto speciali: conti separati, mai attribuiti a un gruppo S32.
+[special_products]
+Used = { detail = ["S00401", "S00402"], label_it = "Rottami, beni usati e di seconda mano" }
+Other = { detail = ["S00300", "S00900"], label_it = "Importazioni non comparabili e aggiustamento resto del mondo" }
+
+# Gruppi. `summary` elenca i codici Summary attribuiti per intero.
+# `split_parent` + `detail` indica un gruppo ottenuto da una parte di un codice Summary;
+# `split_parent` + `residual = true` indica il resto dello stesso codice.
+
+[[group]]
+code = "AGR"
+name_it = "Agricoltura, silvicoltura e pesca"
+summary = ["111CA", "113FF"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "MIN"
+name_it = "Estrazione mineraria"
+summary = ["211", "212", "213"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "UTL"
+name_it = "Elettricita, gas, acqua"
+summary = ["22"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "BMR"
+name_it = "Manutenzione e riparazione non residenziale"
+split_parent = "23"
+detail = ["230301"]
+attribution = "derived_pending"
+note = "Verifica fonti: 230301 -> 23. La manutenzione residenziale 230302 resta in CONR (scheda L01)."
+
+[[group]]
+code = "CONR"
+name_it = "Costruzioni, resto"
+split_parent = "23"
+residual = true
+attribution = "derived_pending"
+
+[[group]]
+code = "MET"
+name_it = "Metallurgia"
+summary = ["331"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "FAB"
+name_it = "Prodotti in metallo"
+summary = ["332"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "MAC"
+name_it = "Macchinari"
+summary = ["333"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "ELC"
+name_it = "Computer ed elettronica"
+summary = ["334"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "ELT"
+name_it = "Apparecchiature elettriche"
+summary = ["335"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "MOT"
+name_it = "Autoveicoli e parti"
+summary = ["3361MV"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "OTR"
+name_it = "Altri mezzi di trasporto"
+summary = ["3364OT"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "NMM"
+name_it = "Minerali non metalliferi"
+summary = ["327"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "CHE"
+name_it = "Chimica"
+summary = ["325"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "PLR"
+name_it = "Plastica e gomma"
+summary = ["326"]
+capacity_active = true
+attribution = "approved_capacity_match"
+
+[[group]]
+code = "MANR"
+name_it = "Manifattura, resto"
+summary = ["311FT", "313TT", "315AL", "321", "322", "323", "324", "337", "339"]
+attribution = "approved_capacity_residual"
+note = "Escluso dal vincolo di capacita centrale; solo variante composita (contratto, par. 13)."
+
+[[group]]
+code = "WHL"
+name_it = "Commercio all'ingrosso"
+summary = ["42"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "RET"
+name_it = "Commercio al dettaglio"
+summary = ["441", "445", "452", "4A0"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "TRN"
+name_it = "Trasporti e magazzinaggio"
+summary = ["481", "482", "483", "484", "485", "486", "487OS", "493"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "INF"
+name_it = "Informazione"
+summary = ["511", "512", "513", "514"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "FIRR"
+name_it = "Finanza, assicurazioni e immobiliare, resto"
+summary = ["521CI", "523", "524", "525", "532RL", "ORE"]
+attribution = "derived_pending"
+note = "ORE (altro immobiliare) attribuito a FIRR e non a HSG: scheda L01."
+
+[[group]]
+code = "HSG"
+name_it = "Servizi abitativi"
+summary = ["HS"]
+attribution = "derived_pending"
+
+[[group]]
+code = "ITS"
+name_it = "Progettazione di sistemi informatici e servizi connessi"
+summary = ["5415"]
+attribution = "derived_pending"
+
+[[group]]
+code = "ENG"
+name_it = "Architettura, ingegneria e servizi connessi"
+split_parent = "5412OP"
+detail = ["541300"]
+attribution = "derived_pending"
+
+[[group]]
+code = "PBSR"
+name_it = "Servizi professionali e alle imprese, resto"
+summary = ["5411", "55", "561", "562"]
+split_parent = "5412OP"
+residual = true
+attribution = "derived_pending"
+
+[[group]]
+code = "EHS"
+name_it = "Istruzione, sanita e assistenza sociale"
+summary = ["61", "621", "622", "623", "624"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "AER"
+name_it = "Arte, intrattenimento, alloggio e ristorazione"
+summary = ["711AS", "713", "721", "722"]
+attribution = "S15_inherited"
+
+[[group]]
+code = "AVM"
+name_it = "Riparazione e manutenzione di autoveicoli"
+split_parent = "81"
+detail = ["811100"]
+attribution = "derived_pending"
+
+[[group]]
+code = "EPM"
+name_it = "Riparazione di apparecchiature elettroniche e di precisione"
+split_parent = "81"
+detail = ["811200"]
+attribution = "derived_pending"
+
+[[group]]
+code = "IMM"
+name_it = "Riparazione di macchinari commerciali e industriali"
+split_parent = "81"
+detail = ["811300"]
+attribution = "derived_pending"
+
+[[group]]
+code = "OTHR"
+name_it = "Altri servizi, resto"
+split_parent = "81"
+residual = true
+attribution = "derived_pending"
+
+[[group]]
+code = "GOV"
+name_it = "Amministrazioni pubbliche e imprese pubbliche"
+summary = ["GFGD", "GFGN", "GFE", "GSLG", "GSLE"]
+attribution = "S15_inherited"

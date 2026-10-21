@@ -1,0 +1,61 @@
+contract = "S32-PP3"
+finished_utc = "2026-10-21T12:53:47.152"
+git_head_at_build = "771ce541027e557d3b5627368bee60df67b49812"
+optimizations = 0
+phase = "F2"
+started_utc = "2026-10-21T12:53:20.607"
+status = "delivered_pending_approval"
+
+[code]
+"config/pp3/f2.toml" = "a8508362e719675d8ec94ea7ef24f875177ded061dc4b9fe5c0f6453f23874fd"
+"scripts/build_pp3_f2.jl" = "703e6e213223a0eb7a70719828e42ac34224cd04f2285d767acaff0a448cfe4d"
+"src/S32PP2.jl" = "578c0dc56bfa0b975bfc4fff98b1dbc34271298201d69828305f6c00c170ac66"
+"src/pp3_f2.jl" = "00e9370fa3bf4fbe7f76f97d56081ca38f2190499bf0c19ab62aec9a31152f13"
+"src/pp3_f2_receipt.jl" = "cf78a7e6f68f7b8a69b5340ec0d71e01278e3233b84ce3f9574d3a734549f378"
+"test/runtests_pp3_f2.jl" = "a2a82bc46ecd501e27bd86d2e30f1fe694c656f571ea8be364382a0387371aa3"
+
+[[outputs]]
+path = "data/pp3/f2/capacita_J0.csv"
+sha256 = "8deb8429fe1bc2344fb26c372c885c87fe80a689187c4e1ea98911ee989f52f0"
+[[outputs]]
+path = "data/pp3/f2/concordanza_E1_proposta.csv"
+sha256 = "a038dd953b1ad0df3afb10affd0c54b18415259c894728272ad02d6aa6857ace"
+[[outputs]]
+path = "data/pp3/f2/controlli.csv"
+sha256 = "1af53baec08e5342fba6c250f638729694c8e88bf46ab2a0af9a4690d6a30e21"
+[[outputs]]
+path = "data/pp3/f2/fisher_J0.csv"
+sha256 = "deaf12cd9c4d0d248edfdf9848827d9714332e40f0618fc115de4c63f3f2271a"
+[[outputs]]
+path = "data/pp3/f2/input_PP2.csv"
+sha256 = "43f9fd6ab2dc38dcfb80f52931e093ce34d79217225091e3ae5728e3bcc1cc22"
+[[outputs]]
+path = "data/pp3/f2/kappa_d_J0.csv"
+sha256 = "01cbb8b562f347334c4b9aee0917db0e02a7a6b465d71b02bb65a0c8350a7439"
+[[outputs]]
+path = "data/pp3/f2/pi_J0.csv"
+sha256 = "71fe75b487bd2b0d90dc0e9b6ef5a35998c37e3925438f2547c3008f51d8e67d"
+[[outputs]]
+path = "data/pp3/f2/pilota_parametri.csv"
+sha256 = "376c4c608f7316db9821c29d3189f7319fe4281a8ef02b40801e8b34730cdd62"
+[[outputs]]
+path = "data/pp3/f2/pilota_prezzi_eia.csv"
+sha256 = "279952ff7a9c80fc988fef94971637e94200770ca1f5004bb9e12d2c54a5e64a"
+[[outputs]]
+path = "data/pp3/f2/pilota_quote_utl.csv"
+sha256 = "2bd2c7f53cf10378e259e88894d20f4ccf30e7720099a0dbb59bd67460b3d38f"
+[[outputs]]
+path = "data/pp3/f2/pilota_ripieghi_con_peso.csv"
+sha256 = "20877c2bda375eb00e63af857379f79d2f3b371438a2dd27038ee2cb02b25945"
+[[outputs]]
+path = "data/pp3/f2/produzione_assegnata_figli.csv"
+sha256 = "d777fe65f0328269a9c79cbb3f9e0b6cf267c8d3e4209abb0181f278bac7a52e"
+[[outputs]]
+path = "data/pp3/f2/schede_aperte.csv"
+sha256 = "a93d95fca97c5318125111d03a25d7a38bc23548d3fbb879cc014e4f5967faf2"
+[[outputs]]
+path = "data/pp3/f2/terminale_parti.csv"
+sha256 = "c681d2bf456fb0c73c8c7251acad92e5bebe69caaa854557b2b67d966a232cdc"
+[[outputs]]
+path = "data/pp3/f2/utl_g17.csv"
+sha256 = "052fc29743cabb708bfc759465836fd3e58bdf496e1af28df5a8137fa085cf96"

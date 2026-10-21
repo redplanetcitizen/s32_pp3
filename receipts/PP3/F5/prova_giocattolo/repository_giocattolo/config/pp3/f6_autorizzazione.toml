@@ -1,0 +1,6 @@
+contratto = "S32-PP3"
+nota = "autorizzazione del solo repository giocattolo"
+stato = "giocattolo"
+fase = "F5_prova_giocattolo"
+preregistration_sha256 = "8adc408ce0a2924c911638c4a7f936a27d0e5689969ec7f61db6dd3df5e8628d"
+approvata = true

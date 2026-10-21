@@ -1,0 +1,104 @@
+contract = "S32-PP3"
+finished_utc = "2026-10-21T14:24:20.955"
+git_head_at_build = "690e8dde0b8014de59ed32f61e86ed2c0f308248"
+optimizations = 0
+phase = "F4"
+pp2_commit = "9505ebf5203abb7bb99edc121351edf7df53fb65"
+preliminari_commit = "71d43f616dea3d965126f29f0d1f7ac66e06a6e2"
+started_utc = "2026-10-21T14:23:47.352"
+status = "delivered_pending_approval"
+
+[code]
+"config/pp3/f4.toml" = "9fee1f70b6c662b99958f39badb0aaa5bceb62b834550116d688ca9b92a4baf6"
+"scripts/build_pp3_f4.jl" = "d89fa28176011ef7682056b6e556cc3cbc636f93bdb50df401f76fea9c75320b"
+"src/S32PP2.jl" = "777b8c4452ab9174cf49f08a4c80ec4f30d980b4514c481fca90d0708d375527"
+"src/pp3_f4.jl" = "002ad5be8fcc0b3468774746b4be78d3ebd3f28935eca381b5db0feb0d2cb252"
+"src/pp3_f4_receipt.jl" = "eea69e9971430c199d9401ab4ad48725dfaa7cefea1625e685af8e4cb1ffb77a"
+"test/runtests.jl" = "aff53f5325134d80477fc3262bf2556e5a2759cd0711d4414c6ae16dedb20217"
+"test/runtests_pp3_f4.jl" = "fb24cac4522f34e7ab415c74ce1523e8881d7551c7180d2a0874d832605329eb"
+
+[[inputs]]
+path = "data/plan/f2/matrices_by_origin.csv"
+sha256 = "5c6b480ebac3f431d8af0fe808977f71ce522663672325ff5816f57ee74ed9a6"
+[[inputs]]
+path = "data/plan/f2/s32_vectors_by_origin.csv"
+sha256 = "8eb02665b0d1d16a5b6a38750c50190fd44c04e73eca89bd7fce3eb1ba77a158"
+[[inputs]]
+path = "data/plan/f2/maintenance_m_by_origin.csv"
+sha256 = "f6c9162ea9b1caa7bc50a9fd7f33075920434415f69bb8f8ffc48244324237b1"
+[[inputs]]
+path = "data/plan/f2/investment_pi_by_origin.csv"
+sha256 = "a68545c2368448fe9b2d34214bf201662c9abd7c1589f814ee4722ee50053a04"
+[[inputs]]
+path = "data/plan/f2/kappa_d_pairs_by_origin.csv"
+sha256 = "b30062a57a425ab541b8e346341c66464ad1e62c0b072e915023434302d5c7f6"
+[[inputs]]
+path = "data/plan/f1/forecasts_R0.csv"
+sha256 = "81f23bb44959178a8e810d1a7f5be24c211bc87d330fe0d7f0729e51ba92954b"
+[[inputs]]
+path = "data/plan/f6/reports.csv"
+sha256 = "1c840bd5078c7fe8ba827a8a9c4fe914c5ec15e6b07a49916d7fdfd4e56787d7"
+[[inputs]]
+path = "data/plan/f2/labor_intensity_by_origin.csv"
+sha256 = "d53501cd14b7878fb65fa0cbbb10900ba747806f90330c390923db301bb477f8"
+[[inputs]]
+path = "data/plan/f2/import_caps_by_origin.csv"
+sha256 = "4840283394360df50fe7b16d0034d4013549fdecf57aa9267e5be21a00c24c1a"
+[[inputs]]
+path = "data/plan/f2/capacity_and_capital_by_origin.csv"
+sha256 = "3d035727b2ffee88d4991f80d39e1a1323fd5ff007fc8fe408a8e291b01525c9"
+[[inputs]]
+path = "data/pp3/f1/fexo_C1.csv"
+sha256 = "bb38e2b2c3b77de485c0d1f62acfbc130b4148fc0d46a1fb042ea9b5959a9b9a"
+[[inputs]]
+path = "data/pp3/f2/capacita_J0.csv"
+sha256 = "8deb8429fe1bc2344fb26c372c885c87fe80a689187c4e1ea98911ee989f52f0"
+[[inputs]]
+path = "data/pp3/f2/utl_g17.csv"
+sha256 = "052fc29743cabb708bfc759465836fd3e58bdf496e1af28df5a8137fa085cf96"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/scripts/comune.jl"
+sha256 = "848b72918b8eb84e9e9065cabb73a042f2faae5bd8626e2b6e50555d27000664"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/scripts/passo2_3_capacita_lambda.jl"
+sha256 = "53b5453890d83c71d06702257ddd50e909016bd3d40cd3fc59e5a4571bb872ad"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/data/passo2_3/capacita_e_lambda_max.csv"
+sha256 = "a10d687f0a2eb8f9fd88fd1cb4752657e56aae562118b32a157528f74c8f53a0"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/data/passo2_3/minimi_lambda_max.csv"
+sha256 = "e36a14d92c0d7457a502cfa45478e2964977e5a4ce0e12d5cf81392728c1721e"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/data/passo1/fixed_assets_per_gruppo.csv"
+sha256 = "1f28f18d3c625446a4efb5c33c8c876490507b7e2d5eca18a1b0ef00e4164456"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/data/passo1/g17_UTL.csv"
+sha256 = "588a0bf57c090a0923c4f66087903bb8dad113c1ee711966ddb8c5add13710af"
+[[inputs]]
+path = "s32_pp3_preliminari@71d43f6/data/passo1/g17_utilizzo_industria_totale.csv"
+sha256 = "81d06356d3d10244e75c4a2c6e6a42adf2ed7422be0fd0002587c7c3c359a1d1"
+
+[[outputs]]
+path = "data/pp3/f4/confronto_preliminare.csv"
+sha256 = "a66455951dfe9cd6075351d598924f9e0150b7f9633b08350e382675b9d64e71"
+[[outputs]]
+path = "data/pp3/f4/controlli.csv"
+sha256 = "096b4ae1d5de36a8f1b35614c91aab76f2c5d4c7bccdf923ae4defc12ca09d1b"
+[[outputs]]
+path = "data/pp3/f4/differenze_input_per_gruppo.csv"
+sha256 = "db7f08677415ff3c7d60ff6339c194489472a97b5db7efee063b689e580c5e01"
+[[outputs]]
+path = "data/pp3/f4/input_PP2.csv"
+sha256 = "7e9ee8c8ef9cf1bb19b05c37a29e1892af9aab46779ad7a6d9a6dbd962cb854a"
+[[outputs]]
+path = "data/pp3/f4/lambda_per_gruppo.csv"
+sha256 = "31487af86ae4ae7eace14427c0c56618ceced6fb46a101281262985a0f0ce1bf"
+[[outputs]]
+path = "data/pp3/f4/minimi_lambda.csv"
+sha256 = "0520e343c246e60a032e52e32b650b99b054e8ce74ed2f9409b5ba2f0861c0ef"
+[[outputs]]
+path = "data/pp3/f4/passo0_riproduzione.csv"
+sha256 = "c7f5a5d2f643c277dd2610b12f26bcb5cc329dbb85f026297c910b5ee12db16e"
+[[outputs]]
+path = "data/pp3/f4/passo0_stdout_script_preliminare.txt"
+sha256 = "9f5a6d1223536eacee3370f5312368ca4c8cdb3d2a0aadba67c0351d07297810"

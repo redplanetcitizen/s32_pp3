@@ -1,0 +1,242 @@
+contract = "S32-PP3"
+finished_utc = "2026-10-21T16:31:28.555"
+git_head_at_run = "cbc53a5b99a8fc502b5c0e4f3556529f39db6a88"
+phase = "F5_prova_esecutore_F6_giocattolo"
+preregistration_sha256 = "64f5757d26bdc52ca96f86c2b73d97b7414af66460225f2576fb6a8831dc74c7"
+real_data_solves = 0
+started_utc = "2026-10-21T16:30:54.141"
+toy_solves = 30
+toy_solves_max = 31
+
+[code]
+"test/f6_giocattolo.toml" = "365d73347df1a207470ab040c89cc0e41fdbc1088af552a7830577f02e15b380"
+"test/prova_f6_giocattolo.jl" = "e050130221af18d964c5730d74fdce607cc27d4b15c59e26c9e1cdc40cb60c59"
+
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/approvazione_ripetizione.toml"
+sha256 = "ff24818dd3be87d45bc93636ad179584676ceb4c55f5a46b7b5d0c558b48bcc7"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/esiti_prova.csv"
+sha256 = "3ecacee1501cae9525a3be27d86cba6ec45a2806baf09c94be4658341922b406"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/log_ripetizione.txt"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/prima_esecuzione_interrotta.md"
+sha256 = "1414a725c7c6fa7a77294eb75733a522290456d2a92f59cd713214f4a0decb67"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/prima_esecuzione_log.txt"
+sha256 = "f9a3fb355438f3d0ad9f6214a6b9cb5b6d870f73b27a9c63815dd6e3436b93c9"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/registro_risoluzioni_giocattolo_F6.csv"
+sha256 = "eb92f1356bc4e955d4706526dc516f6ab35721afb94b67afc459b04059f4ad30"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/Manifest.toml"
+sha256 = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/Project.toml"
+sha256 = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/f0.toml"
+sha256 = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/f2.toml"
+sha256 = "c5650abe48169c3b74ce786d793e52705794399d88450e7b7f502b7dfc8b4a0c"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/pp3/f6_autorizzazione.toml"
+sha256 = "f6cf6376b453ce118bddc71e6197c67f4139870f63ca97976ca285212c380b06"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/pp3/f6_preregistrazione.toml"
+sha256 = "8adc408ce0a2924c911638c4a7f936a27d0e5689969ec7f61db6dd3df5e8628d"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/pp3/schede/E1.toml"
+sha256 = "b57289a2b2c9c09cfdcb55834f22e28b508183704d4bdee2f1aac9781a1df9bf"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/s32_classification.toml"
+sha256 = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/config/sources.toml"
+sha256 = "cb9ae3341876b87e366b17751f9de9f222206cd1b44db5ea355f15b6492be1e5"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/contract/S32_PP3_Contratto.md"
+sha256 = "da0c5530f733ad178a401dc47d6c1928ea72ae8fc895277c24cdb215bc529ba6"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/contract/S32_PP3_nota_interpretativa_01.md"
+sha256 = "76e41f1b3a9f19010c0042df7ec233d2d80675d91327b1584325b05b6d1aa958"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/data/plan/f6/plan_capacity.csv"
+sha256 = "eded3da3bda49f521039f287f4a52fd35f981747fe8304fc77a274b290e93e10"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/data/plan/f6/plan_imports.csv"
+sha256 = "7ff4d53beaef685d30a9e7622e06e791ddc8767fa54fedc7362300fa7757f3aa"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/receipts/PP3/F0/manifest_F0.toml"
+sha256 = "6e39923b05f4d261e538eac37d13b7c44202ff4ab8ecd95091bb271ee19ab54e"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/receipts/PP3/F1/manifest_F1.toml"
+sha256 = "f71cc97fe2dcba1bf658b57673378c0c147070df1d32753d0a350ae37972a570"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/receipts/PP3/F2/manifest_F2.toml"
+sha256 = "fa637d59febf66e6a689624ab1261c263b76a6ccd525899b40744a360314ce2a"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/receipts/PP3/F3/manifest_F3.toml"
+sha256 = "8a725504aad833102e48b8ce68ae53e47a740a3e60b3ac5b0d356448d2e2cd18"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/repository_giocattolo/receipts/PP3/F4/manifest_F4.toml"
+sha256 = "4f39efbfcd563c5f21d1b8472bca5baa3bf99899ce5f817ffe3dc5b011f3e728"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/aggregati.csv"
+sha256 = "4c1484417f34c5b9f137a3b77e680f1c89bf7b7618c67de68025eebbce4942b2"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.1.L1.json"
+sha256 = "6cfda29189bbe9824d558d4c7e7c28cdf1a8a5d228a4fc294ff4608c1a0c40b7"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.1.L2.json"
+sha256 = "a69111756d94fb44e01f4feadda35cd5ee0aeda35219a225156e43420c346211"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.1.L3r1.json"
+sha256 = "11ee87a19dc5de5613631511b75f1f751e4270722a8d33bd68d10ec54807f8ee"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.1.L3r2.json"
+sha256 = "71b983107dbbc2d06f206a63ba15c93cfc729e59d32295618511b8532c5d4add"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.2.L1.json"
+sha256 = "a6cda8fb375039c008e65d133f9060b3a91bc448ad33417ad8815ebee0149377"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.2.L2.json"
+sha256 = "61beed47dfa87eb5de86499b2892eeb50c25e205b993b91b1b71b88f7ac2a062"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.2.L3r1.json"
+sha256 = "6e03cc81df592b985f000d566b25e5d000ad43d4ea1af789629bca82d7df0337"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/C2.2.L3r2.json"
+sha256 = "9f3896cc20fe2080ccd176db78032310957d5dedebca1fdfba1843b508deb31f"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/TB.1.L1.json"
+sha256 = "a0cc3eb7c7c0ee89bdb689165c391dd26134d03a557ed852ec87c7372b09a354"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/TR.1.L1.json"
+sha256 = "bea270b656a320065d0e538e56c33bb590c284a29bd0d720a79b11327ff9ab73"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/duali.1.L1.C_apertura.json"
+sha256 = "90b2ec1d58cabbc7aa037b489ea2acfe858847eebb9b812878add6f24d96115f"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/duali.1.L1.x_fix_ridotto.json"
+sha256 = "8972cb8a23f6a2ab94773047ba5c6dbf89acdffcccbc1fc0d9895fbadadac14e"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/duali.1.L2.C_apertura.json"
+sha256 = "cd4e015cf8763616a192a0cd10e55d20c2649324b0f624acc9d3f1cd33586b66"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/duali.1.L2.x_fix_ridotto.json"
+sha256 = "687744392419f8908dae0c30b303587f66cfd03f295808952514c88f20f6a14a"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ottimi.1.S1.max.json"
+sha256 = "1d18be8da447e970703b81f2523b1bf9d752ee25e5f544d4c53d724248556901"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ottimi.1.S1.min.json"
+sha256 = "aea67094125014f2b0ff4cdf189da930577d3ea3dd8318fc2ed6258b7ef282a4"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.a.L1.json"
+sha256 = "fdcb3ef53a9b0bc97ab24fa0992701fd6371023191a6ec3bbc717aa60a06126a"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.b.L1.json"
+sha256 = "62736e507b22578c8ffa24d2a5eaef2711b906133169f65711ca6c2b7b1e3676"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.b.L2.json"
+sha256 = "d746b291ea65fc5d42a26fba532a77b94ed93875fcd2a4aeb634c93d231b8dcc"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.b.L3r1.json"
+sha256 = "3bd954bc205c1a192f037182cbbc6b5c1c1285ef805be213b03dc289db71ab49"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.b.L3r2.json"
+sha256 = "10cf7fc9f21803e2f5efa909b8f5e514b9bbe999ed1ef30e8bfec1b7bb6d5155"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.r.L1.json"
+sha256 = "8d321ccfd932a8f12ffaeb85e485028c5e9ae8b038c2e93c6dec6de1ac0e6eb5"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.r.L2.json"
+sha256 = "e7bd6e0a4888756b2c00c02b455c4762fe83aee989d25de2aeff808bd18ce379"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.r.L3r1.json"
+sha256 = "8b9b8eb6b940a5e2c3e82931f6a10f6f79418b939877ad924249d73a6d4015e6"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/pilota.2.r.L3r2.json"
+sha256 = "5319995df95d5afc29ce24cc28a7b99e8fda6832c4c32b5010727747ce93c928"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ponte.1.L1.json"
+sha256 = "2d7d340aff78f6efc7bee7bca501ebf531e75609e209c8f23075e40139e55482"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ponte.1.L2.json"
+sha256 = "8d7f607bc618acdc7804b397c0dc47d53abd56a6e302ade907eb9fc5c04e7069"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ponte.2.L1.json"
+sha256 = "ec5cb000ef6916739a8d3306642c8dfc02f208fca9dca0b1497ff17ecb14760b"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/ponte.2.L2.json"
+sha256 = "8888c5c81b3546359b0265cc805f36a0cdd5200ce25a365dcb5c17560235f47c"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/archivio/unita.C2.2.L1.json"
+sha256 = "008fef2e53ded930f1f08a02538a4d5acbbc08766516d9e9f7d6d55b72c24d98"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/attribuzione.csv"
+sha256 = "15b4fcb799153476dc001cc4ff219f8ea90af3eccd51d17b44e4629011198035"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/campione_duali.csv"
+sha256 = "be0688619a0c2b490a01e9c464d75990875d8342eaf9defe4c0223fb168a1bcd"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/certificazioni.csv"
+sha256 = "0c364ecd046211fc8fe5f8232ccdf4daf38578d9a210c65ebe7bb8fe254aa617"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/confronto_unita.csv"
+sha256 = "bcc855336601c1962033123380516d50cc4e44bea0418636a171d9ff58ca717d"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/consumo.csv"
+sha256 = "d2266f336d0a7698408666144b73c53399077e8d8fa1918014b1640b9b355ce6"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/esiti.csv"
+sha256 = "58da61b089ee1e53f8aae6a291f587066d95ab902f4a5788a78e89f5628e6da3"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/inversioni_C2_C3.csv"
+sha256 = "774bb333a0cc046b39e1eba9724074e07852935e6483ac9987e9c482ef51d063"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/ottimi_multipli.csv"
+sha256 = "c7233ff856d1c801474609eab256878f3a7c00296d2fc953ee36f806563c1649"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/pilota_a.csv"
+sha256 = "5412576a3cac10880830314f69de058740494203a4a50310986b1305228f50cd"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/pilota_b.csv"
+sha256 = "5a8c819dc8c237bad4c19d2865cd83948f4efc889be234f3f675e293457db4ef"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/pilota_b_piano.csv"
+sha256 = "74bc6b334fdb26342f560fc6083a170f1324239034ef60ca6f01d0369087b8a7"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/pilota_esiti.csv"
+sha256 = "710d97043b3572cd4a9bc6f0232c180fd8f13354618418a7ded7c24a459105cc"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/prime10.csv"
+sha256 = "c89f2b833de26ef07a5714699aeabdff8d6390cae53a10d3fdcc5da74cd56323"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/prova_ponte.csv"
+sha256 = "9e9de553a2282af471c012a4636c0e6a744e3f635dac31fb222a08ba71167d32"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/round_L3.csv"
+sha256 = "02cac91948271fd0cd21b4fa79f109353e8a5c1771b52772908834ca738cdaf9"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/settori.csv"
+sha256 = "b59ee94b6c5eafd881503a626f04acc3618b57bc6e611397a86dde53d1fc8172"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/stato_esecuzioni.csv"
+sha256 = "dab5e4e2fb6168741b269559502c77a847c73d6931d654d0c56c8bb7aa0d46ff"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/valutatore_C0_PP2.csv"
+sha256 = "263e8e85acc8db65560a5f3ef4ecbde7b12f59728d2157f28eb62f3e59dfdf1c"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/valutatore_capacita_J0.csv"
+sha256 = "a1eaf58c273ae5e46f42474a91877b9322b45ae1941eead13aa7010e39a61a21"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/valutatore_investimento.csv"
+sha256 = "09582c07f33b49117aa5e086fc5f231eedc5baba407f0eb4bd360e797ea2b581"
+[[outputs]]
+path = "receipts/PP3/F5/prova_giocattolo/tavole/valutatore_produzione.csv"
+sha256 = "77034e288df37e5e2810b4d8985d830771e4e753bd1490830ba359ca44503927"

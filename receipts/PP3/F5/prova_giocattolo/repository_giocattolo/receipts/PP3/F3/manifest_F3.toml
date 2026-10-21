@@ -1,0 +1,115 @@
+contract = "S32-PP3"
+finished_utc = "2026-10-21T13:58:54.581"
+git_head_at_build = "93ca89c6b8b7deaae18ed9ac73712891e51ae9ce"
+phase = "F3"
+real_data_solves = 0
+started_utc = "2026-10-21T13:57:25.492"
+status = "delivered_pending_approval"
+toy_solves = 9
+toy_solves_max = 40
+
+[code]
+"config/pp3/f3.toml" = "3f8da3107e6d9fcccadbd166bc18953bd3955ecaf0a74671e6b0096eb561d3c1"
+"config/pp3/f3_toy.toml" = "50537c8fb6d9b94829d34d392e8e5739444621ec2154a63e1fbe5e2419cd6536"
+"scripts/build_pp3_f3.jl" = "89a50779556ee6d64b33ceb228bf3d6a68e5ebb65f544dbd39a1a2af93496992"
+"src/S32PP2.jl" = "51f392cfe69bd955547ec814938dfaf8e3b42f717236e7119ede0d1dcbbdfa98"
+"src/pp3_analysis.jl" = "03468503e79d9b563019b83166a8d9e079ad078823490cdae75bf1a6501b4e61"
+"src/pp3_assemble.jl" = "0736737305fa49e3fffa48b94899a8fc0982f2d5df06f4d9fda1948050868563"
+"src/pp3_engine.jl" = "c6d4e4a05cec845dad4823727510508a4199cac68ede111fd1c823282c26f7f6"
+"src/pp3_evaluator.jl" = "1a6d2435307aa55130cf95522e47fd4d381b55d60c8bf7aafc8a3e60c70a9c26"
+"src/pp3_f3.jl" = "6ffca1eeb68e9e1a2e73c41df1c229e7a0aa24d76fc3cb3d30d07894939e4a54"
+"src/pp3_f3_build.jl" = "04b7ec4f40cdb046b8eb3f5b9b52f078b9a167b129382c217148bdd768dd2df5"
+"src/pp3_f3_receipt.jl" = "98e7acdaeb04a8bce44f1d4efce47f7d2d9ba108baa7f681e8cc86667c5fa21a"
+"src/pp3_model.jl" = "46ee7ac2ff64da5e541c79d67e4b778e52929ab7cc12e4580a5cbe1b30ab5c22"
+"src/pp3_pilot.jl" = "3625a1193dce886628b49d0441078df0b70edc7de772bd3716f32d1a139a83c6"
+"test/runtests.jl" = "d2d61441ca4b07cf7ad606be3b6408559d9d2694a9d00629fb3905aee9fc815c"
+"test/runtests_pp3_f3.jl" = "5bc33a36bd273db58ca6212a77d56da746146db04a09b158f5c1b005b0274521"
+
+[[outputs]]
+path = "data/pp3/f3/controlli.csv"
+sha256 = "0e9e3d237145e1d06ef010cdc0b672047f00c38ef8f09df2f26f6c095a067ce0"
+[[outputs]]
+path = "data/pp3/f3/giocattolo_certificazioni.csv"
+sha256 = "4c3d76ff880ddf9294481ad178d76d9e4f9d682bac4b5b074deae33d43122117"
+[[outputs]]
+path = "data/pp3/f3/giocattolo_esiti.csv"
+sha256 = "0a1fb647d913c42b8f03dbd3d53c05103803aa8753e373ca10f7ff21450d779b"
+[[outputs]]
+path = "data/pp3/f3/giocattolo_prime10.csv"
+sha256 = "8b636bc25f0f200d67fb6dbac1328118f33a5751401b9bbab002632a6785965f"
+[[outputs]]
+path = "data/pp3/f3/giocattolo_round_L3.csv"
+sha256 = "bd86f93777e0fce6b93cbf112d9b3871a10d6259668350ebe0f5ead8d1da08ab"
+[[outputs]]
+path = "data/pp3/f3/identita_C0_PP2.csv"
+sha256 = "a40e592f7511b2f854efd2737ee32ecc612c12df1da25279690055f67ec453d8"
+[[outputs]]
+path = "data/pp3/f3/identita_terminale.csv"
+sha256 = "fd456baabf90115e0c18dbd409de8062bbb612a98277686de7e7daf179fa1cee"
+[[outputs]]
+path = "data/pp3/f3/iexo_GOV_HSG.csv"
+sha256 = "f33b3f665631ea3323376de98435e02b5df86f6bbf5f9d0d5318b2bfe9e1a32c"
+[[outputs]]
+path = "data/pp3/f3/inventario_modelli_F6.csv"
+sha256 = "f5e05fc5859e1b64caa658c66e0e8c3455bae194035f8b152554608c49f96bb2"
+[[outputs]]
+path = "data/pp3/f3/pilota_identita_tavole.csv"
+sha256 = "53345feb42207afa1454192e83ecf5d281acdce5b7b78da9684b4f0a84801715"
+[[outputs]]
+path = "data/pp3/f3/pilota_scarto_di_chiusura.csv"
+sha256 = "79c29e6edafc3ba2f4d62b89e2460467af47b524d50fb05d52936b1b8e0829ba"
+[[outputs]]
+path = "data/pp3/f3/prezzi_investimento_2017.csv"
+sha256 = "210793230280356cdac23ea4fda604bff5e019d4943d0d133a8e77fa5f8c935a"
+[[outputs]]
+path = "data/pp3/f3/prezzi_produzione_2017.csv"
+sha256 = "ecb79f9f581e89be78ce3b74d11507444806900c2de9ea1b5a0a7d77ceb7780f"
+[[outputs]]
+path = "data/pp3/f3/schede_aperte.csv"
+sha256 = "4f5c90b2b36c0bc7cc50dbc1a52f81f5afb33da3bacc715dcf04b6a50c185f86"
+[[outputs]]
+path = "data/pp3/f3/valutatore_prova_C0_contro_PP2.csv"
+sha256 = "94f1b5281a3ecbe63c9ce9fcab734b47a752a57986d783d02b782927c3818439"
+[[outputs]]
+path = "data/pp3/f3/valutatore_prova_capacita_J0.csv"
+sha256 = "59aef9a00493463b41b731ad74dda836b52f84fc5756d14527c473607bb8f835"
+[[outputs]]
+path = "data/pp3/f3/valutatore_prova_investimento.csv"
+sha256 = "3bdb73b9b58ddef8053992bb71f07ad626f41ccfe01d924f7eefee03b17dd420"
+[[outputs]]
+path = "data/pp3/f3/valutatore_prova_produzione.csv"
+sha256 = "360e0e987b60019a95b5f7a4af288780015ee43b700857479dec6190f579b021"
+[[outputs]]
+path = "data/pp3/f3/voci_fuori_limite.csv"
+sha256 = "d22745386bd9443e161363213bc68523f2f20f6df3d9c0253cc652d2589b0851"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/T8_inammissibile.L1.json"
+sha256 = "cdc2e7450e4c4c702da37a601ab53642a878568528df1fefcbb450febe86e524"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ1_J0_lex_due_round.L1.json"
+sha256 = "4ee241a639987192d453632f8e9a3a68c837b6420080fbc402ecfce3585f9291"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ1_J0_lex_due_round.L2.json"
+sha256 = "5064a4b149cdde7f5866440990fff8786d13b1d9f60afe5e07c224e42250ced7"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ1_J0_lex_due_round.L3r1.json"
+sha256 = "2f020fdcfbdc32a1f569e2d5e65d168ddfdd891f7be45dc14987453175bbf85a"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ1_J0_lex_due_round.L3r2.json"
+sha256 = "9655fb07efc58895af1991ffbe2363eafc78387c0fd038eb63c67f221fb4463c"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ1_J0_lex_due_round_rifiuto.L1.json"
+sha256 = "92a5fa07366ecc4c53ad76a509281058c007b06229f5935d4531adc770bd9d74"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ2_J0_esogeno_due_anni.L1.json"
+sha256 = "0e616ea5e46adae44f5de7d0f932af4c84279400701bdcaa3b917058bd86f700"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ2_J0_esogeno_due_anni.L2.json"
+sha256 = "2a743ab0f9590ca6056a33d94bf3f238899ee26906f695e9afbd074a9481de1c"
+[[outputs]]
+path = "data/pp3/f3/archivio_giocattolo/TJ2_J0_esogeno_due_anni.pert.L1.json"
+sha256 = "074af7f16527cc76922c4b183bea03b9bcd4d14200dc0be3b95371c67128940b"
+
+[toy_register]
+path = "receipts/PP3/F3/registro_risoluzioni_giocattolo_F3.csv"
+sha256 = "22cd1630daa2d3b4e657f4d4baacbe1d940af5b2d0f7d37679cc4259fdbbedb9"

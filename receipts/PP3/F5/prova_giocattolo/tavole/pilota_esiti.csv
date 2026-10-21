@@ -1,0 +1,4 @@
+origin,case,outcome,complete,lambda,L2_objective,l3_rounds,l3_stop,L4
+2,r,sostegno_parziale,true,0.8,1.8,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+2,a,sostegno_parziale,true,0.8,,0,,
+2,b,sostegno_parziale,true,0.8799999999999999,1.88,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera

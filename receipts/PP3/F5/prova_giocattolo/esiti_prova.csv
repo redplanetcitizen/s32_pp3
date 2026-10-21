@@ -1,0 +1,99 @@
+case,item,result,expected,criterion,matches
+prova_ponte_1,L1,0.8,0.8,1e-6 rel,true
+prova_ponte_1,L2,1.8,1.8,1e-6 rel,true
+prova_ponte_1,esito,superata,superata,uguale,true
+prova_ponte_2,L1,0.8,0.8,1e-6 rel,true
+prova_ponte_2,L2,1.8,1.8,1e-6 rel,true
+prova_ponte_2,esito,superata,superata,uguale,true
+C2_origine_1,L1,0.8,0.8,1e-6 rel,true
+C2_origine_1,L2,1.8,1.8,1e-6 rel,true
+C2_origine_1,esito,sostegno_parziale,sostegno_parziale,uguale,true
+C2_origine_1,round del L3,2,2,uguale,true
+C2_origine_1,L4,non_eseguito_nessuna_riga_libera,non_eseguito_nessuna_riga_libera,uguale,true
+C2_origine_1,L3r1,9.999999994736442e-8,1.0e-7,1e-9 ass,true
+C2_origine_1,L3r2,0.4000000573714286,0.4,1e-6 rel,true
+C2_origine_1,J di B (J°),3.999999658971429,4,1e-6 rel,true
+C2_origine_1,C lasciata da A (J*),18,18,1e-6 rel,true
+C2_origine_1,C lasciata da B (J°),11.199999658971429,11.2,1e-6 rel,true
+C2_origine_2,L1,1,1,1e-6 rel,true
+C2_origine_2,L2,2,2,1e-6 rel,true
+C2_origine_2,esito,previsione_sostenuta,previsione_sostenuta,uguale,true
+C2_origine_2,round del L3,2,2,uguale,true
+C2_origine_2,L4,non_eseguito_nessuna_riga_libera,non_eseguito_nessuna_riga_libera,uguale,true
+C2_origine_2,L3r1,0.2857143353935875,0.2857142857142857,1e-6 rel,true
+C2_origine_2,L3r2,0.4122137945169028,0.4122137404580153,1e-6 rel,true
+C2_origine_2,J di B (J°),1.5221373288261728,1.5221374045801528,1e-6 rel,true
+C2_origine_2,"apertura di A con Fisher 0,9",16.2,16.2,1e-6 rel,true
+C2_origine_2,"apertura di B con Fisher 1,25",13.999999573714286,14,1e-6 rel,true
+TR,esito,rifiutato,rifiutato,uguale,true
+TR,registro,RIFIUTATO_LIMITI,RIFIUTATO_LIMITI,uguale,true
+TR,archivio,rifiutato,rifiutato,uguale,true
+TB,esito,fallimento_numerico,fallimento_numerico,uguale,true
+TB,archivio,inammissibile,inammissibile,uguale,true
+TB,raggio di Farkas,mancante: raggio di Farkas non restituito,mancante,segnato come mancante,true
+TR,stato TR.1.L2,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+TR,stato TR.2.L1,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+TR,stato TR.2.L4,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+TB,stato TB.1.L2,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+TB,stato TB.2.L1,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+TB,stato TB.2.L3r1,non_valutabile_per_dipendenza,non_valutabile_per_dipendenza,uguale,true
+confronto_unita,lambda in milioni,1,1,1e-6 rel,true
+confronto_unita,esito,coincide,coincide,uguale,true
+pilota_r,L1,0.8,0.8,1e-6 rel,true
+pilota_r,L2,1.8,1.8,1e-6 rel,true
+pilota_r,round del L3,2,2,uguale,true
+pilota_r,L4,non_eseguito_nessuna_riga_libera,non_eseguito_nessuna_riga_libera,uguale,true
+pilota_r,L3r1,9.999999994736442e-8,1.0e-7,1e-9 ass,true
+pilota_r,L3r2,0.4000000573714286,0.4,1e-6 rel,true
+pilota_b,L1,0.8799999999999999,0.88,1e-6 rel,true
+pilota_b,L2,1.88,1.88,1e-6 rel,true
+pilota_b,round del L3,2,2,uguale,true
+pilota_b,L4,non_eseguito_nessuna_riga_libera,non_eseguito_nessuna_riga_libera,uguale,true
+pilota_b,L3r1,9.999999994736442e-8,1.0e-7,1e-9 ass,true
+pilota_b,L3r2,0.3611111696888888,0.3611111111111111,1e-6 rel,true
+pilota_r,J di ELE,3.999999658971429,4,1e-6 rel,true
+pilota_b,J di ELE,4.777777413262223,4.777777777777778,1e-6 rel,true
+pilota_a,L1,0.8,0.8,1e-6 rel,true
+pilota_a,esito,coincide,coincide,uguale,true
+pilota_b,scarto di chiusura (TWh),0.007272727272727278,0.007272727272727273,1e-9 rel,true
+pilota_b,lambda (b) - (r),0.07999999999999985,0.08,1e-6 ass,true
+pilota_b,x_difference di ELE,0,0,1e-5 ass,true
+pilota_b,c_difference di ELE,0.7999999207999977,0.8,1e-5 ass,true
+pilota_b,J_difference di ELE,0.7777777542907942,0.7777777777777778,1e-5 ass,true
+pilota_b,x_ELE_TWh_b di ELE,0.07999999208,0.08,1e-5 ass,true
+duali_x_fix_ridotto_L1,settore,A,A,uguale,true
+duali_x_fix_ridotto_L1,S,0,0,1e-6 ass,true
+duali_x_fix_ridotto_L1,z perturbato,0.8,0.8,1e-6 rel,true
+duali_x_fix_ridotto_L1,esito,conforme,conforme,uguale,true
+duali_x_fix_ridotto_L2,settore,A,A,uguale,true
+duali_x_fix_ridotto_L2,S,0,0,1e-6 ass,true
+duali_x_fix_ridotto_L2,z perturbato,1.8,1.8,1e-6 rel,true
+duali_x_fix_ridotto_L2,esito,conforme,conforme,uguale,true
+duali_C_apertura_L1,settore,B,B,uguale,true
+duali_C_apertura_L1,S,0.8,0.8,1e-6 ass,true
+duali_C_apertura_L1,z perturbato,0.8008,0.8008,1e-6 rel,true
+duali_C_apertura_L1,esito,conforme,conforme,uguale,true
+duali_C_apertura_L2,settore,B,B,uguale,true
+duali_C_apertura_L2,S,0.8,0.8,1e-6 ass,true
+duali_C_apertura_L2,z perturbato,1.8008,1.8008,1e-6 rel,true
+duali_C_apertura_L2,esito,conforme,conforme,uguale,true
+ottimi_multipli,settore,B,B,uguale,true
+ottimi_multipli,J_base,3.999999658971429,4,1.0e-5 ass,true
+ottimi_multipli,J_min,3.999999338971384,4,1.0e-5 ass,true
+ottimi_multipli,J_max,4.000000458971544,4,1.0e-5 ass,true
+ottimi_multipli,segnalazione,entro,entro,uguale,true
+valutatore,produzione B origine 1,0.999999901,1,1e-6 rel,true
+valutatore,produzione A origine 2,0.9522136528826174,0.9522137404580153,1e-6 rel,true
+valutatore,produzione A origine 1,0.9999999043809523,1,1e-6 rel,true
+valutatore,produzione B origine 2,0.9999999,1,1e-6 rel,true
+valutatore,investimento B origine 1,0.9999999147428572,1,1e-6 rel,true
+valutatore,investimento B origine 2,0.3805343322065432,0.3805343511450382,1e-6 rel,true
+valutatore,capacita di B passata contro riferimento,0.9999999695510204,1,1e-6 rel,true
+valutatore,righe C0 contro PP2,0,0,uguale,true
+registro,risoluzioni registrate,30,30,"uguale, <= 31",true
+registro,nessuna esecuzione IN_CORSO,0,0,uguale,true
+archivio,un file per esecuzione registrata,30,30,uguale,true
+archivio,esiti,altro 0; inammissibile 1; ottimo 28; rifiutato 1,ottimo 28; rifiutato 1; inammissibile 1; altro 0,uguale,true
+tavole,22 tavole scritte con le colonne preregistrate,22,22,uguale,true
+stati,uno per esecuzione preregistrata,76,76,uguale,true
+guardiano,autorizzazione reale ancora approvata = false,false,false,uguale,true

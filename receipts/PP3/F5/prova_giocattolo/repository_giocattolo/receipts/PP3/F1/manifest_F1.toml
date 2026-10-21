@@ -1,0 +1,94 @@
+contract = "S32-PP3"
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+finished_utc = "2026-10-21T12:21:13.943"
+git_head_at_build = "9b1b32c034a51934bf86d469cc7ea990c94f0e1e"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+optimizations = 0
+phase = "F1"
+started_utc = "2026-10-21T12:21:02.022"
+status = "delivered_pending_approval"
+
+[code]
+"config/pp3/f1.toml" = "e53138ebdc0b51b211fbb1f737e877d2e772eb55dbb0ee6c0636d565220ca30f"
+"config/pp3/schede/L-PP3-F1-DEFL.toml" = "3a66a3ccf8292297446b08550439a422ad9d9f545ac352966e19bf4b469e1c49"
+"scripts/build_pp3_f1.jl" = "91be04b5ef25e0be020e68f5dfdbb1b23db12856a0bafd18887c0caf3e4b66a7"
+"src/S32PP2.jl" = "1dd02a2c97535d0cd58206d07966bc1d019e81e861c32243981038739856136e"
+"src/pp3_f1.jl" = "1c47adbb9428ce1549e4c34388cc7d055fcd1583e40cad9d0120c3e5fbee18f0"
+"src/pp3_f1_receipt.jl" = "de53485b0a278c4ecda8442f1d4163c57cf7a135ed6665c3473339b36974eb6f"
+"test/runtests_pp3_f1.jl" = "aeda76347fa48d6d0f2060fc796abe15848042fb583a868a154b7c08e864cabc"
+
+[fexo_sets]
+C0 = "6f28bb907e1309645a881a153ce0568d5091d4808f23ec91f7642c9befd42770"
+C1 = "bb38e2b2c3b77de485c0d1f62acfbc130b4148fc0d46a1fb042ea9b5959a9b9a"
+C2_C3 = "bfc977849f5d1575b517777d0eb1ee7d32039cc593353ce917839392ace869b9"
+
+[[outputs]]
+fonte = "previsioni R0 di c-cappello della F1 di S32-PP2, riusate"
+path = "data/pp3/f1/chat_riuso.csv"
+sha256 = "5a68c69949f8b8e2d51e68897709b7096a112dbe42f3d3b7c83f111dccb301c2"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "controlli della fase"
+path = "data/pp3/f1/controlli.csv"
+sha256 = "f57863368acfbc04b5081a203880757af7cd5d9f97bd78f737f2de3110b98f93"
+unita = "-"
+[[outputs]]
+fonte = "indice di c-cappello (L08 della F1 di S32-PP2) o indice della produzione lorda (scheda L-PP3-F1-DEFL)"
+path = "data/pp3/f1/deflatori.csv"
+sha256 = "2c11f679dd225c964ae31b2480b994f0dd0ddef6392f5c438e01c65ac8adc1ed"
+unita = "rapporto P_origine / P_anno"
+[[outputs]]
+fonte = "registro f^exo della F2 di S32-PP2, invariato"
+path = "data/pp3/f1/fexo_C0.csv"
+sha256 = "6f28bb907e1309645a881a153ce0568d5091d4808f23ec91f7642c9befd42770"
+unita = "milioni di dollari correnti dell'origine (= prezzi dell'origine)"
+[[outputs]]
+fonte = "regola del par. 3, con l'investimento E+S dei gruppi privati di J°"
+path = "data/pp3/f1/fexo_C1.csv"
+sha256 = "bb38e2b2c3b77de485c0d1f62acfbc130b4148fc0d46a1fb042ea9b5959a9b9a"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "regola del par. 3, senza l'investimento E+S dei gruppi privati di J°"
+path = "data/pp3/f1/fexo_C2_C3.csv"
+sha256 = "bfc977849f5d1575b517777d0eb1ee7d32039cc593353ce917839392ace869b9"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "repository s32_pp2, commit 9505ebf"
+path = "data/pp3/f1/input_PP2.csv"
+sha256 = "4fb3cade087aa33e4a9eb9d5f0316e639fb9cb2b889f6a6c762043114b7d74cc"
+unita = "-"
+[[outputs]]
+fonte = "regola della F2 di S32-PP2 (split_weights), Use Detail dell'ultimo benchmark <= origine"
+path = "data/pp3/f1/pesi_suddivisione.csv"
+sha256 = "4459db5499348cb345b523bf78fa40b9de1a92c31080dec49e93ca69354aeb03"
+unita = "pesi"
+[[outputs]]
+fonte = "R0 della F1 di S32-PP2 (stesso ripiego); scorte: media tau-2..tau"
+path = "data/pp3/f1/previsioni_componenti.csv"
+sha256 = "ac4732b3a105ecb2e82eb8386fcc66577ee8b9bfa1b61d626141aab025901db8"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "Fixed Assets 3.7E e 3.7S (pacchetto F0) e colonne F02E, F02S della Use Summary (F0 di S32-PP2)"
+path = "data/pp3/f1/quota_J_star_investimento.csv"
+sha256 = "8bb598ab07ca0a3b1c888221e85f421eb03e4a61d7821155820d60ee9fb21059"
+unita = "milioni di dollari correnti; quota"
+[[outputs]]
+fonte = "schede della fase"
+path = "data/pp3/f1/schede_aperte.csv"
+sha256 = "6e19e81cb36787c06a69c166b17654bb05d213f2691f6eaddfb09cfbe04637c1"
+unita = "-"
+[[outputs]]
+fonte = "pacchetto F0 di S32-PP3, suddivisione e deflatori sopra"
+path = "data/pp3/f1/serie_prezzi_origine.csv"
+sha256 = "17d2254f296789c9abbe4c54bae747766c972ac9ae2615f6382a1c867516d260"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "previsioni contro valori osservati sulla stessa base, anni obiettivo fino al 2018"
+path = "data/pp3/f1/valutazione_a_posteriori.csv"
+sha256 = "bb41f8ef0c64bab5f57b43f7d8718d3f921b16c8f15a4c1788c32f262641e11a"
+unita = "milioni di dollari ai prezzi dell'origine"
+[[outputs]]
+fonte = "WAPE per componente e orizzonte, solo descrittiva"
+path = "data/pp3/f1/valutazione_wape.csv"
+sha256 = "5275615d1a8147b0abd99b82cc3d295810617ad7f20b1a95435be4ee049c38d6"
+unita = "rapporto"

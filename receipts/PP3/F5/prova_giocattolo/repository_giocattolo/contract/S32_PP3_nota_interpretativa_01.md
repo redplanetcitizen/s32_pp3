@@ -1,0 +1,1 @@
+Segnaposto del repository giocattolo per contract/S32_PP3_nota_interpretativa_01.md, SHA-256 d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761.

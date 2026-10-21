@@ -1,0 +1,5 @@
+nota = "scheda E1 del giocattolo"
+id = "E1"
+
+[approvazione]
+approvata = true

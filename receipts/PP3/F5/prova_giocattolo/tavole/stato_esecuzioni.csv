@@ -1,0 +1,77 @@
+run_id,group,configuration,origin,level,status,detail
+ponte.1.L1,prova_ponte,C0,1,L1,OPTIMAL,certificata
+ponte.1.L2,prova_ponte,C0,1,L2,OPTIMAL,certificata
+ponte.2.L1,prova_ponte,C0,2,L1,OPTIMAL,certificata
+ponte.2.L2,prova_ponte,C0,2,L2,OPTIMAL,certificata
+C2.1.L1,catene,C2,1,L1,OPTIMAL,certificata
+C2.1.L2,catene,C2,1,L2,OPTIMAL,certificata
+C2.1.L3r1,catene,C2,1,L3r1,OPTIMAL,certificata
+C2.1.L3r2,catene,C2,1,L3r2,OPTIMAL,certificata
+C2.1.L3r3,catene,C2,1,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+C2.1.L3r4,catene,C2,1,L3r4,non_valutabile_per_dipendenza,C2.1.L3r3
+C2.1.L3r5,catene,C2,1,L3r5,non_valutabile_per_dipendenza,C2.1.L3r4
+C2.1.L4,catene,C2,1,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+C2.2.L1,catene,C2,2,L1,OPTIMAL,certificata
+C2.2.L2,catene,C2,2,L2,OPTIMAL,certificata
+C2.2.L3r1,catene,C2,2,L3r1,OPTIMAL,certificata
+C2.2.L3r2,catene,C2,2,L3r2,OPTIMAL,certificata
+C2.2.L3r3,catene,C2,2,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+C2.2.L3r4,catene,C2,2,L3r4,non_valutabile_per_dipendenza,C2.2.L3r3
+C2.2.L3r5,catene,C2,2,L3r5,non_valutabile_per_dipendenza,C2.2.L3r4
+C2.2.L4,catene,C2,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+TR.1.L1,catene,TR,1,L1,RIFIUTATO_LIMITI,non_certificata
+TR.1.L2,catene,TR,1,L2,non_valutabile_per_dipendenza,TR.1.L1
+TR.1.L3r1,catene,TR,1,L3r1,non_valutabile_per_dipendenza,TR.1.L2
+TR.1.L3r2,catene,TR,1,L3r2,non_valutabile_per_dipendenza,TR.1.L3r1
+TR.1.L3r3,catene,TR,1,L3r3,non_valutabile_per_dipendenza,TR.1.L3r2
+TR.1.L3r4,catene,TR,1,L3r4,non_valutabile_per_dipendenza,TR.1.L3r3
+TR.1.L3r5,catene,TR,1,L3r5,non_valutabile_per_dipendenza,TR.1.L3r4
+TR.1.L4,catene,TR,1,L4,non_valutabile_per_dipendenza,TR.1.L3_ultimo_round
+TR.2.L1,catene,TR,2,L1,non_valutabile_per_dipendenza,TR.1.ultimo_livello
+TR.2.L2,catene,TR,2,L2,non_valutabile_per_dipendenza,TR.2.L1
+TR.2.L3r1,catene,TR,2,L3r1,non_valutabile_per_dipendenza,TR.2.L2
+TR.2.L3r2,catene,TR,2,L3r2,non_valutabile_per_dipendenza,TR.2.L3r1
+TR.2.L3r3,catene,TR,2,L3r3,non_valutabile_per_dipendenza,TR.2.L3r2
+TR.2.L3r4,catene,TR,2,L3r4,non_valutabile_per_dipendenza,TR.2.L3r3
+TR.2.L3r5,catene,TR,2,L3r5,non_valutabile_per_dipendenza,TR.2.L3r4
+TR.2.L4,catene,TR,2,L4,non_valutabile_per_dipendenza,TR.2.L3_ultimo_round
+TB.1.L1,catene,TB,1,L1,INFEASIBLE,non_certificata
+TB.1.L2,catene,TB,1,L2,non_valutabile_per_dipendenza,TB.1.L1
+TB.1.L3r1,catene,TB,1,L3r1,non_valutabile_per_dipendenza,TB.1.L2
+TB.1.L3r2,catene,TB,1,L3r2,non_valutabile_per_dipendenza,TB.1.L3r1
+TB.1.L3r3,catene,TB,1,L3r3,non_valutabile_per_dipendenza,TB.1.L3r2
+TB.1.L3r4,catene,TB,1,L3r4,non_valutabile_per_dipendenza,TB.1.L3r3
+TB.1.L3r5,catene,TB,1,L3r5,non_valutabile_per_dipendenza,TB.1.L3r4
+TB.1.L4,catene,TB,1,L4,non_valutabile_per_dipendenza,TB.1.L3_ultimo_round
+TB.2.L1,catene,TB,2,L1,non_valutabile_per_dipendenza,TB.1.ultimo_livello
+TB.2.L2,catene,TB,2,L2,non_valutabile_per_dipendenza,TB.2.L1
+TB.2.L3r1,catene,TB,2,L3r1,non_valutabile_per_dipendenza,TB.2.L2
+TB.2.L3r2,catene,TB,2,L3r2,non_valutabile_per_dipendenza,TB.2.L3r1
+TB.2.L3r3,catene,TB,2,L3r3,non_valutabile_per_dipendenza,TB.2.L3r2
+TB.2.L3r4,catene,TB,2,L3r4,non_valutabile_per_dipendenza,TB.2.L3r3
+TB.2.L3r5,catene,TB,2,L3r5,non_valutabile_per_dipendenza,TB.2.L3r4
+TB.2.L4,catene,TB,2,L4,non_valutabile_per_dipendenza,TB.2.L3_ultimo_round
+unita.C2.2.L1,confronto_unita,C2,2,L1,OPTIMAL,certificata
+pilota.2.r.L1,pilota,C2,2,L1,OPTIMAL,certificata
+pilota.2.r.L2,pilota,C2,2,L2,OPTIMAL,certificata
+pilota.2.r.L3r1,pilota,C2,2,L3r1,OPTIMAL,certificata
+pilota.2.r.L3r2,pilota,C2,2,L3r2,OPTIMAL,certificata
+pilota.2.r.L3r3,pilota,C2,2,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+pilota.2.r.L3r4,pilota,C2,2,L3r4,non_valutabile_per_dipendenza,pilota.2.r.L3r3
+pilota.2.r.L3r5,pilota,C2,2,L3r5,non_valutabile_per_dipendenza,pilota.2.r.L3r4
+pilota.2.r.L4,pilota,C2,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+pilota.2.a.L1,pilota,C2,2,L1,OPTIMAL,certificata
+pilota.2.b.L1,pilota,C2,2,L1,OPTIMAL,certificata
+pilota.2.b.L2,pilota,C2,2,L2,OPTIMAL,certificata
+pilota.2.b.L3r1,pilota,C2,2,L3r1,OPTIMAL,certificata
+pilota.2.b.L3r2,pilota,C2,2,L3r2,OPTIMAL,certificata
+pilota.2.b.L3r3,pilota,C2,2,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+pilota.2.b.L3r4,pilota,C2,2,L3r4,non_valutabile_per_dipendenza,pilota.2.b.L3r3
+pilota.2.b.L3r5,pilota,C2,2,L3r5,non_valutabile_per_dipendenza,pilota.2.b.L3r4
+pilota.2.b.L4,pilota,C2,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+duali.1.L1.C_apertura,campione_duali,C2,1,L1,OPTIMAL,certificata
+duali.1.L1.x_fix_ridotto,campione_duali,C2,1,L1,OPTIMAL,certificata
+duali.1.L2.C_apertura,campione_duali,C2,1,L2,OPTIMAL,certificata
+duali.1.L2.x_fix_ridotto,campione_duali,C2,1,L2,OPTIMAL,certificata
+ottimi.1.S1.min,ottimi_multipli,C2,1,ottimi,OPTIMAL,certificata
+ottimi.1.S1.max,ottimi_multipli,C2,1,ottimi,OPTIMAL,certificata

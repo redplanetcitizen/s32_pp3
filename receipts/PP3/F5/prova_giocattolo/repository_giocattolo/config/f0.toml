@@ -1,0 +1,39 @@
+# Fase F0 del contratto S32-PP2 (par. 3 e 9): perimetro dei dati. Nessun parametro del piano.
+
+[paths]
+# Archivio immutabile dei dati grezzi: i progetti leggono e non copiano.
+archive_root = "C:/Users/franc/Documents/dati_economici"
+workspace_root = "C:/Users/franc/Documents/ChatGPT/sviluppo di un algoritmo di pianificazione"
+
+# Aree separate (par. 9): il codice del piano legge solo data/plan; data/observed e riservata al valutatore.
+[areas]
+plan = "data/plan/f0"
+observed = "data/observed/f0"
+
+[years]
+series_first = 1997          # inizio delle serie (consumi, quote d'importazione per s_bar*)
+origins = [2014, 2015, 2016, 2017, 2018]
+plan_last = 2018             # nessun dato posteriore all'ultima origine nell'area del piano
+observed = [2015, 2016, 2017, 2018, 2019]
+benchmark = [2007, 2012, 2017]
+capacity_opening = 2014      # capacita d'apertura: dicembre 2014 (origine 2014)
+H_first = 2011
+
+[io]
+zip_source = "BEA_IO_MUI_ZIP"
+use_summary = "IOUse_Before_Redefinitions_PRO_Summary.xlsx"
+make_summary = "IOMake_Before_Redefinitions_PRO_Summary.xlsx"
+import_summary = "ImportMatrices_Before_Redefinitions_Summary.xlsx"
+unit = "million_USD_current_prices"
+valuation = "producers_prices_before_redefinitions"
+
+# Componenti del consumo previsto (contratto S32-PP2, par. 2: come in S32-PP1).
+[components]
+households = ["F010"]
+government = ["F06C", "F07C", "F10C"]
+
+[cards]
+missing = "P2"               # celle "..." e codici Summary suddivisi: scheda P2 (proposta: regole L02 e L04-L06 di S32-PP1)
+price_aggregation = "L-01"
+vintage = "L-02"
+capacity_output = "L-03"

@@ -1,0 +1,1089 @@
+[pilot]
+base = "C2"
+origins = [2]
+
+[fingerprints]
+contract_sha256 = "da0c5530f733ad178a401dc47d6c1928ea72ae8fc895277c24cdb215bc529ba6"
+highs_runtime = "1.15.1"
+code_commit = "prova_giocattolo"
+manifest_toml_sha256 = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+highs_jl = "1.26.0"
+highs_jll = "1.15.1+3"
+note_sha256 = "76e41f1b3a9f19010c0042df7ec233d2d80675d91327b1584325b05b6d1aa958"
+julia = "1.12.7"
+
+    [fingerprints.code]
+    "Project.toml" = "cf7481545f9bae74938093d8b79d9e6bfba69031efd9ee8bb9ce86fe6ce0c6e0"
+    "Manifest.toml" = "40569d32cb0874350c4997206ef15525cc9e8ca7ab1f8db144834371b594319d"
+
+    [fingerprints.configs]
+    "config/f2.toml" = "c5650abe48169c3b74ce786d793e52705794399d88450e7b7f502b7dfc8b4a0c"
+    "config/f0.toml" = "0f0ce1a923f26876eca7cf77ec22197f544b270474d80010ecad5b47348859f5"
+    "config/sources.toml" = "cb9ae3341876b87e366b17751f9de9f222206cd1b44db5ea355f15b6492be1e5"
+    "config/pp3/schede/E1.toml" = "b57289a2b2c9c09cfdcb55834f22e28b508183704d4bdee2f1aac9781a1df9bf"
+    "config/s32_classification.toml" = "4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6"
+
+    [fingerprints.phase_manifests]
+    "receipts/PP3/F2/manifest_F2.toml" = "fa637d59febf66e6a689624ab1261c263b76a6ccd525899b40744a360314ce2a"
+    "receipts/PP3/F3/manifest_F3.toml" = "8a725504aad833102e48b8ce68ae53e47a740a3e60b3ac5b0d356448d2e2cd18"
+    "receipts/PP3/F0/manifest_F0.toml" = "6e39923b05f4d261e538eac37d13b7c44202ff4ab8ecd95091bb271ee19ab54e"
+    "receipts/PP3/F1/manifest_F1.toml" = "f71cc97fe2dcba1bf658b57673378c0c147070df1d32753d0a350ae37972a570"
+    "receipts/PP3/F4/manifest_F4.toml" = "4f39efbfcd563c5f21d1b8472bca5baa3bf99899ce5f817ffe3dc5b011f3e728"
+
+[tables]
+pilota_esiti = ["origin", "case", "outcome", "complete", "lambda", "L2_objective", "l3_rounds", "l3_stop", "L4"]
+round_L3 = ["configuration", "origin", "round", "s", "free_before", "fixed_now", "free_after", "ymax", "stop", "s_star_round1", "s0_round1", "class_round1"]
+inversioni_C2_C3 = ["pair", "origin", "measure", "s32", "value_prudente", "value_ampia", "inversion"]
+valutatore_C0_PP2 = ["origin", "year", "s32", "quantity", "C0_PP3", "central_PP2", "difference"]
+confronto_unita = ["configuration", "origin", "lambda_billions", "lambda_millions", "relative_difference", "result"]
+pilota_b_piano = ["origin", "year", "s32", "x_r", "x_b", "x_difference", "c_r", "c_b", "c_difference", "J_r", "J_b", "J_difference", "x_ELE_TWh_b"]
+consumo = ["configuration", "origin", "year", "s32", "c_households", "chat_households", "c_government", "chat_government", "gap_from_forecast_households", "gap_from_forecast_government", "lambda", "unsupported_share"]
+valutatore_produzione = ["configuration", "origin", "year", "s32", "planned_2017_prices", "observed_2017_prices", "ratio", "difference"]
+certificazioni = ["group", "configuration", "origin", "run_id", "level", "round", "outcome", "status", "certified", "objective", "primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled", "primal_residual_original", "primal_row_max", "dual_column_max", "max_abs_ax_minus_solver_activity", "seconds", "rows", "columns", "nonzeros", "min_abs", "max_abs", "out_of_limits"]
+prova_ponte = ["origin", "lambda", "lambda_PP2", "lambda_relative_difference", "L2", "L2_PP2", "L2_relative_difference", "result"]
+valutatore_capacita_J0 = ["configuration", "variant", "origin", "year_end", "s32", "C_plan_prices_tau_plus_1", "C_reference_F2", "ratio", "difference"]
+ottimi_multipli = ["origin", "rank", "sector", "J_base", "J_min", "J_max", "width", "width_over_J", "flag", "statuses"]
+attribuzione = ["configuration", "origin", "level", "family", "label", "parameter", "S", "G", "slack", "shadow", "class"]
+prime10 = ["run_id", "kind", "rank", "name", "family", "value_scaled", "value_original"]
+valutatore_investimento = ["configuration", "origin", "year", "s32", "planned_2017_prices", "observed_2017_prices", "ratio", "difference"]
+aggregati = ["configuration", "origin", "year", "level", "lambda", "unsupported_share", "L2_objective", "hours_million", "H_million", "hours_over_H", "investment_total", "imports_total", "B_est"]
+campione_duali = ["run_id", "origin", "level", "parameter", "sector", "S", "S_times_theta", "z_base", "z_perturbed", "dz", "result", "status"]
+pilota_b = ["origin", "closing_gap_TWh", "lambda_r", "lambda_b", "lambda_difference"]
+settori = ["configuration", "origin", "year", "s32", "set", "x", "hours_million", "A", "F", "J", "I_exo", "C_next", "capacity_left_terminal", "terminal_requirement"]
+esiti = ["configuration", "origin", "outcome", "complete", "lambda", "unsupported_share", "L2_objective", "l3_rounds", "l3_stop", "L4"]
+pilota_a = ["origin", "lambda_r", "lambda_a", "relative_difference", "result"]
+stato_esecuzioni = ["run_id", "group", "configuration", "origin", "level", "status", "detail"]
+
+[chain]
+first_origin_capacity = "raccordo_dicembre_2014_J_star_e_apertura_2014_F2_J0"
+conversion = "fattori_Fisher_F2"
+solution_passed = "ultimo_livello_eseguito_e_certificato"
+
+[attribution]
+active_relative = 1.0e-7
+sensitivity_nonzero = 1.0e-6
+small_row_million = 1.0
+level = "L1"
+
+[scale]
+normalize_v9 = true
+money_divisor = 1000.0
+
+[bridge]
+levels = ["L1", "L2"]
+stop_on_failure = true
+reference = "data/plan/f6/levels.csv"
+reference_configuration = "central"
+relative_tolerance = 1.0e-6
+configuration = "C0"
+
+[[configuration]]
+j0 = "prudente"
+W = 1
+id = "C2"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+[[configuration]]
+j0 = "prudente"
+W = 1
+id = "TR"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+[[configuration]]
+j0 = "prudente"
+W = 1
+id = "TB"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+
+[real_data]
+solve_authorized = false
+
+[limits]
+infinite_cost = 1.0e20
+small_matrix_value = 1.0e-9
+large_matrix_value = 1.0e15
+infinite_bound = 1.0e20
+
+[dependencies]
+restart_from_observed_capacity = false
+not_reached_status = "non_eseguita"
+dependent_status = "non_valutabile_per_dipendenza"
+blocked_status = "non_valutabile_scheda_non_approvata"
+reallocate = false
+
+[readings]
+contract = ["C0 -> C1 misura insieme le due correzioni, che non si separano", "C1 -> C2 e C1 -> C3 misurano la capacita in tutti i settori nei due estremi", "C2 e C3 si presentano come intervallo, non come scelta"]
+terminology = ["quota non sostenuta (1 - lambda), unsupported_share", "scarto dal consumo previsto (c_hat - consumo pianificato), gap_from_forecast", "solo i due termini sopra, come prescrive il par. 0 del contratto"]
+note = ["C0 e «PP2 con il nuovo risolutore», non «PP2 riprodotta»", "f^exo fermo e L3 sono «candidati a spiegare» il taglio del 2018-2019; C0 -> C1 ne misura solo l'effetto congiunto", "C2 e C3 sono «due scenari estremi di misura»; le inversioni fra C2 e C3, per origine o per settore, si registrano", "il pilota (b) e uno «scenario di valutazione a prezzi differenziati», non un cambio di unita; la differenza da (r) non ha una lettura causale"]
+f4_reading = "con l'insieme C1 i minimi prudenti di lambda_max della F4 (CONR) sono una stima pessimista (approvazione della F4)"
+
+[duals_sample]
+levels = ["L1", "L2"]
+conformity_absolute = 1.0e-7
+parameters = ["C_apertura", "x_fix_ridotto"]
+conformity_relative = 0.001
+relative_step = 0.001
+origins = [1]
+tie_break = "codice settoriale, ordine alfabetico"
+configuration = "C2"
+
+[solver]
+attempts = 1
+time_limit_seconds = 60.0
+
+    [solver.highs_options]
+    random_seed = 0
+    presolve = "off"
+    threads = 1
+    primal_feasibility_tolerance = 1.0e-9
+    dual_feasibility_tolerance = 1.0e-9
+    solver = "ipx"
+    run_crossover = "on"
+    ipm_optimality_tolerance = 1.0e-8
+
+[iexo.HSG]
+component = "abitativo"
+
+[iexo.GOV]
+all_columns = ["F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N"]
+component = "investimento_pubblico"
+es_columns = ["F06S", "F06E", "F07S", "F07E", "F10S", "F10E"]
+
+[pilot_runs]
+relative_tolerance_a = 1.0e-6
+card_b = "E1"
+cases = ["r", "a", "b"]
+levels_a = ["L1"]
+
+[archive_rules]
+by_outcome = ["rifiutato", "ottimo", "inammissibile", "altro"]
+
+[sequence]
+levels_pp2 = ["L1", "L2", "L3", "L4"]
+l4_without_free_rows = "non_eseguito_nessuna_riga_libera"
+levels_lex = ["L1", "L2", "L3r1", "L3r2", "L3r3", "L3r4", "L3r5", "L4"]
+l3_stop_reasons = ["nessuna_riga_libera", "dual_identification_failed", "cinque_round"]
+
+[tolerances]
+dual_residual_scaled = 1.0e-7
+farkas = 1.0e-7
+epsilon_absolute = 1.0e-9
+primal_residual_scaled = 1.0e-7
+epsilon_relative = 1.0e-7
+complementarity_scaled = 1.0e-7
+relative_gap = 1.0e-7
+
+[lex]
+dual_threshold = 1.0e-9
+max_rounds = 5
+
+[budget]
+campione_duali = 12
+pilota = 34
+total = 31
+prova_ponte = 10
+ottimi_multipli = 20
+confronto_unita = 4
+catene = 320
+
+[outcomes]
+lambda_classification = 1.0e-6
+classes = ["previsione_sostenuta", "sostegno_parziale", "sostegno_nullo", "inammissibile", "fallimento_numerico", "rifiutato", "non_valutabile_per_dipendenza", "non_eseguita"]
+infeasible_requires_verified_farkas = true
+
+[unit_comparison]
+units = "milioni"
+configurations = ["C2"]
+origins = [2]
+level = "L1"
+relative_tolerance = 1.0e-6
+
+[prohibition]
+no_parameter_change_after_results = true
+
+[units.milioni]
+normalize_v9 = false
+money_divisor = 1.0
+
+[inversions]
+pairs = []
+relative_tolerance = 1.0e-6
+
+[evaluator]
+configurations = ["C2"]
+observed_years = [2015, 2016, 2017, 2018, 2019]
+price_year = 2017
+
+[meta]
+contract_sha256 = "1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6"
+contratto = "S32-PP3"
+data = "2026-10-21"
+note_sha256 = "d686e79f244109dc705453c90895641fbb24ee6a716da55684651470cb600761"
+fase = "F5_prova_giocattolo"
+anni_applicati = [2015, 2016, 2017, 2018, 2019]
+
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = ""
+run_id = "ponte.1.L1"
+what = "C0 con la capacita d'apertura della catena centrale di PP2"
+group = "prova_ponte"
+level = "L1"
+configuration = "C0"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "ponte.1.L1"
+run_id = "ponte.1.L2"
+what = "C0 con la capacita d'apertura della catena centrale di PP2"
+group = "prova_ponte"
+level = "L2"
+configuration = "C0"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = ""
+run_id = "ponte.2.L1"
+what = "C0 con la capacita d'apertura della catena centrale di PP2"
+group = "prova_ponte"
+level = "L1"
+configuration = "C0"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "ponte.2.L1"
+run_id = "ponte.2.L2"
+what = "C0 con la capacita d'apertura della catena centrale di PP2"
+group = "prova_ponte"
+level = "L2"
+configuration = "C0"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "prova_ponte"
+run_id = "C2.1.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L1"
+run_id = "C2.1.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L2"
+run_id = "C2.1.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L3r1"
+run_id = "C2.1.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L3r2"
+run_id = "C2.1.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L3r3"
+run_id = "C2.1.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L3r4"
+run_id = "C2.1.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L3_ultimo_round"
+run_id = "C2.1.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.ultimo_livello"
+run_id = "C2.2.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L1"
+run_id = "C2.2.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L2"
+run_id = "C2.2.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L3r1"
+run_id = "C2.2.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L3r2"
+run_id = "C2.2.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L3r3"
+run_id = "C2.2.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L3r4"
+run_id = "C2.2.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.L3_ultimo_round"
+run_id = "C2.2.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "prova_ponte"
+run_id = "TR.1.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L1"
+run_id = "TR.1.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L2"
+run_id = "TR.1.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L3r1"
+run_id = "TR.1.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L3r2"
+run_id = "TR.1.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L3r3"
+run_id = "TR.1.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L3r4"
+run_id = "TR.1.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.L3_ultimo_round"
+run_id = "TR.1.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.1.ultimo_livello"
+run_id = "TR.2.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L1"
+run_id = "TR.2.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L2"
+run_id = "TR.2.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L3r1"
+run_id = "TR.2.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L3r2"
+run_id = "TR.2.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L3r3"
+run_id = "TR.2.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L3r4"
+run_id = "TR.2.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TR"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TR.2.L3_ultimo_round"
+run_id = "TR.2.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "TR"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "prova_ponte"
+run_id = "TB.1.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L1"
+run_id = "TB.1.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L2"
+run_id = "TB.1.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L3r1"
+run_id = "TB.1.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L3r2"
+run_id = "TB.1.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L3r3"
+run_id = "TB.1.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L3r4"
+run_id = "TB.1.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.L3_ultimo_round"
+run_id = "TB.1.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.1.ultimo_livello"
+run_id = "TB.2.L1"
+what = "livello della catena"
+group = "catene"
+level = "L1"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L1"
+run_id = "TB.2.L2"
+what = "livello della catena"
+group = "catene"
+level = "L2"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L2"
+run_id = "TB.2.L3r1"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L3r1"
+run_id = "TB.2.L3r2"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L3r2"
+run_id = "TB.2.L3r3"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L3r3"
+run_id = "TB.2.L3r4"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L3r4"
+run_id = "TB.2.L3r5"
+what = "livello della catena"
+group = "catene"
+level = "L3"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "TB.2.L3_ultimo_round"
+run_id = "TB.2.L4"
+what = "livello della catena"
+group = "catene"
+level = "L4"
+configuration = "TB"
+[[run]]
+origin = 2
+round = 0
+units = "milioni"
+max_solves = 1
+depends_on = "C2.2.L1"
+run_id = "unita.C2.2.L1"
+what = "stessa istanza in milioni, righe V9 non normalizzate"
+group = "confronto_unita"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.2.ultimo_livello"
+run_id = "pilota.2.r.L1"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L1"
+run_id = "pilota.2.r.L2"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 1
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L2"
+run_id = "pilota.2.r.L3r1"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 2
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L3r1"
+run_id = "pilota.2.r.L3r2"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 3
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L3r2"
+run_id = "pilota.2.r.L3r3"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 4
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L3r3"
+run_id = "pilota.2.r.L3r4"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 5
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L3r4"
+run_id = "pilota.2.r.L3r5"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "pilota.2.r.L3_ultimo_round"
+run_id = "pilota.2.r.L4"
+what = "(r) riferimento diviso in dollari, 33 gruppi"
+group = "pilota"
+level = "L4"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.r.L1"
+run_id = "pilota.2.a.L1"
+what = "(a) prezzo unico"
+group = "pilota"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "C2.2.ultimo_livello"
+run_id = "pilota.2.b.L1"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L1"
+run_id = "pilota.2.b.L2"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 1
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L2"
+run_id = "pilota.2.b.L3r1"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 2
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L3r1"
+run_id = "pilota.2.b.L3r2"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 3
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L3r2"
+run_id = "pilota.2.b.L3r3"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 4
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L3r3"
+run_id = "pilota.2.b.L3r4"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 5
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L3r4"
+run_id = "pilota.2.b.L3r5"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L3"
+configuration = "C2"
+[[run]]
+origin = 2
+round = 0
+units = "miliardi; elettricita in TWh"
+max_solves = 1
+depends_on = "pilota.2.b.L3_ultimo_round"
+run_id = "pilota.2.b.L4"
+what = "(b) prezzi differenziati (scheda E1)"
+group = "pilota"
+level = "L4"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L1"
+run_id = "duali.1.L1.C_apertura"
+what = "perturbazione unilaterale di C_apertura, theta = 0.001"
+group = "campione_duali"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L1"
+run_id = "duali.1.L1.x_fix_ridotto"
+what = "perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+group = "campione_duali"
+level = "L1"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L2"
+run_id = "duali.1.L2.C_apertura"
+what = "perturbazione unilaterale di C_apertura, theta = 0.001"
+group = "campione_duali"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.L2"
+run_id = "duali.1.L2.x_fix_ridotto"
+what = "perturbazione unilaterale di x_fix_ridotto, theta = 0.001"
+group = "campione_duali"
+level = "L2"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.ultimo_livello"
+run_id = "ottimi.1.S1.min"
+what = "min di J del primo anno nel settore 1 per J"
+group = "ottimi_multipli"
+level = "ottimi"
+configuration = "C2"
+[[run]]
+origin = 1
+round = 0
+units = "miliardi"
+max_solves = 1
+depends_on = "C2.1.ultimo_livello"
+run_id = "ottimi.1.S1.max"
+what = "max di J del primo anno nel settore 1 per J"
+group = "ottimi_multipli"
+level = "ottimi"
+configuration = "C2"
+
+[order]
+groups = ["prova_ponte", "C2", "TR", "TB", "confronto_unita", "pilota", "campione_duali", "ottimi_multipli"]
+
+[paths]
+receipt = ".."
+out = "../tavole"
+authorization = "config/pp3/f6_autorizzazione.toml"
+archive = "../tavole/archivio"
+register = "../registro_risoluzioni_giocattolo_F6.csv"
+
+[origins]
+years = [1, 2]
+
+[multiple_optima]
+flag_relative = 0.01
+sectors = 1
+origins = [1]
+flag_absolute_million = 1.0
+tie_break = "codice settoriale, ordine alfabetico"
+configuration = "C2"
+
+[l3_informativeness]
+rule = "s0 = s* + sum_k y_k eps_k sulle righe keep_L1, keep_L2; non informativo se s0 <= max(1e-9, 1e-7 |s*|)"
+round = 1

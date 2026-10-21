@@ -1,0 +1,5 @@
+run_id,origin,level,parameter,sector,S,S_times_theta,z_base,z_perturbed,dz,result,status
+duali.1.L1.C_apertura,1,L1,C_apertura,B,0.8,0.0008,0.8,0.8008,0.0007999999999999119,conforme,OPTIMAL
+duali.1.L1.x_fix_ridotto,1,L1,x_fix_ridotto,A,0,0,0.8,0.8,0,conforme,OPTIMAL
+duali.1.L2.C_apertura,1,L2,C_apertura,B,0.8,0.0008,1.8,1.8008,0.0007999999999999119,conforme,OPTIMAL
+duali.1.L2.x_fix_ridotto,1,L2,x_fix_ridotto,A,0,0,1.8,1.8,0,conforme,OPTIMAL

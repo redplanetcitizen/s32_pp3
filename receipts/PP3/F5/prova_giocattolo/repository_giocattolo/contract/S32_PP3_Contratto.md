@@ -1,0 +1,1 @@
+Segnaposto del repository giocattolo per contract/S32_PP3_Contratto.md, SHA-256 1a2a8f93fc939027fba1061eacb1e90a5e7f0f359a6585fcd654fb454a09f9e6.
