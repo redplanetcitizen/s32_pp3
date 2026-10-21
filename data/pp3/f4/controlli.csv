@@ -1,0 +1,44 @@
+check,passed,detail
+passo 0: riproduzione (tabella_per_gruppo lambda_max_i_prudente),true,scarto 0.0
+passo 0: riproduzione (tabella_per_gruppo lambda_max_i_ampia),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_prudente 2015),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_prudente 2015),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_ampia 2015),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_ampia 2015),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_prudente 2016),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_prudente 2016),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_ampia 2016),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_ampia 2016),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_prudente 2017),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_prudente 2017),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_ampia 2017),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_ampia 2017),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_prudente 2018),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_prudente 2018),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_ampia 2018),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_ampia 2018),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_prudente 2019),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_prudente 2019),true,scarto 0.0
+passo 0: riproduzione (minimo_tutti i_ampia 2019),true,scarto 0.0
+passo 0: riproduzione (minimo_non_importabili i_ampia 2019),true,scarto 0.0
+passo 0: riproduzione (valore_di_controllo i_prudente 2015),true,scarto 0.00011232196946431294
+passo 0: riproduzione (valore_di_controllo i_ampia 2015),true,scarto 0.00035642397747093213
+passo 0: riproduzione (valore_di_controllo i_prudente 2019),true,scarto 3.411987670165484e-5
+passo 0: riproduzione (valore_di_controllo i_ampia 2019),true,scarto 1.6753309387107507e-5
+passo 0: riproduzione (impronte_input_PP2 registro delle letture di S32-PP2),true,scarto missing
+"calcolo portato con gli input di PP2 uguale alla verifica preliminare (a, b), origine 2014",true,"a 0.0, b 0.0"
+"parte dal consumo a uguale con gli input di PP3 (stesso c_hat), origine 2014",true,scarto relativo 0.0
+"x_tau dei 20 gruppi di J° uguale a quello della F2 di PP3, origine 2014",true,scarto massimo 0.0; UTL (Use Summary nella F2) meno x di PP2: 0.0 milioni
+"calcolo portato con gli input di PP2 uguale alla verifica preliminare (a, b), origine 2015",true,"a 0.0, b 0.0"
+"parte dal consumo a uguale con gli input di PP3 (stesso c_hat), origine 2015",true,scarto relativo 0.0
+"x_tau dei 20 gruppi di J° uguale a quello della F2 di PP3, origine 2015",true,scarto massimo 0.0; UTL (Use Summary nella F2) meno x di PP2: 2.0 milioni
+"calcolo portato con gli input di PP2 uguale alla verifica preliminare (a, b), origine 2016",true,"a 0.0, b 0.0"
+"parte dal consumo a uguale con gli input di PP3 (stesso c_hat), origine 2016",true,scarto relativo 0.0
+"x_tau dei 20 gruppi di J° uguale a quello della F2 di PP3, origine 2016",true,scarto massimo 0.0; UTL (Use Summary nella F2) meno x di PP2: 0.0 milioni
+"calcolo portato con gli input di PP2 uguale alla verifica preliminare (a, b), origine 2017",true,"a 0.0, b 0.0"
+"parte dal consumo a uguale con gli input di PP3 (stesso c_hat), origine 2017",true,scarto relativo 0.0
+"x_tau dei 20 gruppi di J° uguale a quello della F2 di PP3, origine 2017",true,scarto massimo 0.0; UTL (Use Summary nella F2) meno x di PP2: 0.0 milioni
+"calcolo portato con gli input di PP2 uguale alla verifica preliminare (a, b), origine 2018",true,"a 0.0, b 0.0"
+"parte dal consumo a uguale con gli input di PP3 (stesso c_hat), origine 2018",true,scarto relativo 0.0
+"x_tau dei 20 gruppi di J° uguale a quello della F2 di PP3, origine 2018",true,scarto massimo 0.0; UTL (Use Summary nella F2) meno x di PP2: 0.0 milioni
+lambda_max della verifica preliminare ricalcolato dai suoi input (base del confronto),true,scarto massimo 0.0

@@ -1,0 +1,28 @@
+check,item,group_reproduced_vs_reference,value,abs_difference,tolerance,reproduced
+tabella_per_gruppo,lambda_max_i_prudente,,160,0,0.001,true
+tabella_per_gruppo,lambda_max_i_ampia,,160,0,0.001,true
+minimo_tutti,i_prudente 2015,AVM / AVM,0.9681123219694643,0,0.001,true
+minimo_non_importabili,i_prudente 2015,AVM / AVM,0.9681123219694643,0,0.001,true
+minimo_tutti,i_ampia 2015,PLR / PLR,1.106356423977471,0,0.001,true
+minimo_non_importabili,i_ampia 2015,AVM / AVM,1.2530765245348454,0,0.001,true
+minimo_tutti,i_prudente 2016,AVM / AVM,0.9594786380278828,0,0.001,true
+minimo_non_importabili,i_prudente 2016,AVM / AVM,0.9594786380278828,0,0.001,true
+minimo_tutti,i_ampia 2016,PLR / PLR,1.0301396756372596,0,0.001,true
+minimo_non_importabili,i_ampia 2016,FAB / FAB,1.2369308229012614,0,0.001,true
+minimo_tutti,i_prudente 2017,AGR / AGR,0.9312203871770975,0,0.001,true
+minimo_non_importabili,i_prudente 2017,AGR / AGR,0.9312203871770975,0,0.001,true
+minimo_tutti,i_ampia 2017,PLR / PLR,1.0541240879855271,0,0.001,true
+minimo_non_importabili,i_ampia 2017,CHE / CHE,1.1023033539433582,0,0.001,true
+minimo_tutti,i_prudente 2018,AGR / AGR,0.9318108441997235,0,0.001,true
+minimo_non_importabili,i_prudente 2018,RET / RET,0.9649128329061928,0,0.001,true
+minimo_tutti,i_ampia 2018,PLR / PLR,1.0476652882097135,0,0.001,true
+minimo_non_importabili,i_ampia 2018,PLR / PLR,1.0476652882097135,0,0.001,true
+minimo_tutti,i_prudente 2019,AGR / AGR,0.9249658801232984,0,0.001,true
+minimo_non_importabili,i_prudente 2019,RET / RET,0.968421688801439,0,0.001,true
+minimo_tutti,i_ampia 2019,PLR / PLR,1.003016753309387,0,0.001,true
+minimo_non_importabili,i_ampia 2019,CHE / CHE,1.10261908430318,0,0.001,true
+valore_di_controllo,i_prudente 2015,AVM / AVM,0.9681123219694643,0.00011232196946431294,0.001,true
+valore_di_controllo,i_ampia 2015,PLR / PLR,1.106356423977471,0.00035642397747093213,0.001,true
+valore_di_controllo,i_prudente 2019,AGR / AGR,0.9249658801232984,3.411987670165484e-5,0.001,true
+valore_di_controllo,i_ampia 2019,PLR / PLR,1.003016753309387,1.6753309387107507e-5,0.001,true
+impronte_input_PP2,registro delle letture di S32-PP2,,,,,true
