@@ -1,0 +1,10 @@
+check,passed,detail
+inventario: modelli della F6 costruiti senza risoluzione,true,"192 modelli; con valori fuori limite: 0 modelli, 0 voci"
+"C0 uguale al modello di PP2 (righe, termini noti, limiti, obiettivo), ogni origine e livello",true,"20 modelli, scarto relativo massimo 2.1133272624860187e-16"
+"terminale: (I - D B^d) x_hat = D (1 - s)(f + sostituzione + c), G = 0 per GOV e HSG, righe dell'istanza",true,"30 casi, residuo relativo massimo 9.585464915604995e-15"
+pilota: tavole a 33 gruppi riaggregate uguali a quelle di PP2,true,scarto massimo 7.275957614183426e-12 milioni
+"valutatore: produzione osservata dalle righe Make con la regola della F2, uguale a x della F2 di PP2 nel 2015-2018",true,scarto relativo massimo 2.112448237125089e-16; il 2019 dalla stessa regola (la tavola import 2019 non serve)
+"valutatore: confronti con se stessi (catena centrale di PP2, capacita di riferimento) a differenza zero",true,"540 voci della catena, 168 capacita"
+valutatore: produzione dei 32 gruppi e investimento ai prezzi 2017 per le cinque origini,true,"produzione 160 righe (osservato mancante: 0), investimento 55 righe"
+guardiano: una catena sui dati reali e rifiutata prima di risolvere,true,
+giocattolo: risultati contro le soluzioni a mano e verifiche,true,17 su 17; esecuzioni del giocattolo: 9 su 40

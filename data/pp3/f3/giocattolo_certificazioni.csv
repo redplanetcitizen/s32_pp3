@@ -1,0 +1,10 @@
+run_id,level,round,outcome,status,certified,objective,primal_residual_scaled,dual_residual_scaled,relative_gap,complementarity_scaled,primal_residual_original,primal_row_max,dual_column_max,max_abs_ax_minus_solver_activity,seconds,rows,columns,nonzeros,min_abs,max_abs,out_of_limits
+TJ1_J0_lex_due_round.L1,L1,1,ottimo,OPTIMAL,true,0.8,1.2335811384723962e-16,0,0,0,8.881784197001252e-16,V5o|B,,8.881784197001252e-16,0.3475424,17,13,30,0.1,10,0
+TJ1_J0_lex_due_round.L2,L2,1,ottimo,OPTIMAL,true,1.8,1.2335811384723962e-16,0,0,0,8.881784197001252e-16,V5o|B,,8.881784197001252e-16,0.0015149,18,13,31,0.1,10,0
+TJ1_J0_lex_due_round.L3r1,L3,1,ottimo,OPTIMAL,true,9.999999994736442e-8,4.440892098500626e-16,0,1.1102230246251565e-16,0,8.881784197001252e-16,L3_capacita_anno|A,,8.881784197001252e-16,0.0016672,22,14,41,0.1,20,0
+TJ1_J0_lex_due_round.L3r2,L3,2,ottimo,OPTIMAL,true,0.4000000573714286,1.3322676295501878e-15,6.938893903907228e-18,2.220446049250313e-16,4.758098676964957e-17,1.3322676295501878e-15,L3_capacita_lasciata|B,Jo1[1],1.3322676295501878e-15,0.0021986,22,14,40,0.1,20,0
+TJ2_J0_esogeno_due_anni.L1,L1,1,ottimo,OPTIMAL,true,0.8333333333333333,0,0,0,0,0,,,0,0.0032945,45,33,80,0.08333333333333333,1,0
+TJ2_J0_esogeno_due_anni.L2,L2,1,ottimo,OPTIMAL,true,5.833333333333333,0,0,0,0,0,,,0,0.0020444,46,33,81,0.08333333333333333,1,0
+TJ2_J0_esogeno_due_anni.pert.L1,L1,1,ottimo,OPTIMAL,true,0.8339999999999999,0,0,0,0,0,,,0,0.0017545,45,33,80,0.08333333333333333,1,0
+T8_inammissibile.L1,L1,1,inammissibile,INFEASIBLE,false,,0.5234023646916103,1.9981753548042128e-16,5.129679922913442e15,6.548503904636409e14,0.5234023646916103,limite:F1[1],"c1[1,1]",0.523402364781945,0.0025293,11,9,22,0.05,1,0
+TJ1_J0_lex_due_round_rifiuto.L1,L1,1,rifiutato,,false,,,,,,,,,,,17,13,30,1.0e-10,10,1

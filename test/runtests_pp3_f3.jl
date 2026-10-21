@@ -12,7 +12,7 @@
     @test P3c["real_data"]["solve_authorized"] === false
     # Inventory: every model of the F6 built, counts by block, limits recorded
     inv = rd("inventario_modelli_F6.csv"); nb(b) = count(r -> r["block"] == b, inv)
-    @test nb("catena") == length(P3c["configurations"]) * length(P3c["origins"]["years"]) * 4
+    @test nb("catena") == length(P3c["configuration"]) * length(P3c["origins"]["years"]) * 4
     @test nb("ponte") == 2 * length(P3c["origins"]["years"]) && nb("pilota") == (4 + 1 + 4) * length(P3c["pilot"]["origins"]) && nb("unita") >= 1
     @test length(rd("voci_fuori_limite.csv")) == sum(parse(Int, r["out_of_limits"]) for r in inv)
     @test all(r -> r["inputs"] in ("valori_sostitutivi", "input_del_piano"), inv)
