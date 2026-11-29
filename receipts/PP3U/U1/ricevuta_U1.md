@@ -1,6 +1,6 @@
 # Ricevuta della fase U1 — codice e prove senza solve (linea S32-PP3-U)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Costruita dal commit `19d66a972e7f` sul ramo `s32-pp3-u`, a partire da `s32-pp3-F6` (`ef89bf8`). Contratto `contract/S32_PP3_U_Contratto.md` (SHA-256 `8bf5679a`), approvato come U0 il 29/11/2026 (`receipts/PP3U/U0/approvazione_U0.toml`). U2 e U3 richiedono ciascuna un'approvazione scritta (par. 6).
+**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Costruita dal commit `ee58c50841ac` sul ramo `s32-pp3-u`, a partire da `s32-pp3-F6` (`ef89bf8`). Contratto `contract/S32_PP3_U_Contratto.md` (SHA-256 `8bf5679a`), approvato come U0 il 29/11/2026 (`receipts/PP3U/U0/approvazione_U0.toml`). U2 e U3 richiedono ciascuna un'approvazione scritta (par. 6).
 
 ## 1. Cosa contiene la U1
 
