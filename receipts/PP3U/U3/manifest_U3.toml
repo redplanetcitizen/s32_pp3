@@ -1,0 +1,1194 @@
+contract = "S32-PP3-U"
+phase = "U3"
+status = "delivered_pending_approval"
+run_commit = "70d71a3c4b05ea92dd8a13a1f67087bd886abde0"
+git_head_at_build = "30673b79dae0df638a163f08e2cbfb7762243697"
+real_data_solves = 370
+budget = 440
+certified_levels = 367
+bridge = "superata"
+preregistration_sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
+authorization_sha256 = "52fb8fbc9d2c2f60f62b8c9167f05fb3c8a9b96959bad3b5ae8002a7ecee2892"
+
+[[outputs]]
+path = "data/pp3u/u3/aggregati.csv"
+sha256 = "7e6fb2a1c06fccd2ce14108b0c07671893dcee83f99f0f42304248f3fb9fae61"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L1.json"
+sha256 = "6453ae986b253756930dfd14ee101d7bb7fbe780c572fe2d2c172e96d7d334b4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L2.json"
+sha256 = "ce1577ebc386e17e526737ecebc2f73c36c2e224ab3e57cbc1e0b2c12317725f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L3r1.json"
+sha256 = "7a93051b25eece5e60d38a836f038765871cde8887dd21d137f76992ebddb732"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L3r2.json"
+sha256 = "77b02e62d730f293d9fd741c235881338a8db36c4d53ebf5e088c1b29e74b085"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L3r3.json"
+sha256 = "51ab782a6bfbd445f1a41eea51852318319595b4828b817afdabd04be062229a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L3r4.json"
+sha256 = "3453f51ef0536662ad4ad4e15630aaa95a731d07f6e537e4a2e589a6e11170b1"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L3r5.json"
+sha256 = "cf3fe955a99123eebe3dc82de96be1c1bb7f57e4d4301d799ddb9722316811fa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2014.L4.json"
+sha256 = "05edad8ce5fb98546cfc562e68b81ad30092eadb6c36447f2bf2045e8a8c877d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L1.json"
+sha256 = "2c531ee8f1f49c1918a62ff68591b9f59806e329229ac55b4be58411d7a2c45c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L2.json"
+sha256 = "ac6d26164de314703949885fb42386d6645e4d17079c997808ab70afd91450cb"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L3r1.json"
+sha256 = "14b211654c1f1ccebf3867d76a9d7f53c16cef6ca9684910475339cced97d7ca"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L3r2.json"
+sha256 = "2c492d6152d566c964717f60d7bd5aaa5d3ab17456b3904b174c7ad08773dc82"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L3r3.json"
+sha256 = "328f771bd8e54389fcc8cc52c6c26b786686a4003a5609177f3132ef59483f40"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L3r4.json"
+sha256 = "5aa3722a54fa16a301e624e0d60a63ccb5d7f33350b7be819eb587e89fc719b8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L3r5.json"
+sha256 = "3470c67624d42c2b817993b2c274e7098d5d7ad9c2c6bd8e699500cf2c62aae2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2015.L4.json"
+sha256 = "a5221045c8f61355436187c638f255fa196eb840a6cabd43fb54973177a02506"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L1.json"
+sha256 = "ea1b8a901664831656aec8db42d0cad4f1e38400a00eaf85a92e8a051d1bae29"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L2.json"
+sha256 = "daec883805bf7271ff9e5c10e61e71a205dd5f9d43182f8ed1f41eba14e8eccf"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L3r1.json"
+sha256 = "d82a292983bdd2bb2da27766a4bead9ecb1c8412d9648fa4115868addb177264"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L3r2.json"
+sha256 = "6964caeced4670cb0dc32460d776d94086e8de1378b6a1d6490975ccb9086f7b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L3r3.json"
+sha256 = "f11b086d53eaf0302af54d31e1c295328d4d768b1a10eaea070265f096a078c4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L3r4.json"
+sha256 = "e6c9940b665d04e765ca992394e8fa92b694dbeac3c6e1ed1e8188a0f4c1ed47"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L3r5.json"
+sha256 = "27e51525d26c65fa7f0d8aea50918dd66c11cc91dbaf0dd206c873be3f2f6b99"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2016.L4.json"
+sha256 = "f456986e99dd14c358e1fb224a2a286a15b558fd0314f0a3e32eb59e63cfb2e4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L1.json"
+sha256 = "3bc7787299d389dd1d72c4c14f0a7a6ea2c7a312ad0be1ae73d0bc01d7ec468d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L2.json"
+sha256 = "d69522795f29d5f788f8635667caf0605c5742e5491f30dce3528d013da50e2e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L3r1.json"
+sha256 = "beecd0604488b75304771f65f4a15733e67d07b95aab94b00d341e3c1565b820"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L3r2.json"
+sha256 = "f02ac5f1d744675cbbd8b5633f02cb4e8098826e7b320e51f24dab3e879978a7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L3r3.json"
+sha256 = "816f4cb0a86ad8f07c8a989dd27c9511b5e2fbc8506b4be79637072cb9dd4366"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L3r4.json"
+sha256 = "62759a96c3b182debc0b19c24aa496b8fb3dd476fd0c84e857d1044beb145dea"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L3r5.json"
+sha256 = "ef5baec096bb3d1dd394b404c258989c5d1acb5971c806f73e6eb48a108de62d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2017.L4.json"
+sha256 = "70f272e5f6e467de752d32a57b3d9317e2289ab3c3be8b8055e002c17e713e8e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L1.json"
+sha256 = "d67c70f87ec0a6d5cf520b9af74fbac35b112634aade64f13c2d6641e26f0015"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L2.json"
+sha256 = "42d59a91ab99a2931b59d62275681e44e89450ec9e465b4bf8515fb0ac6d14d3"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L3r1.json"
+sha256 = "dce02d19fd52c40c04744825cbeca422d0148722547ae8e5b383a7a544dbc55a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L3r2.json"
+sha256 = "b05d13a67a40966ff9043c890e2e6f061e98cac9720bf0a96ab884e7f5733d03"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L3r3.json"
+sha256 = "b416fef3854eea6cd4f527653d080762ae4979846950ed9a67a5ba5019bd98d7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L3r4.json"
+sha256 = "39b27d991009f091d85bc0e6b0696b4c176cdd9b1c41580365522f3d2993aa99"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L3r5.json"
+sha256 = "022871476859c7edfdb37911514f674d688a33f1d3045f4b9bc12f8c6572b75a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.0.2018.L4.json"
+sha256 = "9ce49b39f02391e45b14256a79a3ce75f572296efd88efbc1e985aa7400ab1c5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L1.json"
+sha256 = "af5e3c798836e3986f68e5086035a017d7fbf0df8721cb59cd230304353838e8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L2.json"
+sha256 = "287638ace0d2fe070a442dfda0fbe4ae80fd2ab5ded0a5d2b5165d28b3106fcd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L3r1.json"
+sha256 = "b3ec980de49c5c9d749da739934177d11e6560ca3ac814c03e768c3013c6ca56"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L3r2.json"
+sha256 = "f7fddad5aa4bb3f12af1e532a4f8a37c2786f1e372381a1ef67cbc821fa52269"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L3r3.json"
+sha256 = "effeca9953fc390750f67bfcb4072d1543947def6467a8f4a51d29f2f5c567f9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L3r4.json"
+sha256 = "448f71970c28c72a963bef00ab9d5ec608bcd3a06f709cfd43306d79f0580b12"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L3r5.json"
+sha256 = "83c9782f5c2c0a011a7ae1ff220566336769be47f39e62495f72c82460e3d963"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2014.L4.json"
+sha256 = "3663827eadd4274956a0b5e3293ab25b7cafcfb3b77b0a666d25632620b7c2a6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L1.json"
+sha256 = "cca2d918827331341be48784fe538b8549e33a70990697242982030e1cd4a675"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L2.json"
+sha256 = "5a9b8749ad8a7ebb9e241486bbc8fa33fbb39dae07f8b3ee272eeb76fa13a5f6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L3r1.json"
+sha256 = "35e5270769d7bf24ebe3d6b3657da8fd41dc605148f376c506a18f550d0cbc2b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L3r2.json"
+sha256 = "92591965b77b0608a836af9c37bb948d5a425c112de32e6d354cf7e1eb687e56"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L3r3.json"
+sha256 = "bbb988a7cc9ca674c42cc4e157ca4ee41c44fd911e72a928151bd9eae09bdc6d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L3r4.json"
+sha256 = "ba595054aef981b12d27c480c072ae8ffbacd069c6437ecf1239c61ec8f059fc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L3r5.json"
+sha256 = "b1737e54af6dece43618814e80deaa734667fb09c2b3589055962823ce4c7b67"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2015.L4.json"
+sha256 = "a55a54676f296ce6683634910ff0f61658c29f42a267884526b4e51ae2b0d7da"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L1.json"
+sha256 = "af844cdbe9333ed940687a9fa88debc52ac2164c0864a3615bc8f0d865860176"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L2.json"
+sha256 = "7321ed7a0082f9a094c96f7e35d392bccc4843e5d4cbe647423953c566f368e5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L3r1.json"
+sha256 = "e533e1e6d5f20e3ba024d37d9ff7f3765c5db9188a02ac68b0dbc20dbe94021a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L3r2.json"
+sha256 = "2a078308dbde01f7656276d2564afbdfaed81c457551d1e387278c45bd5a918f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L3r3.json"
+sha256 = "dd7b19b7ed7bdf4d307365c8480a87b04fd1b12278d207d2597bc8be78502818"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L3r4.json"
+sha256 = "d1a5dcd09176efdda240201969c1ed78e9ec005624ee8029da74a7cabde2d3a5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L3r5.json"
+sha256 = "4b08d788f5ef670d327f9d61c3e2f00d72cefbe462014431255e344bec62b6a5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2016.L4.json"
+sha256 = "7762587ed92ebabdc89f78b553993c0f3b6d24d303fa8c6987985e2b92544f7e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L1.json"
+sha256 = "aacd6e3067e4dbeb2770038d14c0a9df4e0bcaad66e7a53a8b855c568fd569ed"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L2.json"
+sha256 = "58388ff23ed040ec34c4ea06105d0060550829a70f8458922e6b9bc34445af34"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L3r1.json"
+sha256 = "46007e5acb27f42e0ad1bf3225561bcaf66e88ff1b51caa2a12cf2f4460221a8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L3r2.json"
+sha256 = "9da8c07624c6ac7c724a6951ab1f016db360af27e9d311b5182106bfe3aab26e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L3r3.json"
+sha256 = "3d5da038de75a658c2a90b59d3cf5780e6596b22000242f566dbd5cbb4876572"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L3r4.json"
+sha256 = "e6adee1f2e48b2c391611691f2f5a73163708932c40a4b1689b1db300587a93d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L3r5.json"
+sha256 = "f20c96e65d04f5d8b95c2f9923a58ab22cc040c15586ae2d4fff666ee46d2f2a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2017.L4.json"
+sha256 = "af6953fb31eb04c7ea68ea4fc45c8128748cb3fcc23f0d174672d66970fa7798"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L1.json"
+sha256 = "055132cefc9d9766f214c3e3f2c214c2f749dcecac5f58eacb78e1118236c9e6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L2.json"
+sha256 = "c663f5a820db1959b3dd0b3922ff71f9879ae06c451f7764bf9952b63d558419"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L3r1.json"
+sha256 = "77ae23cfeb25b4e4d9bcd59d245c6a3d3720dadfc59cf71209c41a2cb32bb0da"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L3r2.json"
+sha256 = "eb0b737bc20a6567309d00c0276e4ce3dea7b0bf3c76e8425077f3bd25277a9a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L3r3.json"
+sha256 = "f2cddddc55ae0c01fbe02c4ac3090c4ff24b22cffb6613ba1f0a176c3ab37090"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L3r4.json"
+sha256 = "1aaa505a03a8141f9bce3e1412af2ac202e7baafc68cf9029c923193f7fbe9ad"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L3r5.json"
+sha256 = "c27d0409ccba5945d8cc9dc84d6ad23750c5a174d0a71d3e7b8cd38b4f537834"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.1.2018.L4.json"
+sha256 = "b2c8736607513f737494214ec24ccfee905c8a4736d14f89cf44a7262a3623f8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L1.json"
+sha256 = "6fd378f4621b1b7003184e3e6d3feda8ef73b416608579f6866776aa7e62a302"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L2.json"
+sha256 = "543196d9eaee85fb686194c7797d05d6a20ae8d220b2ecaf9ed4e4f0aaa8c667"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L3r1.json"
+sha256 = "79d863d828a479642bb6457050ccbf134c48e4cb01b39b730140457522d6f642"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L3r2.json"
+sha256 = "df70a8a7a90b690dcf910c8f66d9a922a73d55aaab160dffa6c1a538179897fe"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L3r3.json"
+sha256 = "1f992519810bc9660766316a9b76249a9eddd47d8817bcfca2e17e1249479d8d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L3r4.json"
+sha256 = "943a839bfae830aa47e6d11b7daa8940f714c9d7801093aebe190f65c15185d9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L3r5.json"
+sha256 = "6aac87ebf6f8dfadbf151b2cf3d0dafca44030d03ae2eb2fb855e320049399dd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2014.L4.json"
+sha256 = "0699968608be23453eb4c9b7121ba0e6b45690185d05e1a9a1f2a4bfcf909953"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L1.json"
+sha256 = "b7680ba3ac8c7be46189415e349788e96871eaf0c04bdd2a4845aae17174f71e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L2.json"
+sha256 = "6877466352e65bb1ca09c074b28bc7df2b8fe33ebc551a1d0d88df8f5d4c31e5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L3r1.json"
+sha256 = "d20dcde9137ea497cb192ff931884d25c43a3fbd61d9a39e92a45273c94f393f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L3r2.json"
+sha256 = "a5af549b08d9d2563245cbc92fcf879268d6819c7c51232eb5c62a835e38bb19"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L3r3.json"
+sha256 = "eb94f3c3ecef75c1304002ca1132fbca83573b7b069847aeac0e4f8b620d7404"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L3r4.json"
+sha256 = "3e1d8714373b1055a56cf712415009fa674b3a5669c9d052b0cdd1f02d27df93"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.2.2015.L3r5.json"
+sha256 = "6fd4d18701d7cc41a32a8638eed6a24d9119228e73976d7e8eca7a3525e0bf10"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L1.json"
+sha256 = "bce911c2b29b3bccaba1cd542b3b0217d0c73eda019b63d1b410ea5e704639c2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L2.json"
+sha256 = "59d5d99c481e64c623589009922327db72c74f018ac4c028429107276030d7af"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L3r1.json"
+sha256 = "672aeab3f18c3980dbd19b59fb56547b2096ce0ee828b260f2cd30217268235c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L3r2.json"
+sha256 = "61aa106645213fba6f49c556a6fa7a547f35b7ceafd2eff35e01b1c6f1b393b7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L3r3.json"
+sha256 = "e4675d44c58414ccbf288f64c05ac3641c5f1ddc7fb426249eb7b190948f1eba"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L3r4.json"
+sha256 = "7c027a2d0a621ac892b92112748ba30290fad742ff0eeb024026048c90b4a362"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L3r5.json"
+sha256 = "72bddbb21f8d43e0f906e01fc648b38c802910a4bcc550643e6347b0d43668d7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2014.L4.json"
+sha256 = "ed99b80497dbf2272ec7e09932d9ebad9ec751214bfb90a56ca3b581f17b3793"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L1.json"
+sha256 = "2c625399531525f4ddc8eaef2ae95bf3056af2874b81406c28c47d8b0d0d638e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L2.json"
+sha256 = "04705baa6e1928f73f88cbcadee44f206d6c936b98b68482b52541137b6bb6bc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L3r1.json"
+sha256 = "fb69f911e4431f11bef085ca730101fc7f3d0e89ae5169b21c69e77eeb791148"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L3r2.json"
+sha256 = "5681489bd70212a149fa87a322d057441383894a25cce74944b3e475071af5c4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L3r3.json"
+sha256 = "3d148a3208d5106fa658b2909e1059c47dcc10c2de0830a82a923ea4564af47a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L3r4.json"
+sha256 = "ca9c51e8a9365bd8690bb854a5f2434aee8e58d49b22fbb00ba80b7834f4e3df"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L3r5.json"
+sha256 = "c9549d160a5b1e591805628c325e3339567915a659019b8e189ef7585dd23168"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2015.L4.json"
+sha256 = "3b2468b75f12241fbe1369772c66a1a58993682b161cdaf6b22ab42e650849f9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L1.json"
+sha256 = "113a900d2b2530369216bf37c6e74e4b0beac07052c3bda1776ba405c763da74"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L2.json"
+sha256 = "568907b51fc82758ebe49f96dfcab53fd0e1f7dc2202a318701f61114b37d4ee"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L3r1.json"
+sha256 = "fadef106e299372977f8ec087dce065181f8af641663cec9942112d5efb3c3dd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L3r2.json"
+sha256 = "23df5f5efae40962bf52056df38bbb7a5662f8457368b9eed2e866f77635b145"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L3r3.json"
+sha256 = "50a32d36cbde86880ee103388a67b8a5f7b7599c0413447eb785aad894d33677"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L3r4.json"
+sha256 = "aa5a891c53cfa6573d3a840829737fb82d56ebdfb8e4fc321c05d56896235361"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L3r5.json"
+sha256 = "df31ec360bdbdc8b03eaf09f98fa13ce37b31352c6b02ea30d648cc5bf3d6355"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2016.L4.json"
+sha256 = "d53d88d531c4ab40d48d6c803fc433b94e20042f0c79363e5b57be23238e8be9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L1.json"
+sha256 = "7110e891c566f56934ae3dcee6e80edc156083a03c63b12cfc2fd2e8281971e9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L2.json"
+sha256 = "733cda851a8eb1f6426147859fe7860152cd4903072db1e192e653903bcc14c5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L3r1.json"
+sha256 = "d01b775b990fa6547fe4645d257e1be388a96a5e806837ff9d29a37b65e0577e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L3r2.json"
+sha256 = "a617fe64d29257b9077393e253097d008758a04d550b4ef6dbf5ab5552805710"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L3r3.json"
+sha256 = "93fd0f322ee36f68cd8e5cd026a4831c10011f2303f39970a569d5842c2fbd1a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L3r4.json"
+sha256 = "1b9ca118755cb1b94364903bf0e6103ebdd1c4cfcca897b482bd8fe95e08ed35"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L3r5.json"
+sha256 = "df5fbd98ade77939366616195499c585332003cf446cdffd84571291710ed437"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2017.L4.json"
+sha256 = "62497ea595b09cb3f4f1659f0d3aa749fe7ac0506c674987bac2be1dc3abfc98"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L1.json"
+sha256 = "82711a3f3d48828f0fc57c996fceb3e32ed026d4679e95018b7864bfe095112e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L2.json"
+sha256 = "bef582b01450756bc38700fbc38bf10e27fa01b091d352783c561ea0b56c798d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L3r1.json"
+sha256 = "a3094e4142e009310f7ea73cd9710037f2a219d3da80ee572bcf5d59ccba098f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L3r2.json"
+sha256 = "313fd18a30954e754cb085bd289ccefec77c9c796ed436383a5c3ed8bde75159"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L3r3.json"
+sha256 = "b6ec8633e505c6a62c3faabb4fac4eca1b55fb6309ff8d186780a6a9510001ce"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L3r4.json"
+sha256 = "188aaf637a9037cfcb7f8b8cd3ab21406cf04c00c0b26c0484696347a5e8efa7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L3r5.json"
+sha256 = "0721073a92a510eb8b026ad8dbc8d2dadcc5222e4f3f076dfc587d0cf9c7fe4b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.3.2018.L4.json"
+sha256 = "fbcdb34414586d945d0601b074f2491f23ea097c4cd6081f758cae3bce0b8b7d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.4.2014.L1.json"
+sha256 = "1e51f7d433118a4b865960d2578bfa8fe7c30bb7fada9272626f0e2dc0000d11"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.4.2014.L2.json"
+sha256 = "acc7a90faf866763753758b9467f3c7dea0c4289f3c7ee9f93c32e98df4697c6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.4.2014.L3r1.json"
+sha256 = "a0632c3c105be932ad2a154234d40a06c3a5936b173d11ddd0a18eeacbc821fe"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L1.json"
+sha256 = "2b250786eb93d700f9b6e7fc6b4a5a4994c38a0aad8a81b04550fa98f5598eff"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L2.json"
+sha256 = "725d46103a2319de868074c01003d211d825af33caf092cc3a2776cead62b5eb"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L3r1.json"
+sha256 = "aa3ebdf02000dae57dfb50324576113aa68f0347434810d3db7b57f203843fe7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L3r2.json"
+sha256 = "bd3bc57d7c28a31ce9e832926d18638cbe6a9072c464d4a8f98cd6c3b2876378"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L3r3.json"
+sha256 = "5665bba2f302aa9dad8cf009627e2da3ed645dbc57c0ecebb64d9b3bb9993bc9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L3r4.json"
+sha256 = "7313d44ae311880aa7e8952301f16a2d53d27bc0f3be033c5be7181af7c679a8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L3r5.json"
+sha256 = "8816a1aff9f3c526de5fbde36e484f0e0cec515552cb58f7f0e711095f361022"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2014.L4.json"
+sha256 = "dc11779690995dd3fe7bc78f81d2b5d1827c460520fd173b836c147ac2e1b257"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L1.json"
+sha256 = "4bd55cafc2dc10958cd14ae66dadfa3af3517bced81d814d6d93de5dde2aecd0"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L2.json"
+sha256 = "eae17dff1ba1c84da3e1a74d14510c3494a0924d9f22b759deee8819b1844dc5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L3r1.json"
+sha256 = "b384887252f3f6dc2dd5d63d61603ee809aafab73d38fc492d82033a174dcd53"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L3r2.json"
+sha256 = "b2c69360d7ed129cdc8f965f3e148c13059bc98ebabfdff8468841b51102dbbd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L3r3.json"
+sha256 = "21d688187af52e42e3b0abdc59fa0ccbc3ebf7e91488504240342f006847835b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L3r4.json"
+sha256 = "ab14a133905c4406c3d8076503b52957e962b683742d21b9efe47713c9d4df75"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L3r5.json"
+sha256 = "fbfed9ea160b405e7d98eb619d15082f06a571f843b881ad803190ee3545f185"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2015.L4.json"
+sha256 = "fa748ae857697499659e0b1a78db36e9fd98403f0f6c18b24b3bdf8d89ca6f6d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L1.json"
+sha256 = "17f450adbc217854b8c8c222de5aa89124d9beb11491c736a5e21d27b016f103"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L2.json"
+sha256 = "d88a90d6284c82f8a702fea210089a0181c21c682ecdf8c5d59da7491a2a34b9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L3r1.json"
+sha256 = "84d863b7d60495e0ace14412699cf120afffac7afb24a111cd0a29ceb9b6e054"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L3r2.json"
+sha256 = "1b537d456b1ef142ea7762ac88164bd64bc128ad0770ab17a1c879c82776c1c3"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L3r3.json"
+sha256 = "a42c0ff47aa98cb218dc2e692ed799168c7c7d3e573e37e4f11dd57ca27f6a5f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L3r4.json"
+sha256 = "d5e2fa2df928ebc47a3b4113a3804893593aacb07e298a53940aad2a54851b92"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L3r5.json"
+sha256 = "a969e8c551b8bb257f61c6cd548fb5f230597dca7e91f156302b9ed02e55dfc5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2016.L4.json"
+sha256 = "55c5b30f402f5cac4b9f46b0fcd374311a6d0e06b828e096190b68712fefb3e6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L1.json"
+sha256 = "91e39d271113a1eba6205412d17e1b6e644119781ada1f2e073e6e5ba672fcc7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L2.json"
+sha256 = "b7d62b81315f244425f8122c2511f21a979d3a2a27bf4a785b094977ce6f30fd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L3r1.json"
+sha256 = "02591d6832ab0fae0d7afb9149a149389af93e3b25cb1f6d8f82cdfae53c112a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L3r2.json"
+sha256 = "db1adecb7259acc639c73ee11c4aeba398ffe8dd30efe5414a36bfd5e3545586"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L3r3.json"
+sha256 = "469e94756a2d0bba190ce9a928b12e5ad777a26b61ab27e83509c7964854b4ed"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L3r4.json"
+sha256 = "b207a8076bda08c67b9d15109333889ee8bb7180074517a328fc8d12651a8034"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L3r5.json"
+sha256 = "031a6174278275e2fe3882942e32ee7fefa0cf08d67c28370eeda3b9e33dcfac"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2017.L4.json"
+sha256 = "dbaf40707cb8832b805d70f7b5b558f6d920cadf323050cfc99fc154c1053677"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L1.json"
+sha256 = "1673bed835630245420dfaaa2cf135944c2818d9f33ac864a827b2243226d2d9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L2.json"
+sha256 = "a057c04d879a374fce7a38eda40ca93cd1ae53ba9d6694c85aee61cb42b970a1"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L3r1.json"
+sha256 = "5bf905b8cce7a4068e379e111e33be14ebd6c5048848d3591d23e48ccefa3d94"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L3r2.json"
+sha256 = "78ebf358636ec20c806c9b674727b68927eb964c0b156eaca246915906be15d0"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L3r3.json"
+sha256 = "527a0bdb06565c497371c4a4e5bcb146622fdec9d9d64a8365415ecc6c70fd1f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L3r4.json"
+sha256 = "8150141605b8dc9bd5acf517bbb880007c790a255c872a7286903e6c55a1ac6f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L3r5.json"
+sha256 = "a342a7f48e312b343ffc1d690ec6a4f3cc861a569fa02e02b81622c0d5e1fcf2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.5.2018.L4.json"
+sha256 = "e3160a1d9fa50fa61ca980253e0eb88c07ab4f6a868071b8e8c59105ab953d81"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L1.json"
+sha256 = "d61e0036d2ce9b0703eb8bd80e74dc388f933a34beff53ce8d556e346a59c606"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L2.json"
+sha256 = "03e7406e1e8ee070a4ae8df82d01ca32fad3c4a967dee4ebe3b602741ff343e6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L3r1.json"
+sha256 = "b1b43947d9c9751eaba34fb87117b85334bba66b297bd9bf484d9b77a151bb5a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L3r2.json"
+sha256 = "881dbec0669c8ce7ce75fc84f9d30bbcd5a8bc161ad96eda3d3c9181439fd705"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L3r3.json"
+sha256 = "3c4f37a4ea89acffc8fecc1212af0bc0488b75da6482d04743a5d959def3baf5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L3r4.json"
+sha256 = "56e6305916a2419091eec8d91cdda94c804685f755675ec48e3a569c06910f5d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L3r5.json"
+sha256 = "0cbe0d60c513e42cb3c221a054d7adcd9f2664073d3b62aecca4d9aa691839da"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2014.L4.json"
+sha256 = "65ed12656795aeb37d8f6fe34710721e81f8cac8361cae61894548656e76e494"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L1.json"
+sha256 = "220d1e2459cda86c98de7b22910051da55b873695b7a779437d08ade4ac3b465"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L2.json"
+sha256 = "511ac6898d5ea9a1c39f9bc7ec9f82bd07218df4b381d95609cf7cf98e87085d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L3r1.json"
+sha256 = "b18e621dee599489f2c1b38f7c7403d8272f53ca95cabf850ef2ec01f479f617"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L3r2.json"
+sha256 = "fd63b17a9f07ddae968cec82ac2dc6a11dfa113e19fcebb3ba0e27ccb6db56c0"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L3r3.json"
+sha256 = "13f004ebf3637caa19e731743c01c71e30cfafedf78a8e7132b7b16eaf7e5c0a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L3r4.json"
+sha256 = "88a9a133ac05ab53d291bd9b221aec8118cef157212567e52b23051b80137554"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L3r5.json"
+sha256 = "9239e00c48908940289e51efb596a74844e17f91e0fd210b2c35ff4ea017b8af"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2015.L4.json"
+sha256 = "36b2445bbcd3b3604a562540446ea54e0b3f514d0c2d69a73b0c59e4acf41cc7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L1.json"
+sha256 = "bd82f779409469ec5a9b04725d67617e475af1bf41b2f1fdab89c2290a362584"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L2.json"
+sha256 = "5d159c9e31b26c9385426d2953e19dffab657a2f6551b5fef818fa5238dccb03"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L3r1.json"
+sha256 = "aabe68f7f760375361b2f653823716ad05c64bcdf21616e3c5223fa9c9d73d56"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L3r2.json"
+sha256 = "c76559bdfd42a6519f98dfb08628c43343527a37ac91236b708f30f45b07e1a8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L3r3.json"
+sha256 = "7e9cebc2a5c993b87f86c655ea7fede1969d50922b5aca1ceb5fbc2d029be2ab"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L3r4.json"
+sha256 = "971b1318e84492732d00677860a6c02abe1556d4c3dca008b647a5b32aacb1e9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L3r5.json"
+sha256 = "b45fffffd008acc63d3a63fc6fcda516b2a845c2ca84804399353fb733d19e28"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2016.L4.json"
+sha256 = "eb1d8948a9d86c640ffe80aa45687e46b8a2f193735a9085f952053b4edcf981"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L1.json"
+sha256 = "0a65002a4b6b364944bf4cac6e95c863ffd4d61528afd7d3bb0e4c1262b3f4b9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L2.json"
+sha256 = "a5caee8df047af33f3717c5bca1f616e356086d8fb3b7af49639e0e9ed92c5d5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L3r1.json"
+sha256 = "1b0715783cf648c8d56e6b5dec87c3fcab84396e81572a53e0074a69cb269a0b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L3r2.json"
+sha256 = "e0a719e32d3f783c4651cdaa91e04023eeeb923962b81e172594dac6bd0c6706"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L3r3.json"
+sha256 = "9a7e6dc732bd84b19bdae36417d420e27a6cc83250c94eefbdea7429b65b9160"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L3r4.json"
+sha256 = "bdb3a0668e253e01c83bb9403ebaf23d21c4b5138a51c1d285d7c13566c8bb94"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L3r5.json"
+sha256 = "8cb783dff3cfdc88384fc37844e106f224a5ff9fe2432ca409e0e39c41c2dd04"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.6.2017.L4.json"
+sha256 = "bb550d72fd675b5a52630bbb92da1666c670b14f9f6c068107a7c05f3cd828ce"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L1.json"
+sha256 = "593dff0893c00ff81824ecf5d31b82135ed8711433bc9aea9d08a0e1bc566f0c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L2.json"
+sha256 = "f93819de67484a3871087510dffe25a336e677625a6571773cb3585b5e1fae91"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L3r1.json"
+sha256 = "962782856bad255fd39ad534405110eedf323fa7e11e637e9d906cfb04fddb47"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L3r2.json"
+sha256 = "c3e8cbb6b2304fb56b600284aca94adbef2e0ef8832d3474024cd00c4f222b9d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L3r3.json"
+sha256 = "a8ddfcbd8ae578945c5fcea137177a1344e33c6d58695a42c5f00f13aeda2897"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L3r4.json"
+sha256 = "07c9fd363f8dea21857b0a97753449ea47b2fd89fe88f5b2331802e00209d21f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L3r5.json"
+sha256 = "170d4466a242a311ac1c906474c5974ae6689ed764845fa7cca7a5ca311950a1"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2014.L4.json"
+sha256 = "2185bcaf1dada44c4cd4fc0781487263e0c95ad0f6dbb8dcbf111b16d2ca1991"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L1.json"
+sha256 = "cf25e4e964ce6603147dc709924bd35e6c8a60bcff6e8cbd9aaa548691ffb434"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L2.json"
+sha256 = "ad4eac623ab2d4771896b90948cdc19c11f74644e4e7e6322771c2dda89daa6b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L3r1.json"
+sha256 = "04a5f864dc1cd1dd27bef648b29f06c01655a5ae512d4a7af12c1a0dcae69f54"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L3r2.json"
+sha256 = "b234399f3c39d35728cd86911bc5701928a92565a7baf8585f683a4c27675048"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L3r3.json"
+sha256 = "c969481678611b190127c24fdf1ecaeb49a9c1982c1a1ad0702fa8547e5a8c20"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L3r4.json"
+sha256 = "12e4de11cf47e0b26968fe529a2af6b1d02a40cdc5328c34175da24fd112e643"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L3r5.json"
+sha256 = "9220fbf5d65fbc27012b5a8d7e28c293f2bc68663a5eb597d791f6f5b2bd0c9d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2015.L4.json"
+sha256 = "8c1e7409d5e63d8406ff0fd3438a96cf710a8efe1f8c0de0e882f6465c329ed9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L1.json"
+sha256 = "9b9086f15353e3dcfc5df94f91ec9b3f0dc47a2d8fedb6d4b2765ceb39b62c07"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L2.json"
+sha256 = "62257701b09124df94a600d89035e5e85655f555d72925092b25f183b67bd821"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L3r1.json"
+sha256 = "103560df82d39644afe1e270d03658966b9bac45c7aaa8056bf38d7b3fbbb09b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L3r2.json"
+sha256 = "76f249c2771eb12c3806837ea7e5ff2c679bc8e2f23ebefd82076d15ca2ae3b3"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L3r3.json"
+sha256 = "7c910174ffaeecbf3d7c952ada9bd0891096a60cd5f7d8ad1a899c9482579b1f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L3r4.json"
+sha256 = "f83a04f534fd81cd8046a4fb19e4a7e241135b18816ff3dac6a42670f40d5675"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L3r5.json"
+sha256 = "0b53c1049a2c6abc49be8775320ce0e65b86a589e3e5d9f3f2beb507cf124155"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2016.L4.json"
+sha256 = "d93b9687bec1d3910e39e74309922a0859e6f7fa0dddc209c67759860040f448"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L1.json"
+sha256 = "428f44c3670dc1f907ddf8a6b54757ab8e8febb5ebc183dfbe91af2cceaa6003"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L2.json"
+sha256 = "99b5ca867bc2ba5d661f9ef9747b2cb131a5174fafe806f0cabb0fafd543d420"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L3r1.json"
+sha256 = "cc5dcd23483cf344eeb65d2e03627091a9a12b43896617dada58d27e56a6bd05"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L3r2.json"
+sha256 = "fb46b4782ad83081261994261856d498b80c36cb91902245065ec84cfbc2c5a1"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L3r3.json"
+sha256 = "a98a600a0f59bbfa0cd3fd1368110cbc47039b174ffb1fc0f1b5a1c3cbe34357"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L3r4.json"
+sha256 = "e254839dd423b2659792c22f4d111cbdb673d558f27d0502619baeb1dccc5c9e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L3r5.json"
+sha256 = "35e946453fc718a9afe6d96e5bd65030d5eadb00e473560b3b32401091be003b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2017.L4.json"
+sha256 = "968f0d249f55ad42191157cfd8c0341973e3060778640730e8ee004d0b33d0df"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L1.json"
+sha256 = "24c4a7332c6f7565fb6a6ebd2c491ea164324326256a3b01ada3e1bcd6d20547"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L2.json"
+sha256 = "43c117a8b1a721913d4299415706abb3436de7f126cf33ad98209dbd7e62f3b5"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L3r1.json"
+sha256 = "d2d13264889964fa093bf990ae8d9dff72f6fdb821f34debc34cba01e1138d4e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L3r2.json"
+sha256 = "3bb24c4d8595d985a2c41e21376be3b18d2c84ecd2155e9462e01c30cb8ac255"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L3r3.json"
+sha256 = "caf93cfdbb19f4b6bbfa88a419538c45facc6ecfaba12e6c69fb26dbb24c95b6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L3r4.json"
+sha256 = "d2cb9ceff59ea7260e801e6c77af0542e3556f5cd5ce1e6ba1bff89e075f6140"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L3r5.json"
+sha256 = "5f52103e847cd65a868195012854251c1304b071c3eb2efa033d4538b587c890"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.7.2018.L4.json"
+sha256 = "b6ced66a003c3bda6e98b5a2deb8242fdd7cb7b75ec2d5aed4875cbc00d6210e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L1.json"
+sha256 = "a9d50807ee51512afe51fb5361e5826e87f1fb3837bfc3f1c78ea0053580a065"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L2.json"
+sha256 = "9d625398c03ce07b55cd15ef66158584cfc645b2928453a9c4530485e16789ac"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L3r1.json"
+sha256 = "9f4c733c5ad6009c9c0db4cc635df5d3668a2b5f1b69ccf393c9c4c9b8bd1eab"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L3r2.json"
+sha256 = "441ea378ced8dee1f81cd5906fd2552b9ea549d28a245c001b2e117204af2125"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L3r3.json"
+sha256 = "f466731e01e02de4cc4f646db47f26806e63aaa594a58ede5ea2703570ebefd4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L3r4.json"
+sha256 = "8d4508b3eba7dacd77a5106c4983f52eeb0810d723f04d13c6459b2498984f6c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L3r5.json"
+sha256 = "9b79a1b11236d33f83df16d06db140f3f08e724805e5dca4de139387b304dfbc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2014.L4.json"
+sha256 = "9b83246f83c0b18ee26e7fea4d4dbec2fd0be551b6719c566e8d7c826aa27f48"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L1.json"
+sha256 = "2375d9e60e8230c56628068d478ccface08d47e5061eae805eb32fb464f33bee"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L2.json"
+sha256 = "b8201ea6d555433f430f35b10306746e63b1c993eff987ba7988e97a08b03a5e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L3r1.json"
+sha256 = "74bb4cd3c55617df46a50a3a22868f735776d55750eb0fd89d158723900eda69"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L3r2.json"
+sha256 = "5c5fc25dc987843d0d72577716efc8c61802b8d58ae5c4d3a53187b0e0ee4825"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L3r3.json"
+sha256 = "13428908831cc4a63c02efa44f98f2fe3a90f317dbb7bd40707fd78404b0f4f6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L3r4.json"
+sha256 = "de8ddbd4afc5c664d566abcf098ae3ca2e1d6132c7a7660271bf1468d0e65969"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L3r5.json"
+sha256 = "e043c530234d20f42e8a09170b85bbeb3312909dd410f2e1513f6e76f8d83f01"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2015.L4.json"
+sha256 = "e5ff40ea8005ef1a97efaac070028df23e6c995f3687fd5049cbfcaa40ec0c32"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L1.json"
+sha256 = "fd28f6022ffe568321a98a84ffc7e437cfbd0de009d6efa209203cee4b49856e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L2.json"
+sha256 = "bd851d385d3cc29986e44c4142990c34379edcf6cc12edda86ce249220a3c143"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L3r1.json"
+sha256 = "50f9e127266ab7618bfc2308dc66ff984aa40495ce487fc0f1f1728642abe01d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L3r2.json"
+sha256 = "6e3fcb81a30d1bbb479ecaefe468bc1c56419ca7d06c0042fecb5fd5df8248c9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L3r3.json"
+sha256 = "72dcbaa0f0133d3c30b6ae539a78c91bd94256ecf2447b37879c45f596cf66e4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L3r4.json"
+sha256 = "3ad335d0a5205574a86ba77a2abbd29e322fd41a881e6da73fcf16e3706c8ed7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L3r5.json"
+sha256 = "2319b2c2203c364ef09282b8deedec8485a1043b938172a3213e4405a531c308"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2016.L4.json"
+sha256 = "ea93ad7284baddb460800b90a64566c05715ee8c0a70794333fc6b2ca3452b40"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L1.json"
+sha256 = "80215144e1ca81b9ad2dedbf6db4adf6e7968a55d4b82a65253d4658ea102aa9"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L2.json"
+sha256 = "dfd41b67bc69e4c5841115ecbdbdb0a5649ddcb602862544b365b3330faa38a8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L3r1.json"
+sha256 = "5ab0a3adba91ed3f7e894a40ba98e668b7994307ecc88ce0b5584b7db5bbc1bd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L3r2.json"
+sha256 = "11c1ea5569ff20f2cdca1652dee46969a010b145348e6f0d8da0075744b0f0d3"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L3r3.json"
+sha256 = "169845cd4baa25e03b9dc01f10e3e754501727b89e143edb921e87f534d530da"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L3r4.json"
+sha256 = "712205114897eb8faf49ad317df50b9e7da803dc980ca8830260a94bc3ba961d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L3r5.json"
+sha256 = "fe402d625184fcb7e047a3872e6c0552f7b003824932ae6a62d858aef9a8be16"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2017.L4.json"
+sha256 = "72d2fd87eaf4d36e9c639f5e1de9757a32df0c3ae2dc050dbb5aa639611343d4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L1.json"
+sha256 = "60ef78ca951375f6d39110c35f21a633b3fb779f405c15e51ffc49c2d80f18aa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L2.json"
+sha256 = "fc9a3ed20f02df46958079603abe6b72fc767e9a4cd4874b7c5582c9318d4a83"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L3r1.json"
+sha256 = "b2490702e0c437009c41b27a030e58b17cb223d8d960bdc6202a29da27cbff5b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L3r2.json"
+sha256 = "c949c6ade9b8365d4bccd20bb7c95ad7d0f56d4ae9bea70e3d611e358dde0bed"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L3r3.json"
+sha256 = "3c87bec808db1f5436b1e50c5b93c5d6ddaae95ce45c3747f4f339f710cad885"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L3r4.json"
+sha256 = "d0413ceec41e37185c066340dfb34a68bb338e2355c7a3d7901b6fd680dbfed6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L3r5.json"
+sha256 = "e06fee390be85b5156c42bb745423c97869ba880cf8143e9364d2f5acee17a03"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.8.2018.L4.json"
+sha256 = "d046111a051d937752ab3625f06a56f059e2c35a148b23c089e0fc6a0d6b0fe7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L1.json"
+sha256 = "df75839b8c521327cdbeaab9d71e9ae4e56502126e4e86453bad67878e86c648"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L2.json"
+sha256 = "85629c60e49e39f1b926631894feb6562e0002f447408c079fdd54028fb6c797"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L3r1.json"
+sha256 = "5ae7fe41a4f03b914798b680212f8958bd1aee524ce86f7c5d293cae5369f3ff"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L3r2.json"
+sha256 = "d14665266a35afbffae33b157d6223416907b711b10467131befe7a21a83e420"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L3r3.json"
+sha256 = "0a3afdce7249e32ed2a0ced288cd3165bdbaaa2e6607d68baa349b0b6179e65a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L3r4.json"
+sha256 = "e6701c78c8099b5b816b625380258d1bd69bb3c1dbe6ffa3edf92b869dece948"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L3r5.json"
+sha256 = "b048200699b37e87cbf70749ed7c9dd48366109996aebb3bb3ccf9783469e94a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2014.L4.json"
+sha256 = "643560c0fa70eeeae8802dfd6a967ab051b1bfd132564f1405365128f27667bf"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L1.json"
+sha256 = "acd3981a100288f93a5b6bdf22219bb6b925e97289a85a2db390d2f48bd85a7d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L2.json"
+sha256 = "70898a6741b9fe4d387a954d3f2b4405b1108d4d8f89eda48cfdc6e8fe6419f2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L3r1.json"
+sha256 = "493ee86dc14bc08a0e7789f38a863c86141560b5f7926e56c9e3a43a6479a137"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L3r2.json"
+sha256 = "9ba1fe3296019ec379581e013ff501c90479a9b8305bc779f05bac5a0e949aa8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L3r3.json"
+sha256 = "2300388a236d593bc528a79c673e701b7f33f4c9fc585e4af1878a65876dacd3"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L3r4.json"
+sha256 = "6264f545fc99ada519897b4d74a90eb27b8063a0e41c17d16b4b5a36719f31d8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L3r5.json"
+sha256 = "98c42f74a546f4cfdaf47e3297c3676dea3fef520a5e7191efb685e7666321bf"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2015.L4.json"
+sha256 = "23f212f150830ebe26d6398ed708bb9230548dc353df3135e7628af232e65e1a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L1.json"
+sha256 = "0cdd9ab16a860b121fa8cc982436762a94e447c789ee32b4c73f1c173326cbf6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L2.json"
+sha256 = "5567f025b8473ee43b80c6286faed53b8da9cf1f3eee502235570f8ea3ffd9af"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L3r1.json"
+sha256 = "71d56a3cb2079a48c8f6555ae41a90ae8f82624255a61d6e97a0d2b4cb3104dd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L3r2.json"
+sha256 = "fac6de358d0efdbc8dac833478b19028ef6652747f66f1141f1d6ed043918911"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L3r3.json"
+sha256 = "94e517d1c3e7d7d5091ae3923b1295501fcf9004a00bb1c69447bf7e709158aa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L3r4.json"
+sha256 = "156cd137c126f498a12900cf1f5383722df3565014554c410c197dd9d5d4fdea"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L3r5.json"
+sha256 = "495446ff193c5c57da0346e67b74302f6fb345a5b5cc4db5b86f74de1b1dfc45"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2016.L4.json"
+sha256 = "705d709fb4486a1c9a7e44faf2257519d1b2736d39955d3da274637071946424"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L1.json"
+sha256 = "78c4cc46fd6d54df2d2110e62021c129d629b4656206c55604e39159deb5c203"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L2.json"
+sha256 = "92d09a555e6f021d9d4d913d3f0fbb3e52f85c21c0b055e35afe5fccf738c31e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L3r1.json"
+sha256 = "4044584a7cd664981ababa711b9ba19f5af1e40bf400282f9379e395b116971a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L3r2.json"
+sha256 = "547b96dd3446c53d2c64fd5053d911936c11ba97293c63ef9f5fa87f790f5f1c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L3r3.json"
+sha256 = "a957991717a609b5d56a0e9ccbdb5842de6303935d7bffe44389da6ce825a3bf"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L3r4.json"
+sha256 = "53d5fbcd036b569d9db8470c65a8e45543f28e3e244ef307e547545d1e99e9fa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L3r5.json"
+sha256 = "f1a2b0becbd6e13ea1f93a79aefdbb3ec8e02160091b9fa8c58e151b15dc48cc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2017.L4.json"
+sha256 = "610cad16a0b0b9384fe205d1a061f6a9a35e94c75c96f1726a9f83592319ad05"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L1.json"
+sha256 = "d91b4d54ec597a79d4cd5c8022eb78acdf8cbd741a26ccb2e5a41a187caf9c40"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L2.json"
+sha256 = "3c52a22a4270f334c866c723cc98635f8a0cc7dbe1519f84d0c1cadc617b47e4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L3r1.json"
+sha256 = "48fb486029c9b2f3d06334609fedf46435ab9dea8071f6da7dbd85b3f254cc09"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L3r2.json"
+sha256 = "8abde043e999147e5a5d07a1dc22a002bc38243a325a8d78374dd617c1e766aa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L3r3.json"
+sha256 = "fff529bbb0d2791316afcf5c7ade90871e421bd3fcee9304ddf190a7302ac43d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L3r4.json"
+sha256 = "0ce06529be37654e4bd19fb181aa1868e3fc72cba27237575f8ba5435a30bdf4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L3r5.json"
+sha256 = "342c3a5fbe71613ec5cd1038e98fa71138da5ec591a8f5d89beed12edf8efa28"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s0.9.2018.L4.json"
+sha256 = "7c9dc1d89c370065aaccf2e5ed4f0d1c7d3178b4925c8f66d984ccc4dd94aac0"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L1.json"
+sha256 = "44269bfeb41f64ca9932a341fb2671357a3cdd1ba90c97c105573dc545b3ae0d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L2.json"
+sha256 = "5a638efb51d5ecc5791babc037741b2a5cb224ee72b91edbf10c18b950ffdbf2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L3r1.json"
+sha256 = "9a185a1c0a33de3681f806b8a25e9460fbfc1d2fd9be69078dd952ac20d99d4b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L3r2.json"
+sha256 = "20b6a62175fe3603fad15900761dee685aa4d9bf63118cad2da2543623b526da"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L3r3.json"
+sha256 = "3b6248c97a0a8b51839f14b9f8f55ea1dbb794be08d6c0e21434a563388b76f8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L3r4.json"
+sha256 = "78917182991be279f524a82d763b500283c1daf2aceeed45bf189bedf79f9de7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L3r5.json"
+sha256 = "d8d06e9ce55a00738ced21de896b64f39ccc75fe594e281e6c8b5017cc8756cd"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2014.L4.json"
+sha256 = "a78b00de1fe9c78b4af8fdf3a83569b09732a685941b45039b58d7ef13ba6238"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L1.json"
+sha256 = "87d33cdef4a2cba9868bb1769fa8bda0478af46f44165798f70c89363a09a703"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L2.json"
+sha256 = "9fe60f4c344ba95dc64d59dae2dc08484132763b4af4193af056f9244d1fea9d"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L3r1.json"
+sha256 = "5ade66cc45d1222b1657168b12ea744cbb7f02f80f765030622a404f3a017c6c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L3r2.json"
+sha256 = "c647517cffcb219b55fd8624315dfb77ebf358c680c0347fbb1999b9c5f4684f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L3r3.json"
+sha256 = "0ce80aad42b407df18ad7262d8531afb12894947ffd5f0d75c02a4317473431f"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L3r4.json"
+sha256 = "e8901ca8cd2daa013bae122fd585f475cff4d5c5b9296e4af6315f18ccf080fc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L3r5.json"
+sha256 = "0dfaedbfb711ff10cd67fef4c4f11a457718e4d38023c9301211ace9a18b9ce4"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2015.L4.json"
+sha256 = "152d7d2c3a1b76d44d04c26e46e7b26450c560a351da875bda194725c7fab577"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L1.json"
+sha256 = "50d4f6b4cf5878ef7f25fae8fe333111533192c55302128f64ddaad7065b4dde"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L2.json"
+sha256 = "2515e966a962c0fe1eacadc86af3aa6c790d4486dc8f4122adf5185fa917e71a"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L3r1.json"
+sha256 = "c5d5d31bb320f7e680db7617d5ab78124a2b44dcd0466cc4c8c21c4a1506c509"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L3r2.json"
+sha256 = "1685bd5b650023727a7258c4cd641cf24a9ff9ea9b9a5a31be8c99698cf8dcad"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L3r3.json"
+sha256 = "b6ba3714f2f9e12afab46e0c71a51d12d5908add82400bf85317e658c057d3c7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L3r4.json"
+sha256 = "1b64eba54f435975f05d1a6f682fc245c23ffa8dbd1f044aeb76e3329452fc96"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L3r5.json"
+sha256 = "13e15704b12673d230109024ea50463fa8c8d844939e3358a3d0e529a667964e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2016.L4.json"
+sha256 = "096de163d34453a3850b46db8e412e3dcca49823e43e3fc2d7f603d8f0932e1e"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L1.json"
+sha256 = "11552fbd97b283a8c8d604e1c1b1d4af82aa7299aa131bdea91c3f6be28f673b"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L2.json"
+sha256 = "183ecca0ba72fe488c757097c30cfda5a8a2b8ad2af666a3a8fb6158b00605b6"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L3r1.json"
+sha256 = "be50c4233eedfac778bc37ea8cc61fee3f689b9d398ab7df129be9b26a4d4f9c"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L3r2.json"
+sha256 = "4c9b13dc68ec721b41a5231c0082ea75cbb055747facb267cb2521286d2fca07"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L3r3.json"
+sha256 = "d4bdcd353ee5829bd07f37691ed9c0b447039259a50ae77fb5b6e3576e0014a8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L3r4.json"
+sha256 = "b226510be838cc7d94fe0e75a2a55e01ffdf29c9e4d0f8122d5f7656a35275d0"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L3r5.json"
+sha256 = "ef787192af05988ca403b500088030d9441850bad67fcbddd415acf8baf45171"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2017.L4.json"
+sha256 = "77a22cb60aad6748ed82fa7c923710b877d19889e98ac4a3d20e4d6ed6ac35aa"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L1.json"
+sha256 = "a0d2f09c088eb8aa3323fa121574b4e416a565f69543baf16fa7723b568604c8"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L2.json"
+sha256 = "4e76825d3655f34fdd3e1e4732120d7f5b9b0a6c4fe13d17521d427cf4a674c7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L3r1.json"
+sha256 = "464233ba50a61df997c0d0a300e4f45d0a46c42dbbee0a12c974a3818302c114"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L3r2.json"
+sha256 = "efb11445825d4baf2006c828f09326d465d7bdea21883dc8ce8f8adffc4fc0d2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L3r3.json"
+sha256 = "1bf04fcb28481787854cceb3bcbf7fa5591e16921973171e55a972983ede6fbc"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L3r4.json"
+sha256 = "3b2103cefcff9f86df58a32dd15fe8f1691b905a565e28e77533a35fa587e7e7"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L3r5.json"
+sha256 = "74c67535ee2aa34c899da255a60ae4af799c06f799ab335b6dce9ebbe07576e2"
+[[outputs]]
+path = "data/pp3u/u3/archivio/U_s1.0.2018.L4.json"
+sha256 = "418b574cdd1f5ff181cb5d60d0809a5cc5273d6a24c8c84b3913075e662c7b3b"
+[[outputs]]
+path = "data/pp3u/u3/attribuzione.csv"
+sha256 = "01fc358c310e34f86a6ca7bfab8c8b7f8e64c52b5327fb013b0daa16325e4ffa"
+[[outputs]]
+path = "data/pp3u/u3/cambio_riga.csv"
+sha256 = "d5e6b3c62ccaf3aafcea47f86e8ae09e74c74a92d06afccdacc51d26965641dc"
+[[outputs]]
+path = "data/pp3u/u3/certificazioni.csv"
+sha256 = "ed2758d33706426644363e5434aef718ef5694d3237599bd259f238cd342ed97"
+[[outputs]]
+path = "data/pp3u/u3/consumo.csv"
+sha256 = "8642cee823963c46fef4fd31dd7261752c414092a0c7fa3a94b00beed52610c2"
+[[outputs]]
+path = "data/pp3u/u3/errori.csv"
+sha256 = "f871296f429734996448fc79a05620ab411ee95358cd910e400361462ad98fb9"
+[[outputs]]
+path = "data/pp3u/u3/esiti.csv"
+sha256 = "2c4a1d21548ba098d0aa904b0d7ffb60a6747bee602236a99b7f9f41905d6f74"
+[[outputs]]
+path = "data/pp3u/u3/intervallo_lambda_1.csv"
+sha256 = "058a638413053ca784f03c001fef2f439c87d5a15ca23781b3ee6b333bd1110c"
+[[outputs]]
+path = "data/pp3u/u3/lambda_s.csv"
+sha256 = "d730a713e6db492127b7dde9a69733c4cdb99576b01351646b4993243cd4dc57"
+[[outputs]]
+path = "data/pp3u/u3/monotonia.csv"
+sha256 = "de4e9df58d65145da51ca46bba42385036c81274d123e5330dab6a7b26599423"
+[[outputs]]
+path = "data/pp3u/u3/prime10.csv"
+sha256 = "e7c0437c06f228b0e4e6da751c79ef1b2e2d83e731c84f10bfa2e26637eea825"
+[[outputs]]
+path = "data/pp3u/u3/prova_ponte.csv"
+sha256 = "1aeda298c614380a9a809439414db8006570f9db45168cdd4c7f0a28cdab44b1"
+[[outputs]]
+path = "data/pp3u/u3/riga_principale.csv"
+sha256 = "55f57c996799cfdc2b38814456c4a26036e67f77acbf434fc85cb3291d946705"
+[[outputs]]
+path = "data/pp3u/u3/round_L3.csv"
+sha256 = "911029fdcc7fd8e0adc5a4cf18aa6a29807048cf91fc15265b133385c24d15fd"
+[[outputs]]
+path = "data/pp3u/u3/settori.csv"
+sha256 = "a38b0875c7a00555cd4166fa82b9b9251fa35e927ed78cf92acbcd92d53e881d"
+[[outputs]]
+path = "data/pp3u/u3/stato_esecuzioni.csv"
+sha256 = "f6fa91338dc7947bb21868ed2f2796dc76797072671ceee45558caf80a6dc13d"
+[[outputs]]
+path = "data/pp3u/u3/valutatore_capacita_J0.csv"
+sha256 = "2664cec9b52be8f9bddc6ff3172681cb6075255ec83236bf95bb3f3eed9e52d6"
+[[outputs]]
+path = "data/pp3u/u3/valutatore_produzione.csv"
+sha256 = "b374c40d874dca6b9afc4eea02ce6f7575562269a2eb395b4574086bd156ff30"
+[[outputs]]
+path = "rapporto/grafici/lambda_s_U3.svg"
+sha256 = "64f702ccd218e83ec76ea0af36f1fecbc3c2245c99d12c4d4468c48e0cb284cc"
+[[outputs]]
+path = "rapporto/rapporto_S32_PP3_U.md"
+sha256 = "fed04a846fa1ab76b3cac2787cc325dfd4008b6e2257e554e4162c9579e39eae"
+[[outputs]]
+path = "receipts/PP3U/U3/log_esecuzione_U3.txt"
+sha256 = "b54c5215bafa0f1a8b8dd34edad1e3bb9a04516774835f645c22985af0209aac"
+[[outputs]]
+path = "receipts/PP3U/U3/registro_esecuzioni_U3.csv"
+sha256 = "e01af549e84aa6c1e4c410d113c7bfb262391920297efbc6aa2006627568d905"
+[[outputs]]
+path = "receipts/PP3U/U3/strumenti/grafico_lambda.py"
+sha256 = "c3442d64e2fa1768450149c8ec6ab4df60cd8996033aa86de3754df9732ba9be"
+[[outputs]]
+path = "receipts/PP3U/U3/strumenti/rapporto_u3.py"
+sha256 = "7770064db41bde6903a4b99ed3b00e76df3ffd444ccadba4be1d99fe524f600e"
