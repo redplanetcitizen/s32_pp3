@@ -1,0 +1,2 @@
+U3 avviata 2026-11-29T11:52:48.795 dal commit 70d71a3c4b05ea92dd8a13a1f67087bd886abde0
+U3 terminata 2026-11-29T11:54:09.002; inizio 2026-11-29T11:52:57.921; fine 2026-11-29T11:54:09.002; risoluzioni 370; prova ponte superata: true
