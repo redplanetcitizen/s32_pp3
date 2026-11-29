@@ -1,0 +1,63 @@
+# Approvazione della fase U1b della linea S32-PP3-U, riportata alla lettera dal messaggio del committente del 29/11/2026.
+# Registrata senza ricostruire la consegna: ricevuta, tavole della prova, manifest e impronte restano quelli del commit approvato.
+fase = "U1b"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+commit_approvato = "478697725e1b148d30eadecb157538f5ece8aa6d"
+ricevuta = "receipts/PP3U/U1b/ricevuta_U1b.md"
+manifest = "receipts/PP3U/U1b/manifest_U1b.toml"
+manifest_sha256 = "a01f06ffeb818bdd227dcc15473a38d333ebba0d2a5068fe42d0f55181c96d29"
+impronte = "receipts/PP3U/U1b/impronte_da_fissare_U2.csv"
+impronte_sha256 = "e91188f9c9980a99568b1ba4b95451119e622c11585c3dbeae13112a77ec021d"
+tag = "s32-pp3-u-U1b"
+testo = """
+Approvo la fase U1b di S32-PP3-U: ricevuta receipts/PP3U/U1b/ricevuta_U1b.md,
+commit 4786977, manifest U1b SHA-256 <impronta completa a01f06ff…96d29>,
+con i 134 file di impronte_da_fissare_U2.csv. Sulle cinque scelte della
+sezione 4: (1) approvo il valutatore dalle tavole F6 di C2, a condizione
+che a s = 0 e s = 1 riproduca i rapporti piano/osservato di F6 (C2 e C3)
+entro 1e-6 relativo e che la derivazione sia dichiarata nel rapporto U3;
+(2) approvo; (3) la tavola del valutatore di U3 si spinge con i valori
+pianificati e i rapporti, senza i livelli osservati; (4) approvo: il
+grafico di lambda(s) si fa nel rapporto U3 e mostra tutti i valori di s e
+tutte le origini, senza selezione; (5) approvo. Crea il tag annotato
+s32-pp3-u-U1b e spingi ramo e tag come da autorizzazione permanente. U2
+richiede una riga a parte. 29/11/2026, FM
+"""
+
+# Note dell'esecutore sul testo (il testo sopra non e modificato).
+[note]
+impronta_manifest = """
+Il testo lascia il segnaposto <impronta completa a01f06ff…96d29>. L'impronta completa del manifest al commit approvato e
+a01f06ffeb818bdd227dcc15473a38d333ebba0d2a5068fe42d0f55181c96d29 (campo manifest_sha256), coerente con prefisso e suffisso
+citati; verificata al momento della registrazione.
+"""
+righe_delle_impronte = """
+impronte_da_fissare_U2.csv ha 134 righe: 130 file da fissare in U2 (codice, configurazioni, documenti, manifest) e i 4 file
+della prova in test/, elencati come prova_fuori_impronta, fuori dall'impronta come in PP3 (ricevuta, sezione 5). L'approvazione
+copre le 134 righe; in U2 si fissano le 130, con l'aggiunta di questa approvazione fra i documenti.
+"""
+condizioni_che_richiedono_codice = """
+Le condizioni (1) e (3) cambiano il codice del valutatore (src/pp3u_run.jl), che e fra i file da fissare: (1) un controllo che a
+s = 0 e s = 1 il valutatore riproduca i rapporti piano/osservato della F6 di C2 e C3 entro 1e-6 relativo; (3) una tavola da
+spingere con i valori pianificati e i rapporti, senza i livelli osservati. La U1b e chiusa con il codice approvato: queste modifiche
+non sono fatte qui. Si propongono con la U2 (che richiede una riga a parte), prima del sigillo delle impronte.
+"""
+
+[condizioni]
+valutatore = """
+a s = 0 e s = 1 il valutatore dalle tavole F6 di C2 riproduce i rapporti piano/osservato della F6 (C2 e C3) entro 1e-6 relativo;
+la derivazione si dichiara nel rapporto U3
+"""
+push_valutatore_U3 = "la tavola del valutatore di U3 si spinge con i valori pianificati e i rapporti, senza i livelli osservati"
+grafico = "il grafico di lambda(s) si fa nel rapporto U3 e mostra tutti i valori di s e tutte le origini, senza selezione"
+U2 = "richiede una riga a parte"
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita prima di registrare questa approvazione (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"
