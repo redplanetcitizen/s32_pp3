@@ -108,7 +108,9 @@ function write_receipt_pp3u_u1b(; repo::AbstractString = REPO_ROOT)
         w("Codice invariato fra il commit della prova (`$(proof_commit[1:12])`) e questa ricevuta.")
     else
         w()
-        w("File di codice cambiati fra il commit della prova e questa ricevuta (nessuno usato dalla prova): ", join(["`$(f)`" for f in changed], ", "), ".")
+        w("File di codice cambiati fra il commit della prova e questa ricevuta: ", join(["`$(f)`" for f in changed], ", "),
+          ". Sono lo scrittore di questa ricevuta, il suo script e la riga che lo include nel modulo: nessuna funzione usata dalla prova cambia ",
+          "(`git diff $(proof_commit[1:7]) HEAD -- src/S32PP2.jl` aggiunge solo `include(\"pp3u_receipts.jl\")`).")
     end
     w()
     w("Principali (codice della linea U e documenti):")
