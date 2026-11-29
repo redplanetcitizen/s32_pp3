@@ -122,7 +122,16 @@ function write_receipt_pp3u_u1b(; repo::AbstractString = REPO_ROOT)
         w("| $(r[1]) | `$(r[2])` | `$(r[3])` |")
     end
     w()
-    w("## 6. Riproduzione")
+    w("## 6. Push della fase")
+    w()
+    w("Dal registro `receipts/PP3U/registro_push.csv` (push automatici entro i limiti del chiarimento del 29/11/2026: solo `s32-pp3-u`, mai `main`, nessun ",
+      "force-push, nessun tag modificato, nessun dato osservato; prima di ogni push si verificano tag `s32-pp3-F6` e `main`):")
+    w()
+    for r in read_csv_dicts(joinpath(repo, "receipts", "PP3U", "registro_push.csv"))
+        r["fase"] == "U1b" && w("- n. $(r["n"]), `$(r["riferimento"])`, $(r["commit"]): $(r["nota"])")
+    end
+    w()
+    w("## 7. Riproduzione")
     w()
     w("`julia --project=. test/runtests_pp3u_u1b.jl` (nessuna risoluzione; controlla anche gli esiti della prova). La prova `test/prova_u1b_giocattolo.jl` si è ",
       "eseguita una volta e si rifiuta se il registro esiste. `julia --project=. scripts/build_pp3u_u1b.jl` riscrive manifest, impronte e questa ricevuta.")
