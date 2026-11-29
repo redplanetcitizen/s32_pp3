@@ -1,0 +1,29 @@
+# Emendamento al par. 6 del contratto S32-PP3-U e autorizzazione della fase U1b, riportati alla lettera dal messaggio del
+# committente del 29/11/2026. Il file del contratto (contract/S32_PP3_U_Contratto.md) non e modificato: il par. 6 si legge con
+# questo emendamento (fasi U0, U1, U1b, U2, U3).
+fase = "U1b"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+contract_sha256 = "8bf5679ada7f3e4ca9d766e162c59a5bb1f53f6b2d4852c155144cd1e0a58a79"
+base_commit = "baa614845d2635dc41256ddb472ab74e8eca11e2"
+tag_fase_precedente = "s32-pp3-u-U1 (oggetto 287636c2aae3487646a2b3d457c920670b0f2c04, commit 327649372c422313262c864c16a6b817cc90f77a)"
+testo = """
+Aggiungo la fase U1b al §6 del contratto S32-PP3-U, che diventa U0, U1,
+U1b, U2, U3. U1b: codice delle catene U (prova ponte contro le tavole F6,
+11 catene, tavole del §5, guardiano che rifiuta ogni solve sui dati reali
+senza autorizzazione U3), verificato solo sul giocattolo, con tetto di 40
+risoluzioni (un superamento si dichiara e non si rialloca), almeno tre
+valori di s con lambda calcolato a mano, monotonia non assunta. La
+ricevuta riporta le impronte SHA-256 dei file che fisseremo in U2. U1b è
+autorizzata. 29/11/2026, FM.
+"""
+fasi_del_par_6 = ["U0", "U1", "U1b", "U2", "U3"]
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita prima di iniziare la U1b (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"

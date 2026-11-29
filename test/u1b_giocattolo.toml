@@ -1,0 +1,111 @@
+# Prova delle catene U sul giocattolo (fase U1b di S32-PP3-U, autorizzata il 29/11/2026). Fissato prima di ogni risoluzione, con
+# le soluzioni a mano. Solo istanze del giocattolo; il guardiano sui dati reali resta chiuso (nessuna autorizzazione U3). Tetto: 40
+# risoluzioni, contate nel registro della prova; un superamento si dichiara e non si rialloca. Criterio: 1e-6 relativo.
+# Il codice della prova (test/prova_u1b_giocattolo.jl) sta in test/, fuori dai file che si fissano in U2.
+#
+# Istanza: il giocattolo della F6 di PP3 (test/f6_giocattolo.toml, sezione base), W = 1: D = I, B = 0, nessuna importazione, ore
+# non vincolanti; J* = A (capacita 20), J° = B; l'investimento di B usa il prodotto A; c_hat = (8, 10); terminale di B:
+# Cn0 >= 10 lambda. Fattori di Fisher 0,9 (J*) e 1,25 (J°). Cambia solo la parte di J° che dipende da u, con le funzioni della
+# linea U (u_share, j0_capacity, kappa_d_pair): per ogni origine x = 8, Kq = 1, K = 8, J = 0,8, u_G17 = 0,7, quindi
+#   u(s) = 1 - 0,3 s;  C_rif = C_serv = 8 / u(s);  kappa = K / C_rif = u(s);  d = 1 - (C_rif - J/kappa) / C_serv = 0,1.
+# A s = 0: C0 = 8, kappa0 = 1, d0 = 0,1: e esattamente la catena C2 del giocattolo di PP3.
+
+[budget]
+max_solves = 40
+planned_max = 64                # 4 valori di s x 2 origini x fino a 8 livelli; attese 32 (L1, L2, due round del L3 per origine)
+
+[grid]
+s = [0.0, 0.3, 0.6, 1.0]
+
+[base]
+W = 1
+products = ["A", "B"]
+chat_households = [8.0, 10.0]
+chat_government = [0.0, 0.0]
+fexo = [0.0, 0.0]
+H = 100.0
+C = 20.0
+ubar = 1.0
+d = 0.1
+dF = 0.1
+kappa = 1.0
+pi = [1.0, 0.0]
+xfix = 0.0
+xcons = 0.0
+ubar0 = 1.0
+pi0 = [1.0, 0.0]
+xfix0 = 0.0
+xcons0 = 10.0
+
+[fisher]
+jstar = 0.9
+j0 = 1.25
+
+# Parametri della F2 di J° del giocattolo, uguali alle due origini.
+[f2]
+x = 8.0
+kq = 1.0
+K = 8.0
+J = 0.8
+u_G17 = 0.7
+
+# Prova ponte del giocattolo: s = 0 contro la catena C2 registrata nella prova della F6 di PP3 (receipts/PP3/F5/prova_giocattolo/
+# tavole, esiti e certificazioni); s = 1 contro un riferimento "C3" del giocattolo calcolato a mano (nella prova di PP3 non c'e
+# una catena C3): lambda = 1 e L2 = 2 alle due origini, certificato.
+[bridge]
+reference_tables = "receipts/PP3/F5/prova_giocattolo/tavole"
+C3 = { lambda = [1.0, 1.0], L2 = [2.0, 2.0] }
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Soluzioni a mano.
+#
+# Origine 1. Il prodotto B serve solo al consumo, quindi x_B = 10 lambda <= C0 = 8 / u(s). Il prodotto A: x_A = 8 lambda + J0 <= 20,
+# e il terminale di B (1 - d) C0 + J0 / kappa >= 10 lambda si soddisfa con J0 <= 1,2. Quindi lambda = min(1, C0 / 10) = min(1, 0,8 / u(s)).
+# L2 = c_A / 8 + c_B / 10 con c <= c_hat: 1 + min(1, C0 / 10).
+#   s = 0:   u = 1,    C0 = 8,           lambda = 0,8,                 L2 = 1,8
+#   s = 0,3: u = 0,91, C0 = 8,7912088,   lambda = 0,8791208791208791,  L2 = 1,8791208791208791
+#   s = 0,6: u = 0,82, C0 = 9,7560976,   lambda = 0,975609756097561,   L2 = 1,975609756097561
+#   s = 1:   u = 0,7,  C0 = 11,4285714,  lambda = 1,                   L2 = 2
+# Origine 2. La capacita di B passata e Cn0(1) x 1,25. Per s < 1 il secondo round del L3 eguaglia i margini di A e del terminale di
+# B: (12 - J0) / 20 = (J0 / kappa - 0,1 C0) / C0, cioe (J0 - 0,8) / 8, indipendente da u: J0 = 4, Cn0 = 11,2 / u(s) >= 11,2.
+# Per s = 1 (lambda = 1): (12 - J0) / 20 = (0,9 C0 + J0 / kappa - 10) / 10, J0 = 2,962963, Cn0 = 14,518519. In ogni caso
+# l'apertura di B all'origine 2 supera 10 e quella di A e 0,9 x 18 = 16,2 >= 8 + J0: lambda = 1, L2 = 2 a ogni s.
+# Intervallo in cui lambda raggiunge 1 (griglia 0; 0,3; 0,6; 1): origine 1 [0,6; 1] (soglia esatta 2/3, non interpolata);
+# origine 2 gia a s = 0. Monotonia: non decrescente alle due origini (registrata, non assunta).
+# Riga limitante del L1 all'origine 1 per s < 1: capacita di B del primo anno (famiglia V3o, etichetta B).
+# Valutatore a s = 0: la catena e quella C2 del giocattolo di PP3, quindi i rapporti produzione pianificata / osservata coincidono
+# con quelli della tavola della prova di PP3 (1|A, 1|B, 2|A, 2|B).
+
+[expected]
+bridge = "superata"
+nondecreasing = true
+relative_tolerance = 1e-6
+interval_origin_1 = { s_low = 0.6, s_high = 1.0, kind = "intervallo" }
+interval_origin_2 = { kind = "gia_a_s_minimo" }
+limiting_row_origin_1 = { family = "V3o", label = "B", s = [0.0, 0.3, 0.6] }
+
+[expected.lambda]
+"0.0|1" = 0.8
+"0.3|1" = 0.8791208791208791
+"0.6|1" = 0.975609756097561
+"1.0|1" = 1.0
+"0.0|2" = 1.0
+"0.3|2" = 1.0
+"0.6|2" = 1.0
+"1.0|2" = 1.0
+
+[expected.L2]
+"0.0|1" = 1.8
+"0.3|1" = 1.8791208791208791
+"0.6|1" = 1.975609756097561
+"1.0|1" = 2.0
+"0.0|2" = 2.0
+"0.3|2" = 2.0
+"0.6|2" = 2.0
+"1.0|2" = 2.0
+
+[expected.production_ratio_s0]
+"1|A" = 0.9999999043809523
+"1|B" = 0.999999901
+"2|A" = 0.9522136528826174
+"2|B" = 0.9999999
