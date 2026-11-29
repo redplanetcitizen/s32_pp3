@@ -1,4 +1,4 @@
-# Autorizzazione della U3 della linea S32-PP3-U: APPROVATA dal committente il 29/11/2026 (FM). L'esecutore (run_pp3u_u3) si ferma
+# Autorizzazione della U3 della linea S32-PP3-U: APPROVATA dal committente il 29/11/2026 (FM) e CONSUMATA (esecuzione del 29/11/2026). L'esecutore (run_pp3u_u3) si ferma
 # prima di costruire qualsiasi modello se approvata non e true, se la preregistrazione differisce da quella citata o se una delle
 # impronte sigillate non tiene. Testo del committente alla lettera in receipts/PP3U/U3/autorizzazione_U3.toml.
 approvata = true
@@ -11,4 +11,14 @@ nota = "La U3 si esegue solo con approvata = true scritto dal committente, con u
 preregistration = "config/pp3u/u2_preregistrazione.toml"
 preregistration_sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
 riga_del_committente = "Autorizzo U3: scrivi approvata = true nell'approvazione. 29/11/2026, FM."
-stato = "approvata"
+stato = "consumata"
+data_esecuzione = "2026-11-29"
+commit_esecuzione = "70d71a3c4b05ea92dd8a13a1f67087bd886abde0"
+risoluzioni_eseguite = 370
+massimo_preregistrato = 440
+tentativi_per_esecuzione = 1
+limite_secondi = 60.0
+registro = "receipts/PP3U/U3/registro_esecuzioni_U3.csv"
+registro_sha256 = "e01af549e84aa6c1e4c410d113c7bfb262391920297efbc6aa2006627568d905"
+log = "receipts/PP3U/U3/log_esecuzione_U3.txt"
+nota_consumo = "Autorizzazione consumata: una nuova esecuzione richiede una nuova autorizzazione (run_pp3u_u3 rifiuta anche se il registro esiste). Segnata come consumata alla chiusura del contratto, su istruzione del committente del 29/11/2026."

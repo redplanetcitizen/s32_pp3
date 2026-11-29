@@ -1,0 +1,27 @@
+# Chiusura del contratto S32-PP3-U (contract/S32_PP3_U_Contratto.md, par. 6 con l'emendamento U1b), su istruzione del committente del
+# 29/11/2026 (testo alla lettera in receipts/PP3U/U3/approvazione_U3.toml). Linea separata da S32-PP3: nessun risultato si attribuisce
+# a PP3, e viceversa. Una nuova esecuzione richiede un nuovo contratto o un emendamento approvato.
+contratto = "S32-PP3-U"
+stato = "chiuso"
+data_chiusura = "2026-11-29"
+firma = "FM"
+repository = "redplanetcitizen/s32_pp3, ramo s32-pp3-u (main e i tag di PP3 invariati, sola lettura)"
+base = "s32-pp3-F6 (oggetto 4b3171fb357ec2aea7e79b1352740755dc9f7025, commit ef89bf88747a3152cb1b3da86fa3f6086f89ef0c)"
+rapporto_approvato = "rapporto/rapporto_S32_PP3_U.md al commit 98394c5e4fa6110f8c33fbc0c1807b5cd353b963 (manifest U3 ae7a19d77f39a50c962d1fa4deaa384658c1b3547107e99e9ed2c72741816c05)"
+autorizzazione_U3 = "config/pp3u/u3_autorizzazione.toml: consumata (370 risoluzioni su 440, commit 70d71a3)"
+registro_dei_push = "receipts/PP3U/registro_push.csv"
+
+[fasi]
+U0 = "approvata il 29/11/2026 (receipts/PP3U/U0/approvazione_U0.toml)"
+U1 = "approvata il 29/11/2026; tag s32-pp3-u-U1 (287636c2aae3487646a2b3d457c920670b0f2c04 -> 327649372c422313262c864c16a6b817cc90f77a)"
+U1b = "aggiunta al par. 6 e approvata il 29/11/2026; tag s32-pp3-u-U1b (17acb1d8f933481054a2de6eae407845745afe96 -> 58729dc72e18ff149914f5251acb3e930d322be8)"
+U2 = "approvata il 29/11/2026; tag s32-pp3-u-U2 (4a94045b8cc1ad4976b95234752f74fda955b28c -> 9763a16f7863ff49fbaab54b2d55cff565f827c0)"
+U3 = "autorizzata, eseguita e approvata il 29/11/2026; tag s32-pp3-u-U3 sul commit di chiusura, creato e spinto dal committente"
+
+[esiti]
+risoluzioni = 370
+massimo_preregistrato = 440
+livelli_certificati = 367
+prova_ponte = "superata a tutte le 10 coppie (scarto massimo 1,06e-9); vale anche come prova di piattaforma (Ubuntu 24.04, Julia 1.12.7, HiGHS_jll 1.15.1+3)"
+catene_interrotte = ["s = 0,2 dal 2015 (L3r5 inammissibile)", "s = 0,4 dal 2014 (L3r1 non certificato, residuo duale 1,65e-7)", "s = 0,6 dal 2017 (L4 inammissibile)"]
+non_valutabili_per_dipendenza = 70

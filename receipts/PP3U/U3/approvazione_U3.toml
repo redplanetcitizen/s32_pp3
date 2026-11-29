@@ -1,0 +1,41 @@
+# Approvazione del rapporto S32-PP3-U (fase U3) e chiusura del contratto, riportate alla lettera dal messaggio del committente del
+# 29/11/2026. Registrata senza ricostruire la consegna: rapporto, grafico, tavole, ricevuta e manifest restano quelli approvati.
+fase = "U3"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+commit_approvato = "98394c5e4fa6110f8c33fbc0c1807b5cd353b963"
+rapporto = "rapporto/rapporto_S32_PP3_U.md"
+manifest = "receipts/PP3U/U3/manifest_U3.toml"
+manifest_sha256 = "ae7a19d77f39a50c962d1fa4deaa384658c1b3547107e99e9ed2c72741816c05"
+tag = "s32-pp3-u-U3 (creato e spinto dal committente dal proprio computer)"
+testo = """
+Approvo il rapporto S32-PP3-U (rapporto/rapporto_S32_PP3_U.md), commit
+98394c5, manifest U3 SHA-256 <impronta completa ae7a19d7…16c05>,
+[eventuali aggiunte alla lettera: ...]. Registra l'approvazione, segna
+l'autorizzazione U3 come consumata e chiudi il contratto S32-PP3-U. Il tag
+s32-pp3-u-U3 lo spingo io. 29/11/2026, FM
+"""
+
+# Note dell'esecutore sul testo (il testo sopra non e modificato).
+[note]
+impronta_manifest = """
+Il testo lascia il segnaposto <impronta completa ae7a19d7…16c05>. Impronta completa del manifest al commit approvato, verificata al
+momento della registrazione: ae7a19d77f39a50c962d1fa4deaa384658c1b3547107e99e9ed2c72741816c05.
+"""
+aggiunte = """
+Il testo lascia il segnaposto [eventuali aggiunte alla lettera: ...] senza contenuto: nessuna aggiunta al rapporto e registrata o
+applicata. Il rapporto resta quello del commit approvato 98394c5.
+"""
+stato_nel_rapporto = """
+La riga di stato del rapporto approvato dice «in attesa di approvazione del committente»: il rapporto non si modifica dopo
+l'approvazione; lo stato approvato e registrato qui e nella chiusura del contratto (receipts/PP3U/chiusura_S32_PP3_U.toml).
+"""
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita prima di registrare questa approvazione (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"
