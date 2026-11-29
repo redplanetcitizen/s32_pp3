@@ -1,0 +1,29 @@
+contract = "S32-PP3-U"
+finished_utc = "2026-11-29T10:03:46.349"
+git_head_at_build = "32a1c4eba766e535dd8c6eacc4e70899391e2849"
+optimizations = 0
+phase = "U1"
+started_utc = "2026-11-29T10:03:39.577"
+status = "delivered_pending_approval"
+
+[[outputs]]
+path = "data/pp3u/f2/capacita_J0.csv"
+sha256 = "dc6548c86eec09710956bee05da4cc36c08a9297141d01fd4e76e85f8672f39c"
+[[outputs]]
+path = "data/pp3u/f2/identita_F2.csv"
+sha256 = "849462f265ccf3f678e37603c62508732b9776e1f67137abfc35fd984ea30d68"
+[[outputs]]
+path = "data/pp3u/f2/input_verificati.csv"
+sha256 = "30d48fcb7595716a58c6e11c145da9504e35c61fd9801eb4144da99468eeef2e"
+[[outputs]]
+path = "data/pp3u/f2/kappa_d_J0.csv"
+sha256 = "5f02ff68bb4b2974d01332c55e5c823137fbddee55115285cadec56bd3008a8d"
+[[outputs]]
+path = "data/pp3u/f2/schede_aperte.csv"
+sha256 = "4f5c90b2b36c0bc7cc50dbc1a52f81f5afb33da3bacc715dcf04b6a50c185f86"
+[[outputs]]
+path = "data/pp3u/f2/terminale_parti.csv"
+sha256 = "14f3e5a92294196e5ed5b24203835cfb14c7254bb1fe111f651f8f09adabc48a"
+[[outputs]]
+path = "data/pp3u/f2/u_per_origine.csv"
+sha256 = "00baa77da936fc4ac0356e7001cfedbcccba1d7d3716772bea692ccbe79349dd"

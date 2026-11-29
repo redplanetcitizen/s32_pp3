@@ -1,0 +1,13 @@
+test,table,s,variant_U,variant_PP3,fexo_set_PP3,rows_U,rows_PP3,numeric_fields,max_relative_difference,tolerance,passed,note
+identita_F2,capacita_J0,0,s0.0,prudente,C2,105,105,536,0,1.0e-12,true,
+identita_F2,kappa_d_J0,0,s0.0,prudente,C2,105,105,735,0,1.0e-12,true,
+identita_F2,terminale_parti,0,s0.0,prudente,C2,10880,10880,21760,4.281052909167801e-16,1.0e-12,true,
+identita_F2,capacita_J0,1,s1.0,ampia,C3,105,105,536,0,1.0e-12,true,
+identita_F2,kappa_d_J0,1,s1.0,ampia,C3,105,105,735,0,1.0e-12,true,
+identita_F2,terminale_parti,1,s1.0,ampia,C3,10880,10880,21760,4.121892030081464e-16,1.0e-12,true,
+identita_F2_dopo_scrittura,capacita_J0,0,s0.0,prudente,C2,105,105,536,0,1.0e-12,true,
+identita_F2_dopo_scrittura,kappa_d_J0,0,s0.0,prudente,C2,105,105,735,0,1.0e-12,true,
+identita_F2_dopo_scrittura,terminale_parti,0,s0.0,prudente,C2,10880,10880,21760,4.281052909167801e-16,1.0e-12,true,
+identita_F2_dopo_scrittura,capacita_J0,1,s1.0,ampia,C3,105,105,536,0,1.0e-12,true,
+identita_F2_dopo_scrittura,kappa_d_J0,1,s1.0,ampia,C3,105,105,735,0,1.0e-12,true,
+identita_F2_dopo_scrittura,terminale_parti,1,s1.0,ampia,C3,10880,10880,21760,4.121892030081464e-16,1.0e-12,true,

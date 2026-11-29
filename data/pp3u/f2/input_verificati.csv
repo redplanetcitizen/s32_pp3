@@ -1,0 +1,10 @@
+path,sha256,checked_against
+data/plan/f2/s32_vectors_by_origin.csv,8eb02665b0d1d16a5b6a38750c50190fd44c04e73eca89bd7fce3eb1ba77a158,input_PP2.csv della F2 di PP3
+data/plan/f2/matrices_by_origin.csv,5c6b480ebac3f431d8af0fe808977f71ce522663672325ff5816f57ee74ed9a6,input_PP2.csv della F2 di PP3
+config/s32_classification.toml,4fda149f4dc2d4025c46fb9aa6536c09af1f99c7d9e89d1cb842e67358b626e6,input_PP2.csv della F2 di PP3
+data/pp3/f0/fixed_assets_s32.csv,e597781de749084fd94ff76f2ca1d6bd0f831014d20e7e905e0df2cb0bc3d1af,receipts/PP3/F0/manifest_F0.toml
+data/pp3/f0/g17_annuale.csv,ceaa4a84629aea5adb769095651ac6d2056493b37c5bfb3665754adedf971c2c,receipts/PP3/F0/manifest_F0.toml
+data/pp3/f2/capacita_J0.csv,8deb8429fe1bc2344fb26c372c885c87fe80a689187c4e1ea98911ee989f52f0,receipts/PP3/F2/manifest_F2.toml
+data/pp3/f2/kappa_d_J0.csv,01cbb8b562f347334c4b9aee0917db0e02a7a6b465d71b02bb65a0c8350a7439,receipts/PP3/F2/manifest_F2.toml
+data/pp3/f2/pi_J0.csv,71fe75b487bd2b0d90dc0e9b6ef5a35998c37e3925438f2547c3008f51d8e67d,receipts/PP3/F2/manifest_F2.toml
+data/pp3/f2/terminale_parti.csv,c681d2bf456fb0c73c8c7251acad92e5bebe69caaa854557b2b67d966a232cdc,receipts/PP3/F2/manifest_F2.toml
