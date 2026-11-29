@@ -1,6 +1,6 @@
 # Inventario dei punti di accesso a "prudente" e "ampia" (S32-PP3-U, fase U1, par. 3)
 
-Compilato prima di ogni modifica, sul commit `ef89bf8` (tag `s32-pp3-F6`). I numeri di riga si riferiscono a quel commit. Ricerca eseguita su `src/`, `evaluator/`, `scripts/`, `test/` e `config/`. Sono stati cercati i letterali `prudente` e `ampia`, la chiave di configurazione `j0` e la parola `variant`, perché la variante si legge anche per via indiretta, ad esempio con `c["j0"]` o con la colonna `variant`.
+Compilato prima di ogni modifica, sul commit `ef89bf8` (tag `s32-pp3-F6`). I numeri di riga si riferiscono a quel commit. Ricerca eseguita su `src/`, `evaluator/`, `scripts/`, `test/` e `config/` (compresa la preregistrazione della F6 di PP3). Sono stati cercati i letterali `prudente` e `ampia`, la chiave di configurazione `j0` e la parola `variant`, perché la variante si legge anche per via indiretta, ad esempio con `c["j0"]` o con la colonna `variant`.
 
 Classi:
 - **M**: modificato per la linea U.
@@ -50,6 +50,14 @@ Classi:
 | 22 | `src/pp3_evaluator.jl:65-74` `eval_capacity_j0` | confronto con il riferimento F2 della stessa variante | **G** |
 | 23 | `src/pp3_f6.jl` pilota, campione duali, ottimi multipli (configurazione C2 della preregistrazione) | gruppi della F6 di PP3 | **P**, fuori perimetro (par. 7) |
 | 24 | `evaluator/f6_evaluator.jl` | evaluatore di PP2 | nessun accesso alle varianti |
+| 25 | `config/pp3/f6_preregistrazione.toml`: righe 88-131 (configurazioni C2, C3, C2_w1, C3_w1, C2_dFhalf, C3_dFhalf con `j0 = "prudente"`/`"ampia"`); 141 (base del pilota C2); 181 (confronto di unità C2, C3); 204, 219 (duali e ottimi su C2); 305-334 (tavola e coppie delle inversioni); 1252-4651 (elenco sigillato delle esecuzioni, `configuration = "C2"`/`"C3"`) | è da qui che `pp3_f6` legge la variante (`c["j0"]` delle configurazioni della preregistrazione) | **P**: preregistrazione sigillata di PP3; la linea U avrà la propria (U2) |
+| 26 | `src/pp3_f6.jl:12, 16, 635` | nome e budget della tavola `inversioni_C2_C3`, chiamata di `inversions_pp3!` | **P** (con il punto 19) |
+| 27 | `src/pp3_f3.jl:24` | f^exo terminale dell'insieme C2/C3 per il pilota | **P** |
+| 28 | `src/pp3_f3_receipt.jl:44, 72` | testo della ricevuta F3 («variante», configurazioni C0–C3) | **P** |
+
+Nota: in `src/pp3_f3.jl:169, 176` `c["j0"]` è l'elenco dei gruppi del giocattolo, non una variante; non è un punto d'accesso.
+
+Integrazione del 29/11/2026, prima dell'approvazione della U1: la prima stesura (24 punti) ometteva i punti 25-28, trovati ricontrollando `pp3_f3`, `pp3_f6` e il valutatore su richiesta del committente. Nessuno dei quattro richiede modifiche.
 
 ## Altri cambiamenti necessari, fuori dall'inventario
 

@@ -296,7 +296,7 @@ function eachrow_csv(path)
 end
 
 const PP3U_U1_CODE = ["src/pp3u.jl", "src/pp3_f2.jl", "src/pp3_assemble.jl", "src/f1_build.jl", "src/S32PP2.jl", "config/pp3u/u.toml", "config/pp3/f2.toml",
-                      "scripts/build_pp3u_u1.jl", "test/runtests_pp3u_u1.jl", "contract/S32_PP3_U_Contratto.md", "receipts/PP3U/U1/inventario_varianti.md"]
+                      "scripts/build_pp3u_u1.jl", "scripts/verifica_nessuna_solve_u1.jl", "test/runtests_pp3u_u1.jl", "contract/S32_PP3_U_Contratto.md", "receipts/PP3U/U1/inventario_varianti.md"]
 
 """Receipt of the phase U1 (Italian): identity of the F2 and of the instances, u by origin, domain, fingerprints. Pending approval."""
 function write_receipt_pp3u_u1(R; repo::AbstractString = REPO_ROOT)
@@ -316,7 +316,11 @@ function write_receipt_pp3u_u1(R; repo::AbstractString = REPO_ROOT)
     w()
     w("## 1. Cosa contiene la U1")
     w()
-    w("- **Inventario** dei punti di accesso a \"prudente\"/\"ampia\", compilato prima di modificare: `receipts/PP3U/U1/inventario_varianti.md` (24 punti; 7 modificati, 6 generici, gli altri solo PP3).")
+    inv = read(joinpath(rdir, "inventario_varianti.md"), String)
+    nrow = length(collect(eachmatch(r"(?m)^\| \d+ \|", inv)))
+    ncl(c) = length(collect(eachmatch(Regex("(?m)^\\| \\d+ \\|.*\\| \\*\\*$(c)\\*\\*"), inv)))
+    w("- **Inventario** dei punti di accesso a \"prudente\"/\"ampia\", compilato prima di modificare e integrato prima dell'approvazione: ",
+      "`receipts/PP3U/U1/inventario_varianti.md` ($(nrow) punti: $(ncl("M")) modificati, $(ncl("G")) generici, $(ncl("P")) solo PP3, gli altri senza accesso).")
     w("- **Codice** (par. 3): in `src/pp3_f2.jl` u_τ(s) = 1 − s(1 − u^G17_τ) (`u_share`) al posto di `u_of` (riga 123); variante del terminale dalla configurazione ",
       "al posto della riga 297; capacità, (κ, d) e G_k di J° passano da funzioni comuni (`j0_capacity`, `kappa_d_pair`, `gk_j0`). In `src/pp3_assemble.jl` il terminale ",
       "si filtra anche per variante quando la tavola ha la colonna `variant`. Modulo `src/pp3u.jl`: tavole di J° per ogni s della griglia, prove d'identità, contesto ",
@@ -345,6 +349,11 @@ function write_receipt_pp3u_u1(R; repo::AbstractString = REPO_ROOT)
       "$(g(string(maximum(parse(Float64, r["max_relative_difference"]) for r in idi)); d = 3)). Dettaglio in `identita_istanze.csv`. ",
       "Con istanze identiche e la stessa capacità trasferita, la catena a s = 0 e s = 1 è quella di C2 e C3: la prova ponte della U3 (λ e L2 entro 10⁻⁶ contro le tavole F6) ",
       "verificherà il risolutore e la catena, non i dati.")
+    w()
+    w("**Nessuna risoluzione sui dati reali.** Il codice della U1 non chiama il risolutore (`optimize!`, `pp3_level!`, `pp3_lex!`); l'assemblaggio costruisce ",
+      "le istanze, non i modelli. Verifica d'esecuzione: `scripts/verifica_nessuna_solve_u1.jl` ripete l'intero percorso di calcolo (ingressi, tavole, identità ",
+      "F2, identità delle istanze) con `JuMP.optimize!` e `HiGHS.Highs_run` sostituiti da un errore, dopo aver provato che il blocco intercetta una solve; ",
+      "esito: zero chiamate. Nessun registro d'esecuzione né archivio di modelli è stato scritto.")
     w()
     w("## 4. u per origine e capacità")
     w()
