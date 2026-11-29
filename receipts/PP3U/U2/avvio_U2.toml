@@ -1,0 +1,39 @@
+# Chiarimento a U1b e avvio della fase U2 della linea S32-PP3-U, riportati alla lettera dal messaggio del committente del 29/11/2026.
+fase = "U2"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+commit_di_partenza = "c35d4b8e7c6d427989e3a3e0a347f72fbd76fb42"
+testo = """
+Chiarimento a U1b e avvio di U2 di S32-PP3-U (29/11/2026):
+1. Dopo che avrò spinto io il tag s32-pp3-u-U1b dal mio computer,
+   sostituisci i tuoi tag locali s32-pp3-u-U1 e s32-pp3-u-U1b con quelli
+   remoti, scaricandoli. Nessuna modifica al remoto. Registra nel
+   registro che il riferimento è il tag remoto.
+2. Avvio la fase U2. Perimetro: (a) prima delle impronte, soddisfa le
+   condizioni (1) e (3) della mia approvazione di U1b: controllo senza
+   risoluzioni che il valutatore riproduca a s = 0 e s = 1 i rapporti
+   F6 entro 1e-6 relativo; tavola del valutatore di U3 senza i livelli
+   osservati. Elenca nella ricevuta di U2 le modifiche rispetto al
+   commit 4786977 con il diff. (b) preregistrazione TOML: griglia
+   s = 0, 0,1, ..., 1, al più 440 risoluzioni, un tentativo ciascuna,
+   60 secondi, piattaforma dichiarata, impronte dei 130 file. (c) bozza
+   del file di autorizzazione U3, non approvato.
+3. Nessuna risoluzione sui dati reali. Se le condizioni (1) e (3) non
+   passano, U2 non si chiude e mi segnali. Ferma dopo la ricevuta di U2:
+   U3 richiede una mia riga scritta e l'autorizzazione approvata.
+29/11/2026, FM
+"""
+
+# Punto 1, eseguito all'avvio (nessuna modifica al remoto).
+[tag_locali_sostituiti]
+s32_pp3_u_U1 = "gia uguale al tag remoto 287636c2aae3487646a2b3d457c920670b0f2c04 (sostituito il 29/11/2026, riga 9 del registro); riscaricato, invariato"
+s32_pp3_u_U1b = "tag locale 2923dda5b1fe6737203188c776e0ab662f104b4b cancellato; scaricato il tag remoto 17acb1d8f933481054a2de6eae407845745afe96, che punta a 58729dc72e18ff149914f5251acb3e930d322be8"
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita all'avvio della U2 (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"

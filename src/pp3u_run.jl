@@ -54,10 +54,16 @@ function pp3u_prereg_draft(repo; cu = TOML.parsefile(joinpath(repo, "config", "p
     pr["evaluator"] = Dict{String,Any}("production_reference_configuration" => "C2",
         "production_reference_tables" => ["data/pp3/f6/settori.csv", "data/pp3/f6/valutatore_produzione.csv"],
         "production_rule" => "pianificata a prezzi 2017 = pianificata di riferimento x x_U / x_rif (stesso gruppo, origine e anno); osservata dalla tavola F6",
-        "capacity_reference" => "data/pp3u/f2/capacita_J0.csv")
+        "capacity_reference" => "data/pp3u/f2/capacita_J0.csv",
+        "check_s0_s1" => "senza risoluzioni: con la produzione pianificata di C2 (s = 0) e di C3 (s = 1) delle tavole F6, la regola riproduce pianificata e rapporto piano/osservato della F6 entro la tolleranza (condizione 1 dell'approvazione U1b)",
+        "check_relative_tolerance" => 1e-6,
+        "table_without_observed_levels" => "la tavola valutatore_produzione di U3 ha la pianificata a prezzi 2017 e il rapporto, senza la osservata e senza la differenza (condizione 3 dell'approvazione U1b)",
+        "derivation_declared_in_report" => true)
+    pr["report"] = Dict{String,Any}("lambda_plot" => "grafico di lambda(s) nel rapporto U3 con tutti i valori di s e tutte le origini, senza selezione (condizione 4 dell'approvazione U1b)")
     pr["platform"] = Dict{String,Any}("system" => "Ubuntu 24.04", "julia" => "1.12.7", "highs_jll" => "1.15.1+3")
     pr["tables"] = Dict{String,Any}(k => p6["tables"][k] for k in vcat(PP3U_HARVEST_TABLES, ["stato_esecuzioni", "valutatore_produzione", "valutatore_capacita_J0"]))
     for (k, h) in PP3U_TABLES; pr["tables"][k] = h; end
+    pr["tables"]["valutatore_produzione"] = PP3U_EVAL_PROD_HEADER
     return pr
 end
 
@@ -281,17 +287,52 @@ function pp3u_production_reference(settori, valprod, cid_ref)
     return Dict(k => (x = xr[k], planned = numm(v["planned_2017_prices"]), observed = numm(v["observed_2017_prices"]), year = parse(Int, v["year"])) for (k, v) in vp if haskey(xr, k))
 end
 
-"""Production planned (first applied year) against observed at 2017 prices, as PP3, with the price level of the reference configuration."""
+"""
+Production planned (first applied year) against observed at 2017 prices, as PP3, with the price level of the reference configuration.
+The rows carry the planned value and the ratio only, without the observed level and the difference (condition 3 of the approval of U1b).
+"""
 function eval_production_u(plans_x, ref)
     rows = Vector{Vector{Any}}()
     for ((cid, tau, g), x) in sort(collect(plans_x); by = first)
         r = get(ref, (tau, g), nothing)
-        r === nothing && (push!(rows, Any[cid, tau, tau + 1, g, missing, missing, missing, missing]); continue)
+        r === nothing && (push!(rows, Any[cid, tau, tau + 1, g, missing, missing]); continue)
         p = (ismissing(r.planned) || r.x == 0) ? missing : r.planned * x / r.x; o = r.observed
-        push!(rows, Any[cid, tau, r.year, g, p, o, (ismissing(p) || ismissing(o) || o == 0) ? missing : p / o, (ismissing(p) || ismissing(o)) ? missing : p - o])
+        push!(rows, Any[cid, tau, r.year, g, p, (ismissing(p) || ismissing(o) || o == 0) ? missing : p / o])
     end
     return rows
 end
+const PP3U_EVAL_PROD_HEADER = ["configuration", "origin", "year", "s32", "planned_2017_prices", "ratio"]
+
+"""
+Check without solves of the production evaluator (condition 1 of the approval of U1b): fed with the planned production of C2 (s = 0)
+and of C3 (s = 1) of the F6 tables, the rule reproduces the planned value at 2017 prices and the ratio planned / observed of the F6
+table of the same configuration within the tolerance, for every origin and group. Returns the rows and whether it passes.
+"""
+function pp3u_evaluator_check(repo, pr)
+    tol = pr["evaluator"]["check_relative_tolerance"]
+    verify_outputs(repo, "receipts/PP3/F6/manifest_F6.toml", "outputs")
+    st, vp = (read_csv_dicts(joinpath(repo, f)) for f in pr["evaluator"]["production_reference_tables"])
+    ref = pp3u_production_reference(st, vp, pr["evaluator"]["production_reference_configuration"])
+    numm(x) = x == "" ? missing : parse(Float64, x)
+    d(a, b) = (ismissing(a) && ismissing(b)) ? 0.0 : (ismissing(a) || ismissing(b)) ? Inf : reldiff(a, b)
+    rows = Vector{Vector{Any}}(); ok = true
+    for p in pr["bridge"]["pairs"]
+        s = Float64(p["s"]); rc = p["reference_configuration"]; cid = pp3u_config_id(s)
+        plans_x = Dict((cid, parse(Int, r["origin"]), r["s32"]) => parse(Float64, r["x"]) for r in st
+                       if r["configuration"] == rc && parse(Int, r["year"]) == parse(Int, r["origin"]) + 1)
+        U = Dict((r[2], r[4]) => r for r in eval_production_u(plans_x, ref))
+        F = Dict((parse(Int, r["origin"]), r["s32"]) => r for r in vp if r["configuration"] == rc)
+        (!isempty(F) && keys(F) == keys(U)) || (ok = false; push!(rows, Any[s, cid, rc, missing, "", missing, missing, Inf, missing, missing, Inf, false]); continue)
+        for k in sort(collect(keys(F)))
+            u = U[k]; f = F[k]; pf = numm(f["planned_2017_prices"]); rf = numm(f["ratio"])
+            dp = d(u[5], pf); dr = d(u[6], rf); okk = dp <= tol && dr <= tol; ok &= okk
+            push!(rows, Any[s, cid, rc, k[1], k[2], u[5], pf, dp, u[6], rf, dr, okk])
+        end
+    end
+    return rows, ok
+end
+const PP3U_EVAL_CHECK_HEADER = ["s", "configuration_U", "configuration_F6", "origin", "s32", "planned_rule", "planned_F6", "planned_relative_difference",
+                                "ratio_rule", "ratio_F6", "ratio_relative_difference", "passed"]
 
 """Evaluator of par. 5: production planned / observed, capacity of J° passed / F2 reference of the same variant (as PP3)."""
 function pp3u_evaluator!(ctx)

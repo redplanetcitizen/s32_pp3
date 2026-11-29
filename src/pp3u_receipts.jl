@@ -138,3 +138,142 @@ function write_receipt_pp3u_u1b(; repo::AbstractString = REPO_ROOT)
     write(joinpath(rdir, "ricevuta_U1b.md"), String(take!(io)))
     return Dict("commit" => head, "proof_commit" => proof_commit, "toy_solves" => length(reg), "checks" => (np, length(chk)), "files" => length(rows))
 end
+
+# ------------------------------------------------------------------------------------------------------------
+# Phase U2: conditions (1) and (3) of the approval of U1b, preregistration sealed with the fingerprints of the 130 files, draft of the
+# U3 authorization (not approved), receipt. No solve.
+
+const PP3U_U2_DIR = "receipts/PP3U/U2"
+const PP3U_U2_BASE = "478697725e1b148d30eadecb157538f5ece8aa6d"     # commit of the approved U1b delivery
+
+function build_pp3u_u2(; repo::AbstractString = REPO_ROOT)
+    head, dirty = git_state(repo); isempty(dirty) || error("U2 rifiutata: modifiche al codice non registrate ($(join(dirty, ", ")))")
+    pre = joinpath(repo, PP3U_PREREG); aut = joinpath(repo, PP3U_AUTH)
+    (isfile(pre) || isfile(aut)) && error("U2: preregistrazione o autorizzazione gia presenti")
+    started = now(UTC); pr = pp3u_prereg_draft(repo)
+    # (a) condition 1: evaluator against F6 at s = 0 and s = 1; condition 3: table without observed levels
+    rows, ok = pp3u_evaluator_check(repo, pr)
+    out = joinpath(repo, "data", "pp3u", "u2"); mkpath(out); write_csv(joinpath(out, "controllo_valutatore.csv"), PP3U_EVAL_CHECK_HEADER, rows)
+    ok || error("U2 non si chiude: il valutatore non riproduce i rapporti della F6 a s = 0 e s = 1 entro 1e-6 (data/pp3u/u2/controllo_valutatore.csv)")
+    h = pr["tables"]["valutatore_produzione"]
+    c3 = !any(c -> occursin("observed", c) || c == "difference", h)
+    c3 || error("U2 non si chiude: la tavola del valutatore contiene livelli osservati")
+    # (b) preregistration sealed
+    pr["meta"]["data"] = "2026-11-29"
+    pr["meta"]["riferimenti"] = Dict{String,Any}(
+        "tag_U1" => "s32-pp3-u-U1 (287636c2aae3487646a2b3d457c920670b0f2c04 -> 327649372c422313262c864c16a6b817cc90f77a)",
+        "tag_U1b" => "s32-pp3-u-U1b (17acb1d8f933481054a2de6eae407845745afe96 -> 58729dc72e18ff149914f5251acb3e930d322be8)",
+        "approvazione_U1b_sha256" => sha256_file(joinpath(repo, "receipts", "PP3U", "U1b", "approvazione_U1b.toml")),
+        "manifest_U1b_sha256" => sha256_file(joinpath(repo, "receipts", "PP3U", "U1b", "manifest_U1b.toml")),
+        "avvio_U2_sha256" => sha256_file(joinpath(repo, PP3U_U2_DIR, "avvio_U2.toml")))
+    runs = planned_runs_pp3u(pr); pr["run"] = runs
+    fp = fingerprints_pp3u(repo, head); nfp = sum(length(fp[k]) for k in ("code", "configs", "documents", "manifests"))
+    nfp == 130 || error("U2: i file nelle impronte sono $(nfp), non 130")
+    pr["fingerprints"] = fp
+    hdr = """
+    # Preregistrazione della U3 della linea S32-PP3-U (contract/S32_PP3_U_Contratto.md, par. 4, 5, 6 con l'emendamento U1b), fissata nella
+    # U2 il 29/11/2026 prima di qualsiasi risoluzione sui dati reali. Nessun parametro, tolleranza, misura o regola cambia dopo gli esiti.
+    # L'esecutore della U3 (run_pp3u_u3 in src/pp3u_run.jl) legge solo questo file, e solo con config/pp3u/u3_autorizzazione.toml
+    # approvato. Le sezioni real_data, solver, limits, tolerances, lex, scale, units, origins, iexo, sequence, chain, dependencies,
+    # outcomes, attribution, l3_informativeness e archive_rules sono quelle della preregistrazione sigillata della F6 di PP3 (identiche
+    # a C2 e C3). Griglia s = 0; 0,1; ...; 1; al piu 440 risoluzioni, un tentativo ciascuna, 60 secondi; piattaforma dichiarata in
+    # [platform]; elenco sigillato delle esecuzioni in [[run]]; impronte dei 130 file in [fingerprints].
+    """
+    open(pre, "w") do io; print(io, hdr); TOML.print(io, pr; sorted = true); end
+    # (c) draft of the U3 authorization, not approved
+    a = Dict{String,Any}("contratto" => "S32-PP3-U", "fase" => "U3", "approvata" => false, "stato" => "bozza, non approvata",
+                         "preregistration" => PP3U_PREREG, "preregistration_sha256" => sha256_file(pre), "data_bozza" => "2026-11-29",
+                         "nota" => "La U3 si esegue solo con approvata = true scritto dal committente, con una sua riga di autorizzazione registrata, e con la preregistrazione e le impronte invariate.")
+    open(aut, "w") do io
+        print(io, "# Autorizzazione della U3 della linea S32-PP3-U: BOZZA, NON APPROVATA. Con approvata diversa da true l'esecutore si ferma prima\n",
+              "# di costruire qualsiasi modello (pp3u_u3_authorization). Solo il committente puo approvarla.\n")
+        TOML.print(io, a; sorted = true)
+    end
+    # verification of the seal and of the guard (no model is built)
+    bad = check_fingerprints_pp3u(repo, TOML.parsefile(pre)["fingerprints"]); isempty(bad) || error("U2: impronte non valide: $(join(bad, ", "))")
+    eg = try pp3u_u3_authorization(repo); "nessun errore" catch x; sprint(showerror, x) end
+    occursin("approvata diversa da true", eg) || error("U2: il guardiano non si ferma sulla bozza: $(eg)")
+    # receipt and manifest
+    rdir = joinpath(repo, PP3U_U2_DIR); mkpath(rdir)
+    diffstat = readchomp(`git -C $repo diff --stat $PP3U_U2_BASE $head -- src scripts test config`)
+    difftxt = readchomp(`git -C $repo diff $PP3U_U2_BASE $head -- src scripts test config`)
+    outs = [Dict("path" => p, "sha256" => sha256_file(joinpath(repo, p))) for p in ("data/pp3u/u2/controllo_valutatore.csv", PP3U_PREREG, PP3U_AUTH)]
+    m = Dict{String,Any}("contract" => "S32-PP3-U", "phase" => "U2", "status" => "delivered_pending_approval", "git_head_at_build" => head,
+                         "real_data_solves" => 0, "toy_solves" => 0, "outputs" => outs, "fingerprinted_files" => nfp, "planned_runs" => length(runs),
+                         "started_utc" => string(started), "finished_utc" => string(now(UTC)))
+    open(io -> TOML.print(io, m; sorted = true), joinpath(rdir, "manifest_U2.toml"), "w")
+    nrow = length(rows); worst(i) = maximum(r[i] for r in rows)
+    io = IOBuffer(); w(x...) = println(io, x...)
+    w("# Ricevuta della fase U2 — preregistrazione e bozza dell'autorizzazione U3 (linea S32-PP3-U)")
+    w()
+    w("**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna risoluzione: né sui dati reali né sul giocattolo. Avvio della U2 e chiarimento ",
+      "a U1b del committente del 29/11/2026 alla lettera in `receipts/PP3U/U2/avvio_U2.toml`. Costruita dal commit `$(head[1:12])`. Tag `s32-pp3-F6` ",
+      "(oggetto `4b3171f`, commit `ef89bf8`) e `main` (`ef89bf8`) verificati invariati all'avvio, in locale e sul remoto.")
+    w()
+    w("## 1. Tag locali (punto 1)")
+    w()
+    w("Dopo il push del committente, i tag locali sono quelli remoti, scaricati; nessuna modifica al remoto (riga 17 del registro dei push): ",
+      "`s32-pp3-u-U1` = `287636c` → `3276493` (era già il remoto, riscaricato invariato); `s32-pp3-u-U1b` = `17acb1d` → `58729dc` (il locale `2923dda` è cancellato).")
+    w()
+    w("## 2. Condizioni (1) e (3) dell'approvazione U1b, prima delle impronte")
+    w()
+    w("**Condizione (1), superata.** Senza risoluzioni: il valutatore della linea U (`eval_production_u` con il riferimento delle tavole F6 di C2) è ",
+      "alimentato con la produzione pianificata di C2 (per s = 0) e di C3 (per s = 1) della F6 (`settori.csv`, anno τ+1); pianificata a prezzi 2017 e rapporto ",
+      "piano/osservato confrontati con `valutatore_produzione.csv` della F6 per la stessa configurazione, a ogni origine e gruppo. **$(count(r -> r[end] === true, rows)) ",
+      "confronti superati su $(nrow)** (160 per s = 0 contro C2, 160 per s = 1 contro C3); scarto relativo massimo $(round(worst(8); sigdigits = 3)) sulla pianificata e ",
+      "$(round(worst(11); sigdigits = 3)) sul rapporto, contro una tolleranza di 1e-6. Per s = 0 la prova è un'identità (x_U = x_C2); per s = 1 verifica la ",
+      "derivazione (x_C3 / x_C2 con il livello di prezzo di C2). Dettaglio in `data/pp3u/u2/controllo_valutatore.csv`. La derivazione si dichiarerà nel rapporto U3 ",
+      "(preregistrazione, `evaluator.derivation_declared_in_report`).")
+    w()
+    w("**Condizione (3), applicata.** La tavola `valutatore_produzione` di U3 ha le colonne `", join(h, "`, `"), "`: niente osservata né differenza. ",
+      "Nota: dalla pianificata e dal rapporto l'osservata si ricava come pianificata / rapporto; la condizione chiede esattamente queste due colonne e così è fatto.")
+    w()
+    w("**Modifiche rispetto al commit `4786977`** (consegna U1b approvata) in `src`, `scripts`, `test`, `config` (la preregistrazione e l'autorizzazione ",
+      "sono nuove e si descrivono nelle sezioni 3 e 4):")
+    w()
+    w("```")
+    w(diffstat)
+    w("```")
+    w()
+    w("- `src/pp3u_run.jl`: sezione `evaluator` della preregistrazione con il controllo e la regola della tavola; sezione `report` con il grafico di λ(s) ",
+      "(tutti i valori di s e tutte le origini, senza selezione: condizione 4); `eval_production_u` senza osservata e differenza; nuova `pp3u_evaluator_check`.")
+    w("- `src/pp3u_receipts.jl`: costruzione della U2 (questa ricevuta).")
+    w("- `test/runtests_pp3u_u1b.jl`: intestazione attesa della tavola del valutatore; guardiano con la bozza dell'autorizzazione presente. `test/runtests_pp3u_u2.jl`: nuove prove.")
+    w()
+    w("```diff")
+    w(difftxt)
+    w("```")
+    w()
+    w("## 3. Preregistrazione (`$(PP3U_PREREG)`, SHA-256 `$(sha256_file(pre))`)")
+    w()
+    w("- Griglia s = ", join(pr["grid"]["s"], "; "), "; configurazioni `U_s0.0` … `U_s1.0` (W = 2, f^exo C2/C3, L3 lessicografico, coppie centrali).")
+    w("- **Al più $(pr["budget"]["total"]) risoluzioni**, un tentativo ciascuna (`solver.attempts` = $(pr["solver"]["attempts"])), **$(pr["solver"]["time_limit_seconds"]) secondi** ",
+      "(`solver.time_limit_seconds`), opzioni di HiGHS della F6 di PP3 (IPX, crossover, presolve spento, tolleranze 1e-8/1e-9, seme 0, un thread); nessuna riallocazione.")
+    w("- Piattaforma dichiarata: $(pr["platform"]["system"]), Julia $(pr["platform"]["julia"]), HiGHS_jll $(pr["platform"]["highs_jll"]). La prova ponte vale anche come prova di piattaforma (`bridge.platform_rule`).")
+    w("- Prova ponte: s = 0 contro C2, s = 1 contro C3 delle tavole F6, λ e L2 entro 1e-6 a ogni origine; se non è superata la U3 si ferma.")
+    w("- Ordine: catene di s = 0 e s = 1, poi s crescente. Elenco sigillato di $(length(runs)) esecuzioni in `[[run]]` (uguale a `planned_runs_pp3u`).")
+    w("- **Impronte di $(nfp) file** ($(length(fp["code"])) di codice, $(length(fp["configs"])) di configurazione, $(length(fp["documents"])) documenti, $(length(fp["manifests"])) manifest): ",
+      "gli stessi percorsi dei 130 di `impronte_da_fissare_U2.csv` della U1b; cambiano le impronte di `src/pp3u_run.jl` e `src/pp3u_receipts.jl` (sezione 2). ",
+      "Runtime: Julia $(fp["julia"]), HiGHS $(fp["highs_runtime"]), HiGHS.jl $(fp["highs_jl"]), HiGHS_jll $(fp["highs_jll"]). L'approvazione U1b, il manifest U1b e l'avvio della U2 ",
+      "non sono fra i 130: le loro impronte sono in `meta.riferimenti`. Verifica del sigillo sul repository: nessuna differenza.")
+    w()
+    w("## 4. Bozza dell'autorizzazione U3 (`$(PP3U_AUTH)`, SHA-256 `$(sha256_file(aut))`)")
+    w()
+    w("`approvata = false`, stato «bozza, non approvata»; cita la preregistrazione con la sua impronta. Verificato senza costruire modelli: ",
+      "`pp3u_u3_authorization` si ferma con «$(first(eg, 110))».")
+    w()
+    w("## 5. Push della fase")
+    w()
+    for r in read_csv_dicts(joinpath(repo, "receipts", "PP3U", "registro_push.csv"))
+        r["fase"] == "U2" && w("- n. $(r["n"]), `$(r["riferimento"])`, $(r["commit"]): $(r["nota"])")
+    end
+    w()
+    w("## 6. Riproduzione")
+    w()
+    w("`julia --project=. -e 'using S32PP2; S32PP2.build_pp3u_u2()'` su albero pulito, senza preregistrazione né autorizzazione presenti (nessun file ",
+      "di script nuovo, per non cambiare l'insieme dei 130 file). Prove: `julia --project=. test/runtests_pp3u_u2.jl` e `test/runtests_pp3u_u1b.jl` ",
+      "(risolutore bloccato).")
+    write(joinpath(rdir, "ricevuta_U2.md"), String(take!(io)))
+    return Dict("commit" => head, "check" => (count(r -> r[end] === true, rows), nrow), "fingerprints" => nfp, "runs" => length(runs),
+                "prereg_sha256" => sha256_file(pre), "auth_sha256" => sha256_file(aut))
+end

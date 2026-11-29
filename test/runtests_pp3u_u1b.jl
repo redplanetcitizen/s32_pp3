@@ -32,7 +32,9 @@ end
     @test pr["budget"]["total"] == 440 && pr["budget"]["per_chain"] == 40 && pr["order"]["s"][1:2] == [0.0, 1.0]
     @test pr["platform"] == Dict("system" => "Ubuntu 24.04", "julia" => "1.12.7", "highs_jll" => "1.15.1+3")
     @test pr["outputs"]["monotonicity_assumed"] === false && pr["outputs"]["interpolation"] === false
-    for k in ("esiti", "certificazioni", "attribuzione", "settori", "valutatore_produzione", "valutatore_capacita_J0"); @test pr["tables"][k] == p6["tables"][k]; end
+    for k in ("esiti", "certificazioni", "attribuzione", "settori", "valutatore_capacita_J0"); @test pr["tables"][k] == p6["tables"][k]; end
+    # condizione 3 dell'approvazione U1b (U2): tavola del valutatore senza livelli osservati
+    @test pr["tables"]["valutatore_produzione"] == ["configuration", "origin", "year", "s32", "planned_2017_prices", "ratio"]
 end
 
 @testset "Esecuzioni pianificate" begin
@@ -48,7 +50,8 @@ end
 end
 
 @testset "Guardiano: nessuna risoluzione sui dati reali senza U3" begin
-    @test !isfile(joinpath(REPOU, SU.PP3U_AUTH)) && !isfile(joinpath(REPOU, SU.PP3U_PREREG))
+    # prima della U2 l'autorizzazione non esiste; dalla U2 esiste come bozza con approvata = false: in entrambi i casi si ferma
+    @test !isfile(joinpath(REPOU, SU.PP3U_AUTH)) || TOML.parsefile(joinpath(REPOU, SU.PP3U_AUTH))["approvata"] === false
     e = try SU.run_pp3u_u3(); "nessun errore" catch x; sprint(showerror, x) end
     @test occursin("U3 non autorizzata", e) && occursin("nessun modello costruito", e)
     @test !isdir(joinpath(REPOU, "data", "pp3u", "u3")) && !isdir(joinpath(REPOU, "receipts", "PP3U", "U3"))
