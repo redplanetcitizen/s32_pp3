@@ -1,0 +1,198 @@
+[toy_budget]
+max_solves = 40
+
+[tables]
+stato_esecuzioni = ["run_id", "group", "configuration", "origin", "level", "status", "detail"]
+aggregati = ["configuration", "origin", "year", "level", "lambda", "unsupported_share", "L2_objective", "hours_million", "H_million", "hours_over_H", "investment_total", "imports_total", "B_est"]
+intervallo_lambda_1 = ["origin", "s_low", "s_high", "lambda_low", "lambda_high", "kind"]
+errori = ["configuration", "origin", "error"]
+round_L3 = ["configuration", "origin", "round", "s", "free_before", "fixed_now", "free_after", "ymax", "stop", "s_star_round1", "s0_round1", "class_round1"]
+monotonia = ["origin", "values", "nondecreasing", "decreases", "detail"]
+cambio_riga = ["origin", "s_from", "s_to", "row_from", "row_to"]
+consumo = ["configuration", "origin", "year", "s32", "c_households", "chat_households", "c_government", "chat_government", "gap_from_forecast_households", "gap_from_forecast_government", "lambda", "unsupported_share"]
+valutatore_produzione = ["configuration", "origin", "year", "s32", "planned_2017_prices", "observed_2017_prices", "ratio", "difference"]
+lambda_s = ["s", "variant", "configuration", "origin", "outcome", "complete", "certified_L1", "lambda", "unsupported_share", "L2_objective"]
+certificazioni = ["group", "configuration", "origin", "run_id", "level", "round", "outcome", "status", "certified", "objective", "primal_residual_scaled", "dual_residual_scaled", "relative_gap", "complementarity_scaled", "primal_residual_original", "primal_row_max", "dual_column_max", "max_abs_ax_minus_solver_activity", "seconds", "rows", "columns", "nonzeros", "min_abs", "max_abs", "out_of_limits"]
+prova_ponte = ["s", "configuration_U", "configuration_reference", "origin", "lambda", "lambda_reference", "lambda_relative_difference", "L2", "L2_reference", "L2_relative_difference", "certified_U", "certified_reference", "result"]
+valutatore_capacita_J0 = ["configuration", "variant", "origin", "year_end", "s32", "C_plan_prices_tau_plus_1", "C_reference_F2", "ratio", "difference"]
+settori = ["configuration", "origin", "year", "s32", "set", "x", "hours_million", "A", "F", "J", "I_exo", "C_next", "capacity_left_terminal", "terminal_requirement"]
+esiti = ["configuration", "origin", "outcome", "complete", "lambda", "unsupported_share", "L2_objective", "l3_rounds", "l3_stop", "L4"]
+riga_principale = ["s", "origin", "family", "label", "parameter", "S", "class", "limiting_rows"]
+attribuzione = ["configuration", "origin", "level", "family", "label", "parameter", "S", "G", "slack", "shadow", "class"]
+prime10 = ["run_id", "kind", "rank", "name", "family", "value_scaled", "value_original"]
+
+[chain]
+first_origin_capacity = "raccordo_dicembre_2014_J_star_e_apertura_2014_F2_J0"
+conversion = "fattori_Fisher_F2"
+solution_passed = "ultimo_livello_eseguito_e_certificato"
+
+[attribution]
+active_relative = 1.0e-7
+sensitivity_nonzero = 1.0e-6
+small_row_million = 1.0
+level = "L1"
+
+[scale]
+normalize_v9 = true
+money_divisor = 1000.0
+
+[bridge]
+reference_outcomes = "receipts/PP3/F5/prova_giocattolo/tavole/esiti.csv"
+reference_certifications = "receipts/PP3/F5/prova_giocattolo/tavole/certificazioni.csv"
+platform_rule = "un esito certificato in F6 e non certificato in U3 si registra (non_certificata_in_U3), senza cambiare parametri; la prova non e superata"
+measures = ["lambda", "L2"]
+relative_tolerance = 1.0e-6
+stop_on_failure = true
+
+    [[bridge.pairs]]
+    reference_configuration = "C2"
+    s = 0.0
+    [[bridge.pairs]]
+    reference_configuration = "C3"
+    s = 1.0
+
+[limits]
+infinite_cost = 1.0e20
+small_matrix_value = 1.0e-9
+large_matrix_value = 1.0e15
+infinite_bound = 1.0e20
+
+[real_data]
+solve_authorized = false
+
+[dependencies]
+restart_from_observed_capacity = false
+not_reached_status = "non_eseguita"
+dependent_status = "non_valutabile_per_dipendenza"
+blocked_status = "non_valutabile_scheda_non_approvata"
+reallocate = false
+
+[[configuration]]
+j0 = "s0.0"
+W = 1
+id = "U_s0.0"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+[[configuration]]
+j0 = "s0.3"
+W = 1
+id = "U_s0.3"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+[[configuration]]
+j0 = "s0.6"
+W = 1
+id = "U_s0.6"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+[[configuration]]
+j0 = "s1.0"
+W = 1
+id = "U_s1.0"
+pairs = "central"
+l3 = "lex"
+fexo = "C2"
+
+[outputs]
+lambda_reaches_one_tolerance = 1.0e-6
+interpolation = false
+monotonicity_assumed = false
+limiting_row = "prima riga di classe limitante dell'attribuzione L1 (|S| decrescente)"
+
+[platform]
+julia = "1.12.7"
+highs_jll = "1.15.1+3"
+system = "Ubuntu 24.04"
+
+[solver]
+attempts = 1
+time_limit_seconds = 60.0
+
+    [solver.highs_options]
+    random_seed = 0
+    presolve = "off"
+    threads = 1
+    primal_feasibility_tolerance = 1.0e-9
+    dual_feasibility_tolerance = 1.0e-9
+    solver = "ipx"
+    run_crossover = "on"
+    ipm_optimality_tolerance = 1.0e-8
+
+[iexo.HSG]
+component = "abitativo"
+
+[iexo.GOV]
+all_columns = ["F06S", "F06E", "F06N", "F07S", "F07E", "F07N", "F10S", "F10E", "F10N"]
+component = "investimento_pubblico"
+es_columns = ["F06S", "F06E", "F07S", "F07E", "F10S", "F10E"]
+
+[archive_rules]
+by_outcome = ["rifiutato", "ottimo", "inammissibile", "altro"]
+
+[sequence]
+levels_pp2 = ["L1", "L2", "L3", "L4"]
+l4_without_free_rows = "non_eseguito_nessuna_riga_libera"
+levels_lex = ["L1", "L2", "L3r1", "L3r2", "L3r3", "L3r4", "L3r5", "L4"]
+l3_stop_reasons = ["nessuna_riga_libera", "dual_identification_failed", "cinque_round"]
+
+[tolerances]
+dual_residual_scaled = 1.0e-7
+farkas = 1.0e-7
+epsilon_absolute = 1.0e-9
+primal_residual_scaled = 1.0e-7
+epsilon_relative = 1.0e-7
+complementarity_scaled = 1.0e-7
+relative_gap = 1.0e-7
+
+[lex]
+dual_threshold = 1.0e-9
+max_rounds = 5
+
+[outcomes]
+lambda_classification = 1.0e-6
+classes = ["previsione_sostenuta", "sostegno_parziale", "sostegno_nullo", "inammissibile", "fallimento_numerico", "rifiutato", "non_valutabile_per_dipendenza", "non_eseguita"]
+infeasible_requires_verified_farkas = true
+
+[grid]
+s = [0.0, 0.3, 0.6, 1.0]
+
+[budget]
+per_chain = 16
+total = 64
+reallocate = false
+
+[units.milioni]
+normalize_v9 = false
+money_divisor = 1.0
+
+[evaluator]
+production_reference_tables = ["receipts/PP3/F5/prova_giocattolo/tavole/settori.csv", "receipts/PP3/F5/prova_giocattolo/tavole/valutatore_produzione.csv"]
+capacity_reference = "data/pp3u/f2/capacita_J0.csv"
+production_rule = "pianificata a prezzi 2017 = pianificata di riferimento x x_U / x_rif (stesso gruppo, origine e anno); osservata dalla tavola F6"
+production_reference_configuration = "C2"
+
+[meta]
+base_tag = "s32-pp3-F6"
+contract_sha256 = "8bf5679ada7f3e4ca9d766e162c59a5bb1f53f6b2d4852c155144cd1e0a58a79"
+contratto = "S32-PP3-U"
+base_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+sezioni_da_PP3 = "real_data, solver, limits, tolerances, lex, scale, units, origins, iexo, sequence, chain, dependencies, outcomes, attribution, l3_informativeness, archive_rules: copiate da config/pp3/f6_preregistrazione.toml"
+fase = "U1b_prova_giocattolo"
+
+[order]
+s = [0.0, 1.0, 0.3, 0.6]
+
+[paths]
+out = "/home/user/s32_pp3_u/receipts/PP3U/U1b/giocattolo/tavole"
+archive = "/home/user/s32_pp3_u/receipts/PP3U/U1b/giocattolo/tavole/archivio"
+register = "/home/user/s32_pp3_u/receipts/PP3U/U1b/giocattolo/registro_risoluzioni_giocattolo_U1b.csv"
+
+[origins]
+years = [1, 2]
+
+[l3_informativeness]
+rule = "s0 = s* + sum_k y_k eps_k sulle righe keep_L1, keep_L2; non informativo se s0 <= max(1e-9, 1e-7 |s*|)"
+round = 1

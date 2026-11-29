@@ -1,0 +1,9 @@
+s,origin,family,label,parameter,S,class,limiting_rows
+0,1,V3o,B,C_apertura,0.8,limitante,1
+0,2,,,,,nessuna_riga_limitante,0
+0.3,1,V3o,B,C_apertura,0.8791208791208791,limitante,1
+0.3,2,,,,,nessuna_riga_limitante,0
+0.6,1,V3o,B,C_apertura,0.975609756097561,limitante,1
+0.6,2,,,,,nessuna_riga_limitante,0
+1,1,,,,,nessuna_riga_limitante,0
+1,2,,,,,nessuna_riga_limitante,0

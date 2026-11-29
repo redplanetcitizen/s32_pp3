@@ -1,0 +1,9 @@
+s,variant,configuration,origin,outcome,complete,certified_L1,lambda,unsupported_share,L2_objective
+0,s0.0,U_s0.0,1,sostegno_parziale,true,true,0.8,0.19999999999999996,1.8
+0,s0.0,U_s0.0,2,previsione_sostenuta,true,true,1,0,2
+0.3,s0.3,U_s0.3,1,sostegno_parziale,true,true,0.8791208791208791,0.1208791208791209,1.879120879120879
+0.3,s0.3,U_s0.3,2,previsione_sostenuta,true,true,1,0,2
+0.6,s0.6,U_s0.6,1,sostegno_parziale,true,true,0.975609756097561,0.024390243902439046,1.975609756097561
+0.6,s0.6,U_s0.6,2,previsione_sostenuta,true,true,1,0,2
+1,s1.0,U_s1.0,1,previsione_sostenuta,true,true,1,0,2
+1,s1.0,U_s1.0,2,previsione_sostenuta,true,true,1,0,2

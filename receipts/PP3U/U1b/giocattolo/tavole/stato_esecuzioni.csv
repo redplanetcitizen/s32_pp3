@@ -1,0 +1,65 @@
+run_id,group,configuration,origin,level,status,detail
+U_s0.0.1.L1,prova_ponte,U_s0.0,1,L1,OPTIMAL,certificata
+U_s0.0.1.L2,prova_ponte,U_s0.0,1,L2,OPTIMAL,certificata
+U_s0.0.1.L3r1,prova_ponte,U_s0.0,1,L3r1,OPTIMAL,certificata
+U_s0.0.1.L3r2,prova_ponte,U_s0.0,1,L3r2,OPTIMAL,certificata
+U_s0.0.1.L3r3,prova_ponte,U_s0.0,1,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.1.L3r4,prova_ponte,U_s0.0,1,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.1.L3r5,prova_ponte,U_s0.0,1,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.1.L4,prova_ponte,U_s0.0,1,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.2.L1,prova_ponte,U_s0.0,2,L1,OPTIMAL,certificata
+U_s0.0.2.L2,prova_ponte,U_s0.0,2,L2,OPTIMAL,certificata
+U_s0.0.2.L3r1,prova_ponte,U_s0.0,2,L3r1,OPTIMAL,certificata
+U_s0.0.2.L3r2,prova_ponte,U_s0.0,2,L3r2,OPTIMAL,certificata
+U_s0.0.2.L3r3,prova_ponte,U_s0.0,2,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.2.L3r4,prova_ponte,U_s0.0,2,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.2.L3r5,prova_ponte,U_s0.0,2,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.0.2.L4,prova_ponte,U_s0.0,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.1.L1,prova_ponte,U_s1.0,1,L1,OPTIMAL,certificata
+U_s1.0.1.L2,prova_ponte,U_s1.0,1,L2,OPTIMAL,certificata
+U_s1.0.1.L3r1,prova_ponte,U_s1.0,1,L3r1,OPTIMAL,certificata
+U_s1.0.1.L3r2,prova_ponte,U_s1.0,1,L3r2,OPTIMAL,certificata
+U_s1.0.1.L3r3,prova_ponte,U_s1.0,1,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.1.L3r4,prova_ponte,U_s1.0,1,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.1.L3r5,prova_ponte,U_s1.0,1,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.1.L4,prova_ponte,U_s1.0,1,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.2.L1,prova_ponte,U_s1.0,2,L1,OPTIMAL,certificata
+U_s1.0.2.L2,prova_ponte,U_s1.0,2,L2,OPTIMAL,certificata
+U_s1.0.2.L3r1,prova_ponte,U_s1.0,2,L3r1,OPTIMAL,certificata
+U_s1.0.2.L3r2,prova_ponte,U_s1.0,2,L3r2,OPTIMAL,certificata
+U_s1.0.2.L3r3,prova_ponte,U_s1.0,2,L3r3,OPTIMAL,certificata
+U_s1.0.2.L3r4,prova_ponte,U_s1.0,2,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.2.L3r5,prova_ponte,U_s1.0,2,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s1.0.2.L4,prova_ponte,U_s1.0,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.1.L1,catene,U_s0.3,1,L1,OPTIMAL,certificata
+U_s0.3.1.L2,catene,U_s0.3,1,L2,OPTIMAL,certificata
+U_s0.3.1.L3r1,catene,U_s0.3,1,L3r1,OPTIMAL,certificata
+U_s0.3.1.L3r2,catene,U_s0.3,1,L3r2,OPTIMAL,certificata
+U_s0.3.1.L3r3,catene,U_s0.3,1,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.1.L3r4,catene,U_s0.3,1,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.1.L3r5,catene,U_s0.3,1,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.1.L4,catene,U_s0.3,1,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.2.L1,catene,U_s0.3,2,L1,OPTIMAL,certificata
+U_s0.3.2.L2,catene,U_s0.3,2,L2,OPTIMAL,certificata
+U_s0.3.2.L3r1,catene,U_s0.3,2,L3r1,OPTIMAL,certificata
+U_s0.3.2.L3r2,catene,U_s0.3,2,L3r2,OPTIMAL,certificata
+U_s0.3.2.L3r3,catene,U_s0.3,2,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.2.L3r4,catene,U_s0.3,2,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.2.L3r5,catene,U_s0.3,2,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.3.2.L4,catene,U_s0.3,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.1.L1,catene,U_s0.6,1,L1,OPTIMAL,certificata
+U_s0.6.1.L2,catene,U_s0.6,1,L2,OPTIMAL,certificata
+U_s0.6.1.L3r1,catene,U_s0.6,1,L3r1,OPTIMAL,certificata
+U_s0.6.1.L3r2,catene,U_s0.6,1,L3r2,OPTIMAL,certificata
+U_s0.6.1.L3r3,catene,U_s0.6,1,L3r3,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.1.L3r4,catene,U_s0.6,1,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.1.L3r5,catene,U_s0.6,1,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.1.L4,catene,U_s0.6,1,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.2.L1,catene,U_s0.6,2,L1,OPTIMAL,certificata
+U_s0.6.2.L2,catene,U_s0.6,2,L2,OPTIMAL,certificata
+U_s0.6.2.L3r1,catene,U_s0.6,2,L3r1,OPTIMAL,certificata
+U_s0.6.2.L3r2,catene,U_s0.6,2,L3r2,OPTIMAL,certificata
+U_s0.6.2.L3r3,catene,U_s0.6,2,L3r3,OPTIMAL,certificata
+U_s0.6.2.L3r4,catene,U_s0.6,2,L3r4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.2.L3r5,catene,U_s0.6,2,L3r5,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)
+U_s0.6.2.L4,catene,U_s0.6,2,L4,non_necessaria,regola d'arresto della sequenza (round del L3 o L4 senza righe libere)

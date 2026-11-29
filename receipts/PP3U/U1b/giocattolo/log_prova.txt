@@ -1,0 +1,4 @@
+Prova U1b sul giocattolo. Commit 5b30aac276243b6dcbaa5b6aca9639db08c6b1e3. Inizio 2026-11-29T10:57:56.209, fine 2026-11-29T10:58:19.763.
+Risoluzioni nel registro: 34 su un tetto di 40; pianificate al piu 64.
+Prova ponte: superata. Controlli contro le soluzioni a mano: 33 su 33.
+Julia 1.12.7; HiGHS 1.15.1.

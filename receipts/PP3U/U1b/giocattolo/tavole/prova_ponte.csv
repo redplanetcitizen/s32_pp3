@@ -1,0 +1,5 @@
+s,configuration_U,configuration_reference,origin,lambda,lambda_reference,lambda_relative_difference,L2,L2_reference,L2_relative_difference,certified_U,certified_reference,result
+0,U_s0.0,C2,1,0.8,0.8,0,1.8,1.8,0,true,true,superata
+0,U_s0.0,C2,2,1,1,0,2,2,0,true,true,superata
+1,U_s1.0,C3,1,1,1,0,2,2,0,true,true,superata
+1,U_s1.0,C3,2,1,1,0,2,2,0,true,true,superata

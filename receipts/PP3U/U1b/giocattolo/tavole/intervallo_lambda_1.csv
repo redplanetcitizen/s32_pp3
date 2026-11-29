@@ -1,0 +1,3 @@
+origin,s_low,s_high,lambda_low,lambda_high,kind
+1,0.6,1,0.975609756097561,1,intervallo
+2,0,0,1,1,gia_a_s_minimo

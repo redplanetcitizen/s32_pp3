@@ -1,0 +1,9 @@
+configuration,origin,outcome,complete,lambda,unsupported_share,L2_objective,l3_rounds,l3_stop,L4
+U_s0.0,1,sostegno_parziale,true,0.8,0.19999999999999996,1.8,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s0.0,2,previsione_sostenuta,true,1,0,2,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s1.0,1,previsione_sostenuta,true,1,0,2,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s1.0,2,previsione_sostenuta,true,1,0,2,3,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s0.3,1,sostegno_parziale,true,0.8791208791208791,0.1208791208791209,1.879120879120879,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s0.3,2,previsione_sostenuta,true,1,0,2,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s0.6,1,sostegno_parziale,true,0.975609756097561,0.024390243902439046,1.975609756097561,2,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
+U_s0.6,2,previsione_sostenuta,true,1,0,2,3,nessuna_riga_libera,non_eseguito_nessuna_riga_libera
