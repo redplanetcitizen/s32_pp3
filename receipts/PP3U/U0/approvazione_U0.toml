@@ -1,0 +1,22 @@
+# Approvazione della fase U0 della linea S32-PP3-U, riportata alla lettera dal messaggio del committente del 29/11/2026.
+# Il testo del contratto e in contract/S32_PP3_U_Contratto.md, alla lettera come approvato (l'intestazione "Bozza ... non
+# autorizza alcuna esecuzione" e parte del testo approvato e non e stata modificata; vale questa approvazione).
+fase = "U0"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+base_tag = "s32-pp3-F6"
+base_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+contract_sha256 = "8bf5679ada7f3e4ca9d766e162c59a5bb1f53f6b2d4852c155144cd1e0a58a79"
+testo = """
+il seguente documento e' approvato per l'esecuzione
+"""
+lettura_dell_esecutore = """
+Approvazione di U0 (la proposta diventa contratto) e avvio di U1 (codice e prove senza solve sui dati reali). Il par. 6 chiede
+un'approvazione scritta per ciascuna fase: U2 (preregistrazione e autorizzazione) e U3 (prova ponte e catene) non sono
+autorizzate da questo testo. Lettura comunicata al committente il 29/11/2026, senza obiezioni.
+"""
+repository = """
+Repository proposto: motore_piano\\s32_pp3_u. Il repository e stato pubblicato dal committente su GitHub come
+redplanetcitizen/s32_pp3 (tag s32-pp3-F6 = ef89bf8 verificato); la linea U lavora sul ramo s32-pp3-u, main e i tag di
+PP3 restano invariati (sola lettura).
+"""

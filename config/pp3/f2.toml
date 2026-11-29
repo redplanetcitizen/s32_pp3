@@ -24,6 +24,10 @@ pilot_origins = [2017, 2018]
 
 [variants]
 names = ["prudente", "ampia"]       # u = 1; u = B50001 media annua / 100 (C2 e C3)
+# S32-PP3-U (par. 2, 3): u = 1 - s (1 - B50001 media annua / 100); s = 0 coincide con prudente (C2), s = 1 con ampia (C3).
+# La griglia di s della linea U e in config/pp3u/u.toml; qui restano le due varianti di PP3.
+s = [0.0, 1.0]
+terminal = { C2 = "prudente", C3 = "ampia" }   # variante dei parametri di J° nel terminale G_k di ciascun insieme f^exo
 utilization_series = "B50001"
 utl_series = "G2211A2"
 

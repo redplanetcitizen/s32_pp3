@@ -10,7 +10,8 @@ parents_of(cls, g) = sort([p for p in keys(cls.split_detail) if g in split_group
 """Verify a derived package against the output fingerprints of its manifest."""
 function verify_outputs(repo, manifest_rel, key)
     m = TOML.parsefile(joinpath(repo, manifest_rel))
-    bad = [o["path"] for o in m[key] if sha256_file(joinpath(repo, o["path"])) != o["sha256"]]
+    # manifests written on Windows carry backslashes: "/" is valid on both systems
+    bad = [o["path"] for o in m[key] if sha256_file(joinpath(repo, replace(o["path"], "\\" => "/"))) != o["sha256"]]
     isempty(bad) || error("$manifest_rel: outputs differ from the manifest: $(join(bad, ", "))")
     return m
 end

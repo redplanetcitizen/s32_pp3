@@ -61,7 +61,8 @@ function assemble_pp3(repo, reader, cls, pr2, cfg3, D, cid, tau; Cstar = nothing
     Iexo = [[g == "GOV" ? prev(cfg3["iexo"]["GOV"]["component"], t) * es : g == "HSG" ? prev(cfg3["iexo"]["HSG"]["component"], t) : 0.0 for g in j0] for t in 1:W]
     # Terminal (F2 parts of the set and window; K = J* for C0 and C1, J* and J° for C2 and C3)
     tset = fset == "C2" || fset == "C3" ? fset : fset
-    tp = [r for r in D["term"] if r["origin"] == string(tau) && r["fexo_set"] == tset && r["W"] == string(W)]
+    # line S32-PP3-U: its terminal table has one block per variant of J° (column variant); the tables of PP3 have none
+    tp = [r for r in D["term"] if r["origin"] == string(tau) && r["fexo_set"] == tset && r["W"] == string(W) && get(r, "variant", v) == v]
     part(p, g; k = "") = num(only(r["value"] for r in tp if r["part"] == p && r["s32"] == g && r["capacity_sector_k"] == k))
     Cref = Dict{String,Float64}(); for (k, j) in enumerate(jstar); Cref[j] = base.C[k]; end; for (k, j) in enumerate(j0); Cref[j] = C0open[k]; end
     Ks = vcat(jstar, j0)

@@ -10,6 +10,16 @@ const PP3F2_CARDS = Vector{Vector{Any}}()
 
 num0(s) = s == "" ? missing : parse(Float64, s)
 
+# u-dependent parameters of the 20 groups of J° (UTL excluded), shared by the F2 of S32-PP3 and by the line S32-PP3-U (par. 2, 3).
+"""u of the 20 groups of J° for the share s of the capacity margin of the total industry: u = 1 - s (1 - u_G17). s = 0: u = 1 (C2)."""
+u_share(s::Real, uG17::Real) = 1 - s * (1 - uG17)
+"""Reference capacity C^rif_{tau+1} = (x/u) Kq(end tau)/Kq(end tau-1) and capacity in service x/u (F2 of PP3, step 1-3)."""
+j0_capacity(x, u, kq) = (Crif = (x / u) * kq, Cserv = x / u)
+"""(kappa, d) of the pairs of the F2 of PP2: kappa = K_ES(end tau) / C^rif; d = 1 - (C^rif - J/kappa) / C_serv."""
+kappa_d_pair(K, J, Crif, Cserv) = (kap = K / Crif; (kap, 1 - (Crif - J / kap) / Cserv))
+"""Terminal part G_k of a private group k of J°: L D (1 - s) pi_k d_k kappa_k (m_k = 0, maintenance in B; F2 of PP3, step 7)."""
+gk_j0(L, D, s, pik, kap, d) = L * D * ((1 .- s) .* (pik .* (d * kap)))
+
 """Fisher price factor t -> t+1 over components (index P, weight w) with Laspeyres and Paasche, as capacity_price_factors of PP2."""
 function fisher_components(comps, t)
     any(c -> any(ismissing, (c.P[t], c.P[t + 1], c.w[t], c.w[t + 1])), comps) && return (missing, missing, missing)
@@ -120,7 +130,8 @@ function build_pp3_f2(; repo::AbstractString = REPO_ROOT)
     g17a = Dict((r["series"], parse(Int, r["year"])) => r for r in rd("data/pp3/f0/g17_annuale.csv"))
     g17m = Dict((r["series"], parse(Int, r["year"]), parse(Int, r["month"])) => r for r in rd("data/pp3/f0/g17_mensile.csv"))
     useries = cfg["variants"]["utilization_series"]; userie = cfg["variants"]["utl_series"]
-    u_of(v, y) = v == "prudente" ? 1.0 : parse(Float64, g17a[(useries, y)]["utilization_percent_mean"]) / 100
+    svar = Dict(zip(V, Float64.(cfg["variants"]["s"]))); length(svar) == length(V) || error("variants: one s per name required")
+    u_of(v, y) = u_share(svar[v], parse(Float64, g17a[(useries, y)]["utilization_percent_mean"]) / 100)
     xg(g, y) = parse(Float64, v2[(y, g)]["industry_output_x"])
     kqr(g, y) = fav(g, "ES", y, "quantity_index_2013_100") / fav(g, "ES", y - 1, "quantity_index_2013_100")
 
@@ -138,8 +149,8 @@ function build_pp3_f2(; repo::AbstractString = REPO_ROOT)
         for v in V
             Cap[(tau, v, utl)] = (Crif = Co, Cserv = Cs, u = missing, kq = missing, x = xu)
             for g in j20
-                u = u_of(v, tau); x = xg(g, tau); k = kqr(g, tau)
-                Cap[(tau, v, g)] = (Crif = (x / u) * k, Cserv = x / u, u = u, kq = k, x = x)
+                u = u_of(v, tau); x = xg(g, tau); k = kqr(g, tau); cc = j0_capacity(x, u, k)
+                Cap[(tau, v, g)] = (Crif = cc.Crif, Cserv = cc.Cserv, u = u, kq = k, x = x)
             end
             for g in vcat(j20, [utl])
                 c = Cap[(tau, v, g)]
@@ -174,7 +185,7 @@ function build_pp3_f2(; repo::AbstractString = REPO_ROOT)
     kdrows = Vector{Vector{Any}}(); KD = Dict{Tuple{Int,String,String},Tuple{Float64,Float64}}()
     for tau in origins, v in V, g in j0
         K = fav(g, "ES", tau, "net_stock_current_cost_million"); J = fav(g, "ES", tau, "investment_million"); c = Cap[(tau, v, g)]
-        kap = K / c.Crif; d = 1 - (c.Crif - J / kap) / c.Cserv
+        kap, d = kappa_d_pair(K, J, c.Crif, c.Cserv)
         KD[(tau, v, g)] = (kap, d)
         dom_ok = isfinite(kap) && kap > 0 && 0 <= d < 1
         dom_ok || card!("P3", "(kappa, d) di $g, origine $tau, variante $v", "kappa = $(kap), d = $(d): fuori dominio (nota n. 1, par. 3)")
@@ -294,9 +305,9 @@ function build_pp3_f2(; repo::AbstractString = REPO_ROOT)
                     push!(trows, Any[tau, setname, W, tau + W + 1, "x_cons", "", g, xc[idx[g]]])
                 end
                 ks = setname in ("C0", "C1") ? jstar : vcat(jstar, j0)
-                v = setname == "C2" ? "prudente" : "ampia"
+                v = setname in ("C0", "C1") ? nothing : cfg["variants"]["terminal"][setname]   # variant of the configuration
                 for k in ks
-                    Gk = k in jstar ? Gstar[k] : k in exo ? zeros(n) : (kap = KD[(tau, v, k)][1]; d = KD[(tau, v, k)][2]; cl(PI[(tau, k)] .* (d * kap)))
+                    Gk = k in jstar ? Gstar[k] : k in exo ? zeros(n) : gk_j0(L, D, s, PI[(tau, k)], KD[(tau, v, k)]...)
                     for g in G; push!(trows, Any[tau, setname, W, tau + W + 1, "G_k", k, g, Gk[idx[g]]]); end
                 end
             end
