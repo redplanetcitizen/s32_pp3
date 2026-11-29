@@ -2,5 +2,6 @@ n,data_utc,fase,riferimento,commit,autorizzazione,nota
 1,2026-11-29,U1,refs/heads/s32-pp3-u,ff1c2c4ae8479399717fde7ab5b2a59d44139f0c,nessuna (prima dell'istruzione del committente),ramo creato sul remoto
 2,2026-11-29,U1,refs/heads/s32-pp3-u,f191627,nessuna (prima dell'istruzione del committente),integrazione dell'inventario (punti 25-28)
 3,2026-11-29T10:21Z,U1,refs/heads/s32-pp3-u,d137449461e105501ab1b64d59878aa952c8ecfa,nessuna (prima dell'istruzione del committente),commit approvato della U1; pubblicazione autorizzata a posteriori dal chiarimento del 29/11/2026
-4,2026-11-29,U1,refs/heads/s32-pp3-u,commit che contiene questa riga (figlio di 3276493),chiarimento del 29/11/2026 (FM),registrazione del chiarimento e di questo registro; comprende 3276493
-5,2026-11-29,U1,refs/tags/s32-pp3-u-U1,3276493,chiarimento del 29/11/2026 (FM),tag annotato di fase; esito dei push 4 e 5 verificato sul remoto e confermato nel commit successivo della linea U
+4,2026-11-29,U1,refs/heads/s32-pp3-u,339d93c70ef5464e8735d54c02b199547882d1b9,chiarimento del 29/11/2026 (FM),"riuscito (avanzamento rapido d137449..339d93c, comprende 3276493); un primo tentativo interrotto da disconnessione senza effetti sul remoto"
+5,2026-11-29,U1,refs/tags/s32-pp3-u-U1,3276493 (oggetto del tag 5196467f4e89f61ade7d7b7963ce696255de80ef),chiarimento del 29/11/2026 (FM),"NON riuscito: HTTP 403 dal proxy git della sessione a ogni tentativo (5), mentre il push del ramo passa; rifiuto di permesso, non ripetuto; tag solo locale"
+6,2026-11-29,U1,refs/heads/s32-pp3-u,commit che contiene questa riga (figlio di 339d93c),chiarimento del 29/11/2026 (FM),"aggiornamento di questo registro con gli esiti 4 e 5; esito verificato sul remoto e confermato nel commit successivo della linea U"
