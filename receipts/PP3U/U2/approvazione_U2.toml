@@ -47,3 +47,10 @@ tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
 main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
 main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
 esito = "invariati"
+
+# Chiarimento del committente sulla data, del 29/11/2026, registrato alla lettera come nota sotto il testo approvato; il campo testo
+# non e modificato. Supera la nota [note].data.
+[chiarimento_data]
+testo = "finito, la data corretta e' 29/11/2026"
+data_corretta = "2026-11-29"
+tag_remoto = "s32-pp3-u-U2: oggetto 4a94045b8cc1ad4976b95234752f74fda955b28c, punta a 9763a16f7863ff49fbaab54b2d55cff565f827c0 (creato e spinto dal committente; scaricato dall'esecutore, nessun tag locale preesistente)"
