@@ -1,0 +1,6 @@
+n,data_utc,fase,riferimento,commit,autorizzazione,nota
+1,2026-11-29,U1,refs/heads/s32-pp3-u,ff1c2c4ae8479399717fde7ab5b2a59d44139f0c,nessuna (prima dell'istruzione del committente),ramo creato sul remoto
+2,2026-11-29,U1,refs/heads/s32-pp3-u,f191627,nessuna (prima dell'istruzione del committente),integrazione dell'inventario (punti 25-28)
+3,2026-11-29T10:21Z,U1,refs/heads/s32-pp3-u,d137449461e105501ab1b64d59878aa952c8ecfa,nessuna (prima dell'istruzione del committente),commit approvato della U1; pubblicazione autorizzata a posteriori dal chiarimento del 29/11/2026
+4,2026-11-29,U1,refs/heads/s32-pp3-u,commit che contiene questa riga (figlio di 3276493),chiarimento del 29/11/2026 (FM),registrazione del chiarimento e di questo registro; comprende 3276493
+5,2026-11-29,U1,refs/tags/s32-pp3-u-U1,3276493,chiarimento del 29/11/2026 (FM),tag annotato di fase; esito dei push 4 e 5 verificato sul remoto e confermato nel commit successivo della linea U

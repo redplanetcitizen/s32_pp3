@@ -87,3 +87,30 @@ la prova ponte vale anche come prova di piattaforma: un esito certificato in F6 
 cambiare parametri
 """
 push = "nessun push senza una riga scritta del committente"
+
+# Chiarimento del committente all'approvazione U1, del 29/11/2026, registrato alla lettera come nota sotto il testo approvato;
+# il campo testo non e modificato.
+[chiarimento_29_11_2026]
+firma = "FM"
+testo = """
+Chiarimento all'approvazione U1 di S32-PP3-U (29/11/2026), da registrare
+come nota sotto il testo approvato, senza modificarlo:
+- impronta completa del manifest U1: 74db5a8df012e2dd11036ebff022ce18c5fcaaa311016d2533d7fc5b371b768e
+- fra le due alternative sul repository vale la prima: AUTORIZZO la
+  pubblicazione del ramo così com'è. Il repository redplanetcitizen/s32_pp3
+  resta pubblico fino a una mia decisione diversa.
+- autorizzo il push del ramo s32-pp3-u (commit 3276493) e del tag
+  s32-pp3-u-U1.
+- da ora i push sono automatici, entro questi limiti: solo il ramo
+  s32-pp3-u e i tag di fase della linea U, dopo ogni commit registrato;
+  mai su main; nessun force-push; nessuna modifica o cancellazione di tag
+  esistenti, a cominciare da s32-pp3-F6; nessun push di file di dati
+  osservati. Ogni push si riporta nella ricevuta della fase.
+Autorizzato 29/11/2026 FM
+"""
+effetto = """
+Il segnaposto dell'impronta e risolto (uguale al campo manifest_sha256); l'alternativa sulla pubblicazione e la prima; la nota
+[note].alternativa_sulla_pubblicazione e superata da questo chiarimento. La ricevuta U1 e approvata e non si ricostruisce: i
+push della fase U1 si riportano nel registro receipts/PP3U/registro_push.csv, richiamato qui.
+"""
+registro_push = "receipts/PP3U/registro_push.csv"
