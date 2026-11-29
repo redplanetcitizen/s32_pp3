@@ -1,0 +1,89 @@
+# Approvazione della fase U1 della linea S32-PP3-U, riportata alla lettera dal messaggio del committente del 29/11/2026.
+# Registrata senza ricostruire la consegna: ricevuta, tavole e manifest restano quelli del commit approvato.
+fase = "U1"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+commit_approvato = "d137449461e105501ab1b64d59878aa952c8ecfa"
+ricevuta = "receipts/PP3U/U1/ricevuta_U1.md"
+manifest = "receipts/PP3U/U1/manifest_U1.toml"
+manifest_sha256 = "74db5a8df012e2dd11036ebff022ce18c5fcaaa311016d2533d7fc5b371b768e"
+tag = "s32-pp3-u-U1"
+tag_solo_locale = true
+testo = """
+Approvo la fase U1 di S32-PP3-U: ricevuta receipts/PP3U/U1/ricevuta_U1.md,
+commit d137449, manifest U1 SHA-256 <impronta completa 74db5a8d…b768e>,
+con l'inventario integrato (punti 24-28). Accetto gli scostamenti 1-4
+della sezione 5 e le due modifiche a src/f1_build.jl (percorsi dei
+manifest) e src/pp3_assemble.jl (colonna variant), verificate: 40 istanze
+di PP3 identiche byte per byte, SHA-256 04f1e519…a1f61. Registra questa
+verifica con l'approvazione, senza ricostruire la consegna. Condizioni: a
+ogni fase si verifica che il tag s32-pp3-F6 e main siano invariati; la
+piattaforma (Ubuntu 24.04, Julia 1.12.7, HiGHS_jll 1.15.1+3) si dichiara
+nella preregistrazione U2, e la prova ponte di U3 vale anche come prova di
+piattaforma: un esito certificato in F6 e non certificato in U3 si
+registra, senza cambiare parametri. Prendo atto che il ramo s32-pp3-u è
+stato spinto su GitHub, in un repository pubblico, alle 11:21 del
+29/11, prima della mia istruzione. [Autorizzo la pubblicazione del ramo
+così com'è; da ora si spinge solo con una mia riga scritta. / Rendo il
+repository privato; nessun push fino a mia istruzione.] Crea il tag
+annotato s32-pp3-u-U1, solo locale. Approvato FM 29/11/2026
+"""
+
+# Note dell'esecutore sul testo (il testo sopra non e modificato).
+[note]
+impronta_manifest = """
+Il testo lascia il segnaposto <impronta completa 74db5a8d…b768e>. L'impronta completa del manifest al commit approvato e
+74db5a8df012e2dd11036ebff022ce18c5fcaaa311016d2533d7fc5b371b768e (campo manifest_sha256), coerente con prefisso e suffisso
+citati; verificata al momento della registrazione.
+"""
+alternativa_sulla_pubblicazione = """
+Il testo riporta tra parentesi quadre due alternative senza sceglierne una. Finche il committente non sceglie, si applica la
+parte comune alle due, la piu restrittiva: nessun push fino a sua istruzione scritta. Nessun push e stato fatto dopo
+l'istruzione del committente; il tag s32-pp3-u-U1 e solo locale.
+"""
+ora_della_pubblicazione = """
+11:21 ora italiana (CET) corrisponde alle 10:21 UTC riportate dall'esecutore: ultimo push del ramo, commit d137449. Push
+precedenti dello stesso ramo, tutti prima dell'istruzione: ff1c2c4 e f191627.
+"""
+fase_U1b = "Il testo non autorizza U1b: il codice delle catene non e iniziato e richiede una riga scritta del committente."
+
+# Condizione "a ogni fase": verifica eseguita prima di registrare questa approvazione (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"
+
+# Verifica registrata con l'approvazione (richiesta del committente), eseguita il 29/11/2026 senza solve.
+[verifica_istanze_pp3]
+oggetto = "le modifiche a src/f1_build.jl e src/pp3_assemble.jl non cambiano l'assemblaggio di PP3"
+metodo = """
+40 istanze di PP3 (8 configurazioni di config/pp3/f3.toml, C0-C3_dFhalf, x 5 origini 2014-2018) con le aperture sostitutive
+dell'inventario della F6, assemblate due volte: (a) codice del tag s32-pp3-F6 con la sola correzione di portabilita di
+verify_outputs (senza la quale non si avvia su Linux); (b) codice del ramo al commit d137449. Ogni campo di PP3Instance, della
+WindowInstance di base (tranne provenance) e delle opzioni scritto in forma testuale esatta (repr), 156450 righe per parte.
+"""
+script = "receipts/PP3U/U1/verifica_istanze_pp3/dump_pp3_instances.jl"
+script_sha256 = "f8734b919360df3f508779b5f2826cd62b0581ccec5c527fbe8ae3a6c9f59889"
+istanze = 40
+righe = 156450
+sha256_codice_s32_pp3_F6 = "04f1e51912d288439ca0884feb71ccedc57a6543e14ec6f6368921070d1a1f61"
+sha256_codice_ramo_d137449 = "04f1e51912d288439ca0884feb71ccedc57a6543e14ec6f6368921070d1a1f61"
+esito = "identiche byte per byte"
+verify_outputs = """
+Tutti gli 8 manifest verificati dal codice superano il controllo e il manifest restituito e identico a quello letto; solo i
+manifest di PP2 (receipts/F0, F1, F2: 13, 12, 22 percorsi) contengono barre rovesciate; il codice del tag su Linux fallisce
+sul manifest F1 di PP2 (SystemError: opening file). Le tavole F1 non sono rigenerate dalla U1.
+"""
+
+# Condizioni per le fasi successive, dal testo.
+[condizioni]
+ogni_fase = "verificare che il tag s32-pp3-F6 e main siano invariati"
+U2 = "dichiarare la piattaforma nella preregistrazione: Ubuntu 24.04, Julia 1.12.7, HiGHS_jll 1.15.1+3"
+U3 = """
+la prova ponte vale anche come prova di piattaforma: un esito certificato in F6 e non certificato in U3 si registra, senza
+cambiare parametri
+"""
+push = "nessun push senza una riga scritta del committente"
