@@ -1,0 +1,49 @@
+# Approvazione della fase U2 della linea S32-PP3-U, riportata alla lettera dal messaggio del committente. Registrata senza
+# ricostruire la consegna: preregistrazione, bozza dell'autorizzazione, controllo, ricevuta e manifest restano quelli approvati.
+fase = "U2"
+contratto = "S32-PP3-U"
+data_nel_testo = "2026-11-23"
+data_di_registrazione = "2026-11-29"
+firma = "FM"
+commit_approvato = "271e3cab86c013151ab930b4500a489de31ceb37"
+ricevuta = "receipts/PP3U/U2/ricevuta_U2.md"
+manifest = "receipts/PP3U/U2/manifest_U2.toml"
+manifest_sha256 = "bbc0767e4d407cf6136f1e360403f1cb521722970bd3c6908a313efe9482ad39"
+preregistrazione = "config/pp3u/u2_preregistrazione.toml"
+preregistrazione_sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
+autorizzazione_U3_bozza = "config/pp3u/u3_autorizzazione.toml (approvata = false, non toccata)"
+tag = "s32-pp3-u-U2 (creato e spinto dal committente dal proprio computer)"
+testo = """
+Approvo la fase U2 di S32-PP3-U: ricevuta receipts/PP3U/U2/ricevuta_U2.md,
+commit 271e3ca, manifest U2 SHA-256 <impronta completa bbc0767e…2ad39>,
+preregistrazione config/pp3u/u2_preregistrazione.toml SHA-256 <impronta
+completa eed829f4…dc829>, con le impronte dei 130 file. Accetto le
+modifiche rispetto a 4786977 (4 file, diff nella ricevuta). Registra
+l'approvazione e prepara il tag annotato s32-pp3-u-U2: lo spingo io, dammi
+i comandi. U3 richiede una riga a parte. 23/11/2026, FM
+"""
+
+# Note dell'esecutore sul testo (il testo sopra non e modificato).
+[note]
+impronte = """
+Il testo lascia due segnaposti. Impronte complete verificate al momento della registrazione: manifest U2
+bbc0767e4d407cf6136f1e360403f1cb521722970bd3c6908a313efe9482ad39; preregistrazione
+eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829. Coerenti con prefissi e suffissi citati.
+"""
+data = """
+Il testo e datato 23/11/2026, ma la fase U2 e iniziata e la ricevuta e stata consegnata il 29/11/2026 (commit 271e3ca). La data e
+registrata come scritta; l'esecutore la segnala al committente come probabile refuso per 29/11/2026, in attesa di conferma.
+"""
+tag = """
+Il committente crea e spinge il tag annotato s32-pp3-u-U2 dal proprio computer sul commit che contiene questa approvazione, come
+per s32-pp3-u-U1b; l'esecutore non crea un tag locale, per non avere due oggetti diversi con lo stesso nome. I comandi sono nella
+risposta dell'esecutore del 29/11/2026.
+"""
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita prima di registrare questa approvazione (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"
