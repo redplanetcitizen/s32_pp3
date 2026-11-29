@@ -1,10 +1,10 @@
 # Ricevuta della fase U1 — codice e prove senza solve (linea S32-PP3-U)
 
-**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Costruita dal commit `32a1c4eba766` sul ramo `s32-pp3-u`, a partire da `s32-pp3-F6` (`ef89bf8`). Contratto `contract/S32_PP3_U_Contratto.md` (SHA-256 `8bf5679a`), approvato come U0 il 29/11/2026 (`receipts/PP3U/U0/approvazione_U0.toml`). U2 e U3 richiedono ciascuna un'approvazione scritta (par. 6).
+**Stato: consegnata, in attesa di approvazione; nessun tag.** Nessuna ottimizzazione. Costruita dal commit `19d66a972e7f` sul ramo `s32-pp3-u`, a partire da `s32-pp3-F6` (`ef89bf8`). Contratto `contract/S32_PP3_U_Contratto.md` (SHA-256 `8bf5679a`), approvato come U0 il 29/11/2026 (`receipts/PP3U/U0/approvazione_U0.toml`). U2 e U3 richiedono ciascuna un'approvazione scritta (par. 6).
 
 ## 1. Cosa contiene la U1
 
-- **Inventario** dei punti di accesso a "prudente"/"ampia", compilato prima di modificare: `receipts/PP3U/U1/inventario_varianti.md` (24 punti; 7 modificati, 6 generici, gli altri solo PP3).
+- **Inventario** dei punti di accesso a "prudente"/"ampia", compilato prima di modificare e integrato prima dell'approvazione: `receipts/PP3U/U1/inventario_varianti.md` (28 punti: 7 modificati, 6 generici, 14 solo PP3, gli altri senza accesso).
 - **Codice** (par. 3): in `src/pp3_f2.jl` u_τ(s) = 1 − s(1 − u^G17_τ) (`u_share`) al posto di `u_of` (riga 123); variante del terminale dalla configurazione al posto della riga 297; capacità, (κ, d) e G_k di J° passano da funzioni comuni (`j0_capacity`, `kappa_d_pair`, `gk_j0`). In `src/pp3_assemble.jl` il terminale si filtra anche per variante quando la tavola ha la colonna `variant`. Modulo `src/pp3u.jl`: tavole di J° per ogni s della griglia, prove d'identità, contesto dell'assemblaggio senza archivio BEA.
 - **Tavole di J° per s** (`data/pp3u/f2/`), griglia s ∈ {0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}: capacità e (κ, d) dei 21 gruppi, terminale dell'insieme f^exo C2/C3 con un blocco per variante, u per origine. Si ricalcola solo ciò che dipende da u; π, fattori di Fisher, UTL, x_exo, x_cons e G_k di J\* si leggono dalla F2 approvata di PP3 (manifest verificato), L, D e quote d'importazione dai file di S32-PP2 nel repository (impronte di `input_PP2.csv` verificate).
 
@@ -30,6 +30,8 @@ Ogni campo numerico della tavola U alla variante indicata contro la stessa riga 
 ## 3. Identità delle istanze assemblate (nessuna solve)
 
 A ogni origine 2014–2018, istanza U a s = 0 contro C2 e a s = 1 contro C3, con le aperture sostitutive dell'inventario della F6 di PP3 (catena centrale di PP2 per J\*, capacità di riferimento F2 della variante per J°; aperture 2014 alla prima origine): tutti i campi di `PP3Instance`, della `WindowInstance` di base (tranne etichetta e provenienza) e delle opzioni. **460 confronti su 460 superati**, scarto relativo massimo 2.16e-16. Dettaglio in `identita_istanze.csv`. Con istanze identiche e la stessa capacità trasferita, la catena a s = 0 e s = 1 è quella di C2 e C3: la prova ponte della U3 (λ e L2 entro 10⁻⁶ contro le tavole F6) verificherà il risolutore e la catena, non i dati.
+
+**Nessuna risoluzione sui dati reali.** Il codice della U1 non chiama il risolutore (`optimize!`, `pp3_level!`, `pp3_lex!`); l'assemblaggio costruisce le istanze, non i modelli. Verifica d'esecuzione: `scripts/verifica_nessuna_solve_u1.jl` ripete l'intero percorso di calcolo (ingressi, tavole, identità F2, identità delle istanze) con `JuMP.optimize!` e `HiGHS.Highs_run` sostituiti da un errore, dopo aver provato che il blocco intercetta una solve; esito: zero chiamate. Nessun registro d'esecuzione né archivio di modelli è stato scritto.
 
 ## 4. u per origine e capacità
 
