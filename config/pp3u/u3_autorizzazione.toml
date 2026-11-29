@@ -1,0 +1,10 @@
+# Autorizzazione della U3 della linea S32-PP3-U: BOZZA, NON APPROVATA. Con approvata diversa da true l'esecutore si ferma prima
+# di costruire qualsiasi modello (pp3u_u3_authorization). Solo il committente puo approvarla.
+approvata = false
+contratto = "S32-PP3-U"
+data_bozza = "2026-11-29"
+fase = "U3"
+nota = "La U3 si esegue solo con approvata = true scritto dal committente, con una sua riga di autorizzazione registrata, e con la preregistrazione e le impronte invariate."
+preregistration = "config/pp3u/u2_preregistrazione.toml"
+preregistration_sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
+stato = "bozza, non approvata"

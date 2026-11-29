@@ -1,0 +1,20 @@
+contract = "S32-PP3-U"
+fingerprinted_files = 130
+finished_utc = "2026-11-29T11:27:24.648"
+git_head_at_build = "e27d19e0a45eae9a53129a573f4c653974e51719"
+phase = "U2"
+planned_runs = 440
+real_data_solves = 0
+started_utc = "2026-11-29T11:27:21.950"
+status = "delivered_pending_approval"
+toy_solves = 0
+
+[[outputs]]
+path = "data/pp3u/u2/controllo_valutatore.csv"
+sha256 = "6d274abfe7b8d0e76665f1ab916fa1e325e38edf4982da562bb300d47ba803fe"
+[[outputs]]
+path = "config/pp3u/u2_preregistrazione.toml"
+sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
+[[outputs]]
+path = "config/pp3u/u3_autorizzazione.toml"
+sha256 = "e57548151fd2dc8b4f6939470f9a27918cb69c371e81df755f61831c7aa55b28"
