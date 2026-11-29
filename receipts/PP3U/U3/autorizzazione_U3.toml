@@ -1,0 +1,25 @@
+# Autorizzazione della fase U3 della linea S32-PP3-U, riportata alla lettera dai messaggi del committente del 29/11/2026.
+fase = "U3"
+contratto = "S32-PP3-U"
+data = "2026-11-29"
+firma = "FM"
+file_di_autorizzazione = "config/pp3u/u3_autorizzazione.toml"
+preregistrazione = "config/pp3u/u2_preregistrazione.toml"
+preregistrazione_sha256 = "eed829f4958bfeef261952535742d26558b4ec33ca0485aab3c6ddb7add4c829"
+commit_di_partenza = "814b49435eba5fafea37f67f87dc9b24c56d32a6"
+riga_definitiva = "Autorizzo U3: scrivi approvata = true nell'approvazione. 29/11/2026, FM."
+
+[sequenza_dei_messaggi]
+primo = "Autorizzo U3: scrivi autorizzata = true nell'approvazione. 29/11/2026, FM."
+domanda_dell_esecutore = "Nel file config/pp3u/u3_autorizzazione.toml il campo che apre il guardiano di U3 si chiama \"approvata\", non \"autorizzata\": scrivere \"autorizzata = true\" lascerebbe U3 bloccata. Come procedo con la sua autorizzazione di U3?"
+risposta_del_committente = "approvata = true ed esegui"
+secondo = "Autorizzo U3: scrivi approvata = true nell'approvazione. 29/11/2026, FM."
+lettura = "approvata = true nel file di autorizzazione U3 ed esecuzione della U3 (prova ponte, catene, al piu 440 risoluzioni, un tentativo ciascuno), come da risposta del committente; nessuna modifica alla preregistrazione"
+
+# Condizione "a ogni fase" (approvazione U1): verifica eseguita prima di scrivere l'autorizzazione (locale e remoto, sola lettura).
+[verifica_tag_e_main]
+tag_s32_pp3_F6_oggetto = "4b3171fb357ec2aea7e79b1352740755dc9f7025"
+tag_s32_pp3_F6_commit = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_locale = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+main_remoto = "ef89bf88747a3152cb1b3da86fa3f6086f89ef0c"
+esito = "invariati"
